@@ -224,6 +224,9 @@ u32 AudioStream::GetBufferedFramesRelaxed() const
 {
 	const u32 rpos = m_rpos.load(std::memory_order_relaxed);
 	const u32 wpos = m_wpos.load(std::memory_order_relaxed);
+	// no buffer (yet, or any more): nothing buffered, not a division by zero
+	if (m_buffer_size == 0)
+		return 0;
 	return (wpos + m_buffer_size - rpos) % m_buffer_size;
 }
 
