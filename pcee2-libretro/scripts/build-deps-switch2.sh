@@ -69,6 +69,10 @@ build plutosvg -DPLUTOSVG_ENABLE_FREETYPE=ON -DPLUTOSVG_BUILD_EXAMPLES=OFF
 
 clone https://github.com/biojppm/rapidyaml rapidyaml "$RAPIDYAML"
 git -C rapidyaml submodule update -q --init --recursive --depth 1
+# it knows its platforms by name; what it says of this one only decides where
+# the package configuration goes
+sed -i 's/c4_err("unknown platform\./message(STATUS "unknown platform./' rapidyaml/ext/c4core/cmake/c4Project.cmake
+grep -n 'unknown platform' -B4 -A2 rapidyaml/ext/c4core/cmake/c4Project.cmake
 build rapidyaml
 
 # libpcap's headers only: DEV9 compiles against them but loads the library at
