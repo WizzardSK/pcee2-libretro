@@ -22,6 +22,8 @@
 #include <sys/syscall.h>
 #define gettid() syscall(SYS_gettid)
 #endif
+#elif defined(__SWITCH2__)
+#include <sched.h>
 #else
 #include <pthread_np.h>
 #endif
@@ -67,6 +69,9 @@ u64 Threading::GetThreadTicksPerSecond()
 // in called thread or in id thread
 static u64 get_thread_time(uptr id = 0)
 {
+#ifdef __SWITCH2__
+	return 0; // no clock for it
+#else
 	clockid_t cid;
 	if (id)
 	{
@@ -85,6 +90,7 @@ static u64 get_thread_time(uptr id = 0)
 		return 0;
 
 	return (u64)ts.tv_sec * (u64)1e6 + (u64)ts.tv_nsec / (u64)1e3;
+#endif
 }
 
 // Returns the current timestamp (not relative to a real world clock)

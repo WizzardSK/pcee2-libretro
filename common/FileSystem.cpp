@@ -50,7 +50,9 @@
 #include <limits.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#ifndef __SWITCH2__
 #include <sys/mman.h>
+#endif
 #include <unistd.h>
 #endif
 
@@ -1384,9 +1386,27 @@ static std::span<const u8> MapBinaryFileForRead(int fd)
 	if (0 != fstat(fd, &s) || s.st_size == 0)
 		return {};
 	size_t size = static_cast<size_t>(s.st_size);
+#ifdef __SWITCH2__
+	// no mmap: read into memory
+	u8* const ptr = static_cast<u8*>(std::malloc(size));
+	size_t done = 0;
+	while (ptr && done < size)
+	{
+		const ssize_t got = read(fd, ptr + done, size - done);
+		if (got <= 0)
+		{
+			std::free(ptr);
+			return {};
+		}
+		done += static_cast<size_t>(got);
+	}
+	if (!ptr)
+		return {};
+#else
 	void* ptr = mmap(nullptr, size, PROT_READ, MAP_FILE | MAP_SHARED, fd, 0);
 	if (ptr == MAP_FAILED)
 		return {};
+#endif
 	return {static_cast<const u8*>(ptr), size};
 }
 #endif
@@ -1435,6 +1455,8 @@ void FileSystem::UnmapFile(std::span<const u8> file)
 
 #ifdef _WIN32
 	UnmapViewOfFile(const_cast<u8*>(file.data()));
+#elif defined(__SWITCH2__)
+	std::free(const_cast<u8*>(file.data()));
 #else
 	munmap(const_cast<u8*>(file.data()), file.size());
 #endif

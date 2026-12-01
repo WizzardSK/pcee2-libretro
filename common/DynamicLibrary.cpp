@@ -99,6 +99,8 @@ static std::string GetThisModuleDirectory()
 		return {};
 
 	return std::string(Path::GetDirectory(StringUtil::WideStringToUTF8String(path)));
+#elif defined(__SWITCH2__)
+	return {};
 #else
 	Dl_info info;
 	if (!dladdr(reinterpret_cast<void*>(&GetThisModuleDirectory), &info) || !info.dli_fname)

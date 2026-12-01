@@ -86,6 +86,13 @@ namespace HostMemoryMap
 	}
 } // namespace HostMemoryMap
 
+// The Switch 2's code memory is no part of the mapping area.
+#ifdef __SWITCH2__
+#define NX_CODE_APART true
+#else
+#define NX_CODE_APART false
+#endif
+
 bool SysMemory::AllocateMemoryMap()
 {
 	s_data_memory_file_handle = HostSys::CreateSharedMemory(HostSys::GetFileMappingName("pcsx2").c_str(), HostMemoryMap::MainSize);
@@ -96,7 +103,7 @@ bool SysMemory::AllocateMemoryMap()
 		return false;
 	}
 
-	if (!(s_memory_mapping_area = SharedMemoryMappingArea::Create(HostMemoryMap::MainSize + HostMemoryMap::CodeSize, true)))
+	if (!(s_memory_mapping_area = SharedMemoryMappingArea::Create(HostMemoryMap::MainSize + (NX_CODE_APART ? 0 : HostMemoryMap::CodeSize), true)))
 	{
 		Host::ReportErrorAsync("Error", "Failed to map main memory.");
 		ReleaseMemoryMap();
@@ -110,7 +117,11 @@ bool SysMemory::AllocateMemoryMap()
 		return false;
 	}
 
+#ifdef __SWITCH2__
+	if ((s_code_memory = HostSys::AllocateCode(HostMemoryMap::CodeSize)) == nullptr)
+#else
 	if ((s_code_memory = s_memory_mapping_area->Map(nullptr, 0, s_memory_mapping_area->OffsetPointer(HostMemoryMap::MainSize), HostMemoryMap::CodeSize, PageAccess_Any())) == nullptr)
+#endif
 	{
 		Host::ReportErrorAsync("Error", "Failed to allocate code memory.");
 		ReleaseMemoryMap();
@@ -154,7 +165,11 @@ void SysMemory::ReleaseMemoryMap()
 {
 	if (s_code_memory)
 	{
+#ifdef __SWITCH2__
+		HostSys::FreeCode(s_code_memory);
+#else
 		s_memory_mapping_area->Unmap(s_code_memory, HostMemoryMap::CodeSize, false);
+#endif
 		s_code_memory = nullptr;
 	}
 

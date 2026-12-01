@@ -25,7 +25,7 @@ const char HTTPDownloader::DEFAULT_USER_AGENT[] =
 // there. Every caller already treats a missing downloader as "this feature is
 // unavailable" (achievements and cover art), and in a libretro core both of
 // those belong to the frontend anyway.
-#if defined(__ANDROID__) || defined(WEBOS) || (defined(__APPLE__) && !TARGET_OS_OSX)
+#if defined(__ANDROID__) || defined(WEBOS) || defined(__SWITCH2__) || (defined(__APPLE__) && !TARGET_OS_OSX)
 std::unique_ptr<HTTPDownloader> HTTPDownloader::Create(std::string user_agent)
 {
 	return {};

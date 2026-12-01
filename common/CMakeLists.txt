@@ -183,6 +183,14 @@ elseif(APPLE)
 			"-framework IOKit"
 		)
 	endif()
+elseif(SWITCH2)
+	target_sources(common PRIVATE
+		Linux/LnxThreads.cpp
+		Switch2/NXHostSys.cpp
+		Switch2/NXJit.cpp
+		Switch2/NXJit.h
+		Switch2/NXMisc.cpp
+	)
 else()
 	target_sources(common PRIVATE
 		Linux/LnxHostSys.cpp

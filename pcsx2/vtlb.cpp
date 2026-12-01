@@ -1331,6 +1331,7 @@ bool vtlb_Core_Alloc()
 
 	vtlbdata.vmap = reinterpret_cast<VTLBVirtual*>(SysMemory::GetVTLBVirtualMap());
 
+#ifndef __SWITCH2__
 	pxAssert(!s_fastmem_area);
 	s_fastmem_area = SharedMemoryMappingArea::Create(FASTMEM_AREA_SIZE);
 	if (!s_fastmem_area)
@@ -1343,6 +1344,7 @@ bool vtlb_Core_Alloc()
 	vtlbdata.fastmem_base = (uptr)s_fastmem_area->BasePointer();
 	DevCon.WriteLn(Color_StrongGreen, "Fastmem area: %p - %p",
 		vtlbdata.fastmem_base, vtlbdata.fastmem_base + (FASTMEM_AREA_SIZE - 1));
+#endif
 
 	Error error;
 	if (!PageFaultHandler::Install(&error))
@@ -1442,14 +1444,22 @@ vtlb_ProtectionMode mmap_GetRamPageInfo(u32 paddr)
 	if (!ptr || rampage >= Ps2MemSize::ExposedRam)
 		return ProtMode_NotRequired; //not in ram, no tracking done ...
 
+#ifdef __SWITCH2__
+	// A write to a protected page couldn't be caught: every block checks its own code.
+	return ProtMode_Manual;
+#else
 	rampage >>= __pageshift;
 
 	return m_PageProtectInfo[rampage].Mode;
+#endif
 }
 
 // paddr - physically mapped PS2 address
 void mmap_MarkCountedRamPage(u32 paddr)
 {
+#ifdef __SWITCH2__
+	return;
+#endif
 	pxAssert(eeMem);
 
 	paddr &= ~__pagemask;

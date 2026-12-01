@@ -116,6 +116,17 @@ namespace HostSys
 	void FlushInstructionCache(void* address, u32 size);
 #endif
 
+#ifdef __SWITCH2__
+	/// Code memory has a writable and an executable view at different addresses. All code pointers
+	/// are of the executable one; what is written goes where GetWritableCode() says and becomes
+	/// executable with FlushInstructionCache().
+	u8* AllocateCode(size_t size);
+	void FreeCode(void* code);
+	u8* GetWritableCode(const void* code);
+#else
+	__fi static u8* GetWritableCode(const void* code) { return const_cast<u8*>(static_cast<const u8*>(code)); }
+#endif
+
 	/// Returns the size of pages for the current host.
 	size_t GetRuntimePageSize();
 
