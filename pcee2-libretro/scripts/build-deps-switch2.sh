@@ -53,6 +53,9 @@ clone https://github.com/webmproject/libwebp libwebp "$WEBP"
 build libwebp -DWEBP_BUILD_ANIM_UTILS=OFF -DWEBP_BUILD_CWEBP=OFF -DWEBP_BUILD_DWEBP=OFF \
 	-DWEBP_BUILD_GIF2WEBP=OFF -DWEBP_BUILD_IMG2WEBP=OFF -DWEBP_BUILD_VWEBP=OFF \
 	-DWEBP_BUILD_WEBPINFO=OFF -DWEBP_BUILD_WEBPMUX=OFF -DWEBP_BUILD_EXTRAS=OFF
+# the toolchain file prefers package configurations to the find modules of this
+# tree, and this one names its target otherwise (WebP::webp)
+rm -rf "$PREFIX/share/WebP" "$PREFIX/lib/cmake/WebP"
 
 clone https://github.com/freetype/freetype freetype "$FREETYPE"
 build freetype -DFT_REQUIRE_ZLIB=TRUE -DFT_REQUIRE_PNG=TRUE -DFT_DISABLE_BZIP2=TRUE \
