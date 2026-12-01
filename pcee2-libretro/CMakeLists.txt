@@ -7,6 +7,19 @@ set_target_properties(pcee2_libretro PROPERTIES
 	LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
 )
 
+# The buildbot makes the .nro of an ELF with this name in the build root. The
+# SONAME is what RetroArch finds the loaded core by.
+if(SWITCH2)
+	set_target_properties(pcee2_libretro PROPERTIES
+		OUTPUT_NAME "pcee2_libretro_libounce"
+		SUFFIX ".elf"
+		NO_SONAME ON)
+	target_link_options(pcee2_libretro PRIVATE
+		"-Wl,-soname,pcee2_libretro_libounce.nro"
+		"-Wl,-Bsymbolic"
+		"-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/libretro.map")
+endif()
+
 if (PACKAGE_MODE)
 	install(TARGETS pcee2_libretro DESTINATION ${CMAKE_INSTALL_LIBDIR})
 else()
@@ -18,7 +31,7 @@ endif()
 # uses bin/. Copy it to the build root too so both layouts work.
 add_custom_command(TARGET pcee2_libretro POST_BUILD
 	COMMAND ${CMAKE_COMMAND} -E copy
-		$<TARGET_FILE:pcee2_libretro> ${CMAKE_BINARY_DIR}/pcee2_libretro.so)
+		$<TARGET_FILE:pcee2_libretro> ${CMAKE_BINARY_DIR}/$<IF:$<BOOL:${SWITCH2}>,pcee2_libretro_libounce.elf,pcee2_libretro.so>)
 
 target_sources(pcee2_libretro PRIVATE
 	Libretro.cpp

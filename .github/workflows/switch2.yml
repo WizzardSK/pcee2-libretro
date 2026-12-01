@@ -42,4 +42,15 @@ jobs:
             tail -1 make.log | cut -c1-200; grep -c "^FAILED" make.log
             grep "^FAILED" make.log | cut -c1-140 | head -120
             grep -E "error:" make.log | sort | uniq -c | sort -rn | cut -c1-230 | head -260
-            exit $rc'
+            [ $rc = 0 ] || exit $rc
+            T=$DEVKITPRO/devkitA64/bin/aarch64-none-elf; E=build/pcee2_libretro_libounce.elf
+            $T-readelf -dW $E | head -30
+            echo "retro_* exported:"; $T-nm -D --defined-only $E | grep -c " T retro_"
+            echo "UNDEF-BEGIN"; $T-nm -DC --undefined-only $E; echo "UNDEF-END"
+            echo "EGL-HEADERS"; find $DEVKITPRO -name "egl.h" -o -name "libEGL*" | head
+            echo "PTHREAD-ATTR"; grep -n "pthread_attr_setstacksize\|pthread_setname" -r $DEVKITPRO/devkitA64/aarch64-none-elf/include/pthread.h
+            $DEVKITPRO/tools/bin/elf2nro $E pcee2_libretro_libounce.nro && ls -la *.nro'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pcee2_libretro_libounce
+          path: pcee2_libretro_libounce.nro
