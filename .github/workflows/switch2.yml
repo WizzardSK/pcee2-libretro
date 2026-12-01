@@ -1,0 +1,19 @@
+# Runs the buildbot's Switch 2 image.
+name: switch 2
+
+on:
+  push:
+    branches: [switch2]
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: What the image has
+        run: |
+          docker run --rm --user root reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
+            source $DEVKITPRO/switch2vars.sh
+            ls $DEVKITPRO/portlibs/switch2/lib $DEVKITPRO/portlibs/switch2/lib/pkgconfig $DEVKITPRO/portlibs/switch2/lib/cmake 2>/dev/null
+            echo; ls $DEVKITPRO/portlibs/switch2/include; echo; ls $DEVKITPRO/portlibs/switch/lib | head -200
+            cat $DEVKITPRO/libounce/cmake/Switch2.cmake; cmake --version; $DEVKITPRO/devkitA64/bin/aarch64-none-elf-g++ --version
+            ls $DEVKITPRO/devkitA64/aarch64-none-elf/include | tr "\n" " "; which clang python3 ninja meson pkg-config git'
