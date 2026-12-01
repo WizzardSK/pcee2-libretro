@@ -1741,6 +1741,9 @@ static void OnContextDestroy(void)
 
 static void OnGLContextReset(void)
 {
+#ifdef __SWITCH2__
+	GLLibretro::GetFrontendProcAddress = s_gl_hw_render.get_proc_address;
+#endif
 	Error error;
 	if (!GLLibretro::CaptureFrontendContext(&error))
 	{
@@ -2521,7 +2524,11 @@ bool retro_load_game(const struct retro_game_info* game)
 		// offer and refuses the desktop request outright. PCEE2_GLES=1 flips
 		// the order, for testing and for drivers whose desktop GL is worse than
 		// their ES.
+#ifdef __SWITCH2__
+		const bool prefer_gles = true; // RetroArch there has GLES only
+#else
 		const bool prefer_gles = (std::getenv("PCEE2_GLES") != nullptr);
+#endif
 		static constexpr struct
 		{
 			unsigned context_type;

@@ -3,6 +3,10 @@
 
 #include "GS/Renderers/OpenGL/GLContextEGL.h"
 
+#ifdef __SWITCH2__
+#include "GS/Renderers/OpenGL/GLLibretro.h"
+#endif
+
 #include "common/Assertions.h"
 #include "common/Console.h"
 #include "common/DynamicLibrary.h"
@@ -16,6 +20,29 @@
 
 static DynamicLibrary s_egl_library;
 static std::atomic_uint32_t s_egl_refcount = 0;
+
+#ifdef __SWITCH2__
+
+static bool LoadEGL()
+{
+	return GLLibretro::GetFrontendProcAddress != nullptr;
+}
+
+static void UnloadEGL()
+{
+}
+
+static void* GetEGLSymbol(const char* name)
+{
+	return reinterpret_cast<void*>(GLLibretro::GetFrontendProcAddress(name));
+}
+
+#else
+
+static void* GetEGLSymbol(const char* name)
+{
+	return s_egl_library.GetSymbolAddress(name);
+}
 
 static bool LoadEGL()
 {
@@ -52,10 +79,19 @@ static void UnloadEGL()
 	}
 }
 
+#endif // __SWITCH2__
+
 static bool LoadGLADEGL(EGLDisplay display, Error* error)
 {
+#ifdef __SWITCH2__
+	if (!GLLibretro::GetFrontendProcAddress)
+	{
+		Error::SetStringView(error, "The frontend gave no get_proc_address");
+		return false;
+	}
+#endif
 	const int version =
-		gladLoadEGL(display, [](const char* name) { return (GLADapiproc)s_egl_library.GetSymbolAddress(name); });
+		gladLoadEGL(display, [](const char* name) { return (GLADapiproc)GetEGLSymbol(name); });
 	if (version == 0)
 	{
 		Error::SetStringView(error, "Loading GLAD EGL functions failed");

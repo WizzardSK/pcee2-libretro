@@ -40,6 +40,11 @@ namespace GLLibretro
 	// checked by GSDeviceOGL during init and present.
 	extern bool Active;
 
+	// The frontend's get_proc_address. Only the Switch 2 needs it: EGL is part of
+	// the frontend's executable there, with no library to take it from.
+	using ProcAddress = void (*)();
+	extern ProcAddress (*GetFrontendProcAddress)(const char* name);
+
 	// Grabs the GL context the frontend has current on the calling thread.
 	// Must be called from the frontend's context_reset, on its thread.
 	bool CaptureFrontendContext(Error* error);

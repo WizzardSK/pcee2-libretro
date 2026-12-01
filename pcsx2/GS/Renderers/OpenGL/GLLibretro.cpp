@@ -20,6 +20,7 @@
 namespace GLLibretro
 {
 	bool Active = false;
+	ProcAddress (*GetFrontendProcAddress)(const char* name) = nullptr;
 
 	namespace
 	{

@@ -47,8 +47,8 @@ jobs:
             $T-readelf -dW $E | head -30
             echo "retro_* exported:"; $T-nm -D --defined-only $E | grep -c " T retro_"
             echo "UNDEF-BEGIN"; $T-nm -DC --undefined-only $E; echo "UNDEF-END"
-            echo "EGL-HEADERS"; find $DEVKITPRO -name "egl.h" -o -name "libEGL*" | head
-            echo "PTHREAD-ATTR"; grep -n "pthread_attr_setstacksize\|pthread_setname" -r $DEVKITPRO/devkitA64/aarch64-none-elf/include/pthread.h
+            for l in $(find $DEVKITPRO -name "libounce.so*" -o -name "libstdc++.so*"); do echo "LIB $l"; $T-nm -D --defined-only $l; done | sed "s/.* //;s/@.*//" | sort -u > have.txt
+            wc -l have.txt; echo "MISSING-BEGIN"; $T-nm -D --undefined-only $E | grep " U " | sed "s/.* //;s/@.*//" | sort -u | comm -23 - have.txt; echo "MISSING-END"
             $DEVKITPRO/tools/bin/elf2nro $E pcee2_libretro_libounce.nro && ls -la *.nro'
       - uses: actions/upload-artifact@v4
         with:
