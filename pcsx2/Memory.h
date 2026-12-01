@@ -54,13 +54,20 @@ namespace HostMemoryMap
 	// Code
 	//////////////////////////////////////////////////////////////////////////
 
+	// Code memory with two views takes twice the memory, so there is less of it.
+#ifdef PCSX2_SPLIT_CODE
+	static constexpr bool SPLIT_CODE = true;
+#else
+	static constexpr bool SPLIT_CODE = false;
+#endif
+
 	// EE recompiler code cache area (64mb)
 	static constexpr u32 EErecOffset = 0x00000000;
-	static constexpr u32 EErecSize = 0x4000000;
+	static constexpr u32 EErecSize = SPLIT_CODE ? 0x2000000 : 0x4000000;
 
 	// IOP recompiler code cache area (32mb)
 	static constexpr u32 IOPrecOffset = EErecOffset + EErecSize;
-	static constexpr u32 IOPrecSize = 0x2000000;
+	static constexpr u32 IOPrecSize = SPLIT_CODE ? 0x1000000 : 0x2000000;
 
 	// newVif0 recompiler code cache area (8mb)
 	static constexpr u32 VIF0recOffset = IOPrecOffset + IOPrecSize;
@@ -72,11 +79,11 @@ namespace HostMemoryMap
 
 	// microVU1 recompiler code cache area (64mb)
 	static constexpr u32 mVU0recOffset = VIF1recOffset + VIF1recSize;
-	static constexpr u32 mVU0recSize = 0x4000000;
+	static constexpr u32 mVU0recSize = SPLIT_CODE ? 0x2000000 : 0x4000000;
 
 	// microVU0 recompiler code cache area (64mb)
 	static constexpr u32 mVU1recOffset = mVU0recOffset + mVU0recSize;
-	static constexpr u32 mVU1recSize = 0x4000000;
+	static constexpr u32 mVU1recSize = SPLIT_CODE ? 0x2000000 : 0x4000000;
 
 	// SSE-optimized VIF unpack functions (1mb)
 	static constexpr u32 VIFUnpackRecOffset = mVU1recOffset + mVU1recSize;
@@ -84,7 +91,7 @@ namespace HostMemoryMap
 
 	// Software Renderer JIT buffer (64mb)
 	static constexpr u32 SWrecOffset = VIFUnpackRecOffset + VIFUnpackRecSize;
-	static constexpr u32 SWrecSize = 0x04000000;
+	static constexpr u32 SWrecSize = SPLIT_CODE ? 0x01000000 : 0x04000000;
 
 	// Overall size.
 	static constexpr u32 CodeSize = SWrecOffset + SWrecSize; // 305 mb

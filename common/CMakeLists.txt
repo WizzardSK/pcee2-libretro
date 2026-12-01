@@ -184,6 +184,7 @@ elseif(APPLE)
 		)
 	endif()
 elseif(SWITCH2)
+	target_compile_definitions(common PUBLIC PCSX2_SPLIT_CODE)
 	target_sources(common PRIVATE
 		Linux/LnxThreads.cpp
 		Switch2/NXHostSys.cpp
@@ -192,6 +193,11 @@ elseif(SWITCH2)
 		Switch2/NXMisc.cpp
 	)
 else()
+	if(PCSX2_SPLIT_CODE_SIM)
+		# the Switch 2's code memory on Linux, for testing the recompilers
+		target_compile_definitions(common PUBLIC PCSX2_SPLIT_CODE)
+		target_sources(common PRIVATE Switch2/SplitCodeSim.cpp)
+	endif()
 	target_sources(common PRIVATE
 		Linux/LnxHostSys.cpp
 		Linux/LnxThreads.cpp

@@ -1540,7 +1540,7 @@ namespace EmuFolders
 #define CHECK_EEREC (EmuConfig.Cpu.Recompiler.EnableEE)
 #define CHECK_CACHE (EmuConfig.Cpu.Recompiler.EnableEECache)
 #define CHECK_IOPREC (EmuConfig.Cpu.Recompiler.EnableIOP)
-#ifdef __SWITCH2__
+#ifdef PCSX2_SPLIT_CODE
 // nothing to take the faults with
 #define CHECK_FASTMEM false
 #else

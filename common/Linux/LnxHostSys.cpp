@@ -263,7 +263,7 @@ bool SharedMemoryMappingArea::Unmap(void* map_base, size_t map_size, bool is_fil
 	return true;
 }
 
-#ifdef ARCH_ARM64
+#if defined(ARCH_ARM64) && !defined(PCSX2_SPLIT_CODE)
 
 void HostSys::FlushInstructionCache(void* address, u32 size)
 {

@@ -87,7 +87,7 @@ namespace HostMemoryMap
 } // namespace HostMemoryMap
 
 // The Switch 2's code memory is no part of the mapping area.
-#ifdef __SWITCH2__
+#ifdef PCSX2_SPLIT_CODE
 #define NX_CODE_APART true
 #else
 #define NX_CODE_APART false
@@ -117,7 +117,7 @@ bool SysMemory::AllocateMemoryMap()
 		return false;
 	}
 
-#ifdef __SWITCH2__
+#ifdef PCSX2_SPLIT_CODE
 	if ((s_code_memory = HostSys::AllocateCode(HostMemoryMap::CodeSize)) == nullptr)
 #else
 	if ((s_code_memory = s_memory_mapping_area->Map(nullptr, 0, s_memory_mapping_area->OffsetPointer(HostMemoryMap::MainSize), HostMemoryMap::CodeSize, PageAccess_Any())) == nullptr)
@@ -165,7 +165,7 @@ void SysMemory::ReleaseMemoryMap()
 {
 	if (s_code_memory)
 	{
-#ifdef __SWITCH2__
+#ifdef PCSX2_SPLIT_CODE
 		HostSys::FreeCode(s_code_memory);
 #else
 		s_memory_mapping_area->Unmap(s_code_memory, HostMemoryMap::CodeSize, false);

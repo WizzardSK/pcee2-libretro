@@ -116,7 +116,7 @@ namespace HostSys
 	void FlushInstructionCache(void* address, u32 size);
 #endif
 
-#ifdef __SWITCH2__
+#ifdef PCSX2_SPLIT_CODE
 	/// Code memory has a writable and an executable view at different addresses. All code pointers
 	/// are of the executable one; what is written goes where GetWritableCode() says and becomes
 	/// executable with FlushInstructionCache().

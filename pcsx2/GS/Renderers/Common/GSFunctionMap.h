@@ -183,7 +183,7 @@ public:
 			HostSys::BeginCodeWrite();
 
 			u8* code_ptr = GSCodeReserve::ReserveMemory(MAX_SIZE);
-			CG cg(key, code_ptr, MAX_SIZE);
+			CG cg(key, HostSys::GetWritableCode(code_ptr), MAX_SIZE);
 			cg.Generate();
 			pxAssert(cg.GetSize() < MAX_SIZE);
 
@@ -199,7 +199,8 @@ public:
 			HostSys::EndCodeWrite();
 			HostSys::FlushInstructionCache(code_ptr, static_cast<u32>(size));
 
-			ret = (VALUE)cg.GetCode();
+			// cg.GetCode() is in the writable view
+			ret = (VALUE)code_ptr;
 
 			m_cgmap[key] = ret;
 		}
