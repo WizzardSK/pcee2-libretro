@@ -23,7 +23,9 @@
 #ifndef __SWITCH2__
 #include <sys/mman.h>
 #endif
+#ifndef __SWITCH2__
 #include <err.h>
+#endif
 #include <unistd.h>
 #endif
 

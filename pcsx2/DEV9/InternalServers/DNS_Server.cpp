@@ -16,7 +16,7 @@
 #include <netdb.h>
 #endif
 
-#if defined(__FreeBSD__)
+#if defined(__FreeBSD__) || defined(__SWITCH2__)
 #include <netinet/in.h>
 #endif
 

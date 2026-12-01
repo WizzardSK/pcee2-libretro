@@ -110,7 +110,7 @@ void InitNet()
 	// MSVC's native_handle_type is already HANDLE; mingw-w64's win32 thread model
 	// hands out a uintptr_t holding the same handle.
 	SetThreadPriority(reinterpret_cast<HANDLE>(rx_thread.native_handle()), THREAD_PRIORITY_HIGHEST);
-#elif defined(__POSIX__)
+#elif defined(__POSIX__) && !defined(__SWITCH2__)
 	int policy = 0;
 	sched_param param;
 

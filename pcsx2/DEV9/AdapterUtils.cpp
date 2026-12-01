@@ -283,7 +283,7 @@ std::optional<MAC_Address> AdapterUtils::GetAdapterMAC(const Adapter* adapter)
 std::optional<MAC_Address> AdapterUtils::GetAdapterMAC(const Adapter* adapter)
 {
 	MAC_Address macAddr{};
-#if defined(AF_LINK)
+#if defined(AF_LINK) && !defined(__SWITCH2__)
 	ifaddrs* adapterInfo;
 	const int error = getifaddrs(&adapterInfo);
 	if (error)
@@ -309,7 +309,7 @@ std::optional<MAC_Address> AdapterUtils::GetAdapterMAC(const Adapter* adapter)
 		return macAddr;
 	}
 	Console.Error("DEV9: Failed to get MAC address for adapter using AF_LINK");
-#else
+#elif !defined(__SWITCH2__)
 	const int sd = socket(AF_INET, SOCK_DGRAM, IPPROTO_IP);
 	if (sd < 0)
 	{
