@@ -1296,10 +1296,10 @@ if(ANDROID)
 	)
 endif()
 
-if(LINUX OR ANDROID)
+if(LINUX OR ANDROID OR SWITCH2)
 	# A television has no optical drive and no udev to find one with, so webOS
 	# takes the same empty implementation as iOS and tvOS.
-	if(WEBOS)
+	if(WEBOS OR SWITCH2)
 		target_sources(PCSX2 PRIVATE
 			${pcsx2NullDriveSources}
 			${pcsx2LinuxHeaders}
@@ -1357,7 +1357,7 @@ target_link_libraries(PCSX2_FLAGS INTERFACE
 	simpleini
 	freesurround
 	Freetype::Freetype
-	SDL3::SDL3
+	$<$<NOT:$<BOOL:${SWITCH2}>>:SDL3::SDL3>
 	ZLIB::ZLIB
 	LZ4::LZ4
 	SoundTouch::SoundTouch

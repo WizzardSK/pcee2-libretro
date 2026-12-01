@@ -1,4 +1,4 @@
-# Runs the buildbot's Switch 2 image.
+# The buildbot's Switch 2 job (libounce-cmake.yml) in its public image.
 name: switch 2
 
 on:
@@ -6,14 +6,40 @@ on:
     branches: [switch2]
 
 jobs:
-  probe:
+  libounce:
     runs-on: ubuntu-latest
     steps:
-      - name: What the image has
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/cache@v4
+        with:
+          path: deps
+          key: switch2-deps-${{ hashFiles('pcee2-libretro/scripts/build-deps-switch2.sh', 'pcee2-libretro/scripts/deps.versions') }}
+      - name: Dependencies
         run: |
-          docker run --rm --user root reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
+          [ -f deps/done ] && exit 0
+          docker run --rm --user root -v "$PWD":/src -w /src reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
+            git config --global --add safe.directory "*"
             source $DEVKITPRO/switch2vars.sh
-            ls $DEVKITPRO/portlibs/switch2/lib $DEVKITPRO/portlibs/switch2/lib/pkgconfig $DEVKITPRO/portlibs/switch2/lib/cmake 2>/dev/null
-            echo; ls $DEVKITPRO/portlibs/switch2/include; echo; ls $DEVKITPRO/portlibs/switch/lib | head -200
-            cat $DEVKITPRO/libounce/cmake/Switch2.cmake; cmake --version; $DEVKITPRO/devkitA64/bin/aarch64-none-elf-g++ --version
-            ls $DEVKITPRO/devkitA64/aarch64-none-elf/include | tr "\n" " "; which clang python3 ninja meson pkg-config git'
+            pcee2-libretro/scripts/build-deps-switch2.sh deps > deps.log 2>&1 || { grep -E "^==|rror" deps.log | tail -40; tail -60 deps.log; exit 1; }
+            ls deps/lib deps/include; rm -rf deps/build; touch deps/done'
+      - name: Configure
+        run: |
+          docker run --rm --user root -v "$PWD":/src -w /src reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
+            git config --global --add safe.directory "*"
+            source $DEVKITPRO/switch2vars.sh
+            export CFLAGS="$CFLAGS -DHAVE_LIBOUNCE=1" CXXFLAGS="$CXXFLAGS -DHAVE_LIBOUNCE=1"
+            cmake . -Bbuild -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/libounce/cmake/Switch2.cmake \
+              -DOUNCE_SHARED=ON -DSWITCH2=ON -DLIBRETRO_SUFFIX=_libounce -DENABLE_LIBRETRO=ON -DENABLE_QT_UI=OFF -DENABLE_TESTS=OFF \
+              -DUSE_VULKAN=OFF -DENABLE_PARALLEL_GS=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.18 \
+              -DCMAKE_PREFIX_PATH=/src/deps -DCMAKE_FIND_ROOT_PATH=/src/deps'
+      - name: Build
+        run: |
+          docker run --rm --user root -v "$PWD":/src -w /src reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
+            source $DEVKITPRO/switch2vars.sh
+            ninja -C build -k 0 pcee2_libretro > make.log 2>&1; rc=$?
+            tail -1 make.log | cut -c1-200; grep -c "^FAILED" make.log
+            grep "^FAILED" make.log | cut -c1-140 | head -120
+            grep -E "error:" make.log | sort | uniq -c | sort -rn | cut -c1-230 | head -260
+            exit $rc'
