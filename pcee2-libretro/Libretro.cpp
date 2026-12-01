@@ -358,11 +358,10 @@ namespace LibretroHost
 	// The stream is also rebuilt while a game runs: SPU2::UpdateSampleRate()
 	// makes a new one when the console's sample rate changes, which a Namco
 	// System 256 game does as it boots (its faster IOP clock takes the rate
-	// from 48000 to 72000 Hz). That happens on the CPU thread while retro_run()
+	// from 48000 to 64000 Hz). That happens on the CPU thread while retro_run()
 	// may be pulling from the old stream, so the stream itself takes this lock
-	// to take its place and to leave it (#73: Gundam vs. Gundam and Tekken 5.1
-	// read the dying stream, whose buffer size was already 0, and divided by
-	// it). Recursive, as VMManager::Reset() holds it on the CPU thread while
+	// to take its place and to leave it (#73: a division by zero here, fitting a
+	// read of the dying stream, whose buffer size is already 0). Recursive, as VMManager::Reset() holds it on the CPU thread while
 	// the stream is rebuilt inside it.
 	static std::recursive_mutex s_audio_stream_mutex;
 
