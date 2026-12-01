@@ -59,7 +59,20 @@ build freetype -DFT_REQUIRE_ZLIB=TRUE -DFT_REQUIRE_PNG=TRUE -DFT_DISABLE_BZIP2=T
 	-DFT_DISABLE_BROTLI=TRUE -DFT_DISABLE_HARFBUZZ=TRUE
 
 clone https://github.com/sammycage/plutovg plutovg "$PLUTOVG"
-build plutovg -DPLUTOVG_BUILD_EXAMPLES=OFF
+# no mmap: the font cache reads its files that way. Nothing here uses it (fonts
+# come from memory), an always failing stand-in is enough.
+mkdir -p "$PREFIX/mman/sys"
+cat > "$PREFIX/mman/sys/mman.h" <<'H'
+#pragma once
+#include <stddef.h>
+#include <sys/types.h>
+#define PROT_READ 1
+#define MAP_PRIVATE 2
+#define MAP_FAILED ((void*)-1)
+static inline void* mmap(void* a, size_t n, int p, int f, int fd, off_t o) { return MAP_FAILED; }
+static inline int munmap(void* a, size_t n) { return -1; }
+H
+build plutovg -DPLUTOVG_BUILD_EXAMPLES=OFF "-DCMAKE_C_FLAGS=$CFLAGS -I$PREFIX/mman"
 
 clone https://github.com/sammycage/plutosvg plutosvg "$PLUTOSVG"
 build plutosvg -DPLUTOSVG_ENABLE_FREETYPE=ON -DPLUTOSVG_BUILD_EXAMPLES=OFF
