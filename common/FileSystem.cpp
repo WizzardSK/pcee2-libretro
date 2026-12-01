@@ -2922,6 +2922,23 @@ bool FileSystem::DeleteSymbolicLink(const char* path, Error* error)
 	return true;
 }
 
+#ifdef __SWITCH2__
+
+// No file locks, and no second process to take one.
+FileSystem::POSIXLock::POSIXLock(int fd)
+	: m_fd(fd)
+{
+}
+
+FileSystem::POSIXLock::POSIXLock(std::FILE* fp)
+	: m_fd(fileno(fp))
+{
+}
+
+FileSystem::POSIXLock::~POSIXLock() = default;
+
+#else
+
 FileSystem::POSIXLock::POSIXLock(int fd)
 {
 	if (lockf(fd, F_LOCK, 0) == 0)
@@ -2953,5 +2970,7 @@ FileSystem::POSIXLock::~POSIXLock()
 	if (m_fd >= 0)
 		lockf(m_fd, F_ULOCK, m_fd);
 }
+
+#endif // __SWITCH2__
 
 #endif

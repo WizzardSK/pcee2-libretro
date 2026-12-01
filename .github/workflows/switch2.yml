@@ -48,7 +48,7 @@ jobs:
             echo "retro_* exported:"; $T-nm -D --defined-only $E | grep -c " T retro_"
             echo "UNDEF-BEGIN"; $T-nm -DC --undefined-only $E; echo "UNDEF-END"
             for l in $(find $DEVKITPRO -name "libounce.so*" -o -name "libstdc++.so*"); do echo "LIB $l"; $T-nm -D --defined-only $l; done | sed "s/.* //;s/@.*//" | sort -u > have.txt
-            wc -l have.txt; echo "MISSING-BEGIN"; $T-nm -D --undefined-only $E | grep " U " | sed "s/.* //;s/@.*//" | sort -u | comm -23 - have.txt; echo "MISSING-END"
+            wc -l have.txt; echo "MISSING-BEGIN"; $T-nm -D --undefined-only $E | grep " U " | sed "s/.* //;s/@.*//" | sort -u | comm -23 - have.txt | tee missing.txt; echo "MISSING-END"; [ ! -s missing.txt ] || exit 1
             $DEVKITPRO/tools/bin/elf2nro $E pcee2_libretro_libounce.nro && ls -la *.nro'
       - uses: actions/upload-artifact@v4
         with:
