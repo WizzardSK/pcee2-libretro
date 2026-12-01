@@ -3,6 +3,9 @@
 
 #include <bit>
 
+#ifdef __SWITCH2__
+#include <arpa/inet.h>
+#endif
 #include "common/Console.h"
 
 #ifdef __POSIX__

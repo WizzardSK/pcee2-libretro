@@ -16,6 +16,9 @@
 #define SD_SEND SHUT_WR
 #endif
 
+#ifdef __SWITCH2__
+#include <arpa/inet.h>
+#endif
 #include "TCP_Session.h"
 
 using namespace PacketReader;

@@ -21,6 +21,9 @@
 
 #include "fmt/format.h"
 
+#ifdef __SWITCH2__
+#include "common/Switch2/NXTime.h"
+#endif
 #include <optional>
 #include <chrono>
 

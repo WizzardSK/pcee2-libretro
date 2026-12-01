@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team
 // SPDX-License-Identifier: GPL-3.0+
 
+#ifndef __SWITCH2__
+
 #include "BuildVersion.h"
 #include "Common.h"
 #include "Host.h"
@@ -755,3 +757,29 @@ PINEServer::IPCBuffer PINEServer::ParseCommand(std::span<u8> buf, std::vector<u8
 	}
 	return IPCBuffer{(int)ret_cnt, MakeOkIPC(ret_buffer, ret_cnt)};
 }
+
+#else
+
+#include "PINE.h"
+
+// No local clients to serve.
+bool PINEServer::IsInitialized()
+{
+	return false;
+}
+
+int PINEServer::GetSlot()
+{
+	return PINE_DEFAULT_SLOT;
+}
+
+bool PINEServer::Initialize(int slot)
+{
+	return false;
+}
+
+void PINEServer::Deinitialize()
+{
+}
+
+#endif // __SWITCH2__

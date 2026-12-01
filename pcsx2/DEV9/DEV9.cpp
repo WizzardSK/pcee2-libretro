@@ -20,7 +20,9 @@
 #include <winioctl.h>
 #else
 #include <sys/types.h>
+#ifndef __SWITCH2__
 #include <sys/mman.h>
+#endif
 #include <err.h>
 #include <unistd.h>
 #endif
@@ -149,6 +151,8 @@ s32 DEV9init()
 			}
 		}
 	}
+#elif defined(__SWITCH2__)
+	dev9.eeprom = (u16*)eeprom;
 #else
 	hEeprom = open("eeprom.dat", O_RDWR, 0);
 

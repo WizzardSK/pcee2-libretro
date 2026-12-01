@@ -922,7 +922,7 @@ set(pcsx2DebugToolsHeaders
 set(pcsx2HostSources
 	Host/AudioStream.cpp
 	Host/CubebAudioStream.cpp
-	Host/SDLAudioStream.cpp)
+	$<$<NOT:$<BOOL:${SWITCH2}>>:Host/SDLAudioStream.cpp>)
 
 set(pcsx2HostHeaders
 	Host/AudioStream.h
@@ -948,7 +948,7 @@ set(pcsx2ImGuiHeaders
 set(pcsx2InputSources
 	Input/InputManager.cpp
 	Input/InputSource.cpp
-	Input/SDLInputSource.cpp
+	$<$<NOT:$<BOOL:${SWITCH2}>>:Input/SDLInputSource.cpp>
 )
 set(pcsx2InputHeaders
 	Input/InputManager.h
@@ -1294,6 +1294,11 @@ if(ANDROID)
 		android
 		log
 	)
+endif()
+
+if(SWITCH2)
+	# the headers libounce does not have
+	target_include_directories(PCSX2 PRIVATE ${CMAKE_SOURCE_DIR}/common/Switch2/include)
 endif()
 
 if(LINUX OR ANDROID OR SWITCH2)

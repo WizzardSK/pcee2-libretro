@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include "common/Assertions.h"
+#ifdef __SWITCH2__
+#include <arpa/inet.h>
+#endif
 #include "common/Console.h"
 
 #ifdef __POSIX__

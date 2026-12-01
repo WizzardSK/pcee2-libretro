@@ -26,6 +26,9 @@
 #include "common/StringUtil.h"
 #include "common/Threading.h"
 
+#ifdef __SWITCH2__
+#include "common/Switch2/NXTime.h"
+#endif
 #include <cctype>
 #include <ctime>
 #ifndef _WIN32

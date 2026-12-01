@@ -123,7 +123,9 @@ namespace Sessions
 						return std::nullopt;
 #elif defined(__POSIX__)
 					case EINVAL:
+#ifdef ESHUTDOWN
 					case ESHUTDOWN:
+#endif
 						// See WSAESHUTDOWN
 						//Console.WriteLn("DEV9: TCP: Recv() on shutdown socket");
 						return std::nullopt;

@@ -1256,6 +1256,25 @@ void GSFreeWrappedMemory(void* ptr, size_t size, size_t repeat)
 	s_fh = NULL;
 }
 
+#elif defined(__SWITCH2__)
+
+#include <malloc.h>
+
+// The copies behind the first are no mirrors here, but memory of their own: an access that wraps
+// past the end of GS memory stays in bounds and misses the wrapped data.
+void* GSAllocateWrappedMemory(size_t size, size_t repeat)
+{
+	void* const ptr = memalign(0x1000, size * repeat);
+	if (ptr)
+		std::memset(ptr, 0, size * repeat);
+	return ptr;
+}
+
+void GSFreeWrappedMemory(void* ptr, size_t size, size_t repeat)
+{
+	free(ptr);
+}
+
 #else
 
 #include <sys/mman.h>

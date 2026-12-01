@@ -117,7 +117,11 @@ std::unique_ptr<AudioStream> AudioStream::CreateStream(AudioBackend backend, u32
 			return CreateCubebAudioStream(sample_rate, parameters, driver_name, device_name, stretch_enabled, error);
 
 		case AudioBackend::SDL:
+#ifndef __SWITCH2__
 			return CreateSDLAudioStream(sample_rate, parameters, stretch_enabled, error);
+#else
+			return nullptr;
+#endif
 
 		case AudioBackend::Null:
 			return CreateNullStream(sample_rate, parameters.buffer_ms);
