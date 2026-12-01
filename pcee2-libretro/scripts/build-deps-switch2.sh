@@ -34,6 +34,8 @@ build() {
 
 clone https://github.com/madler/zlib zlib "$ZLIB"
 build zlib -DZLIB_BUILD_SHARED=OFF -DZLIB_BUILD_STATIC=ON -DZLIB_BUILD_TESTING=OFF -DZLIB_BUILD_MINIZIP=OFF
+# its package configuration asks for the shared library too
+rm -rf "$PREFIX/lib/cmake/zlib"
 
 clone https://github.com/pnggroup/libpng libpng "$LIBPNG"
 build libpng -DPNG_SHARED=OFF -DPNG_STATIC=ON -DPNG_TESTS=OFF -DPNG_TOOLS=OFF -DPNG_FRAMEWORK=OFF
