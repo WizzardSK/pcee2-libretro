@@ -145,6 +145,16 @@ void AbortWithMessage(const char* msg)
 static CPUInfo CalcCPUInfo()
 {
 	CPUInfo out;
+#ifdef __SWITCH2__
+	// cpuinfo doesn't know the system, and aborts when asked without knowing one.
+	// Eight A78C, two of them the system's.
+	out.name = "Switch 2";
+	out.num_threads = 6;
+	out.num_clusters = 1;
+	out.num_big_cores = 6;
+	out.num_small_cores = 0;
+	return out;
+#endif
 	out.name = cpuinfo_get_package(0)->name;
 	out.num_threads = cpuinfo_get_processors_count();
 	out.num_clusters = cpuinfo_get_clusters_count();

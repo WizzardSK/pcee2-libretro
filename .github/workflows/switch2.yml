@@ -43,14 +43,37 @@ jobs:
             grep "^FAILED" make.log | cut -c1-140 | head -120
             grep -E "error:" make.log | sort | uniq -c | sort -rn | cut -c1-230 | head -260
             [ $rc = 0 ] || exit $rc
+            grep -n "svcSetThreadCoreMask\|InfoType_CoreMask " -r $DEVKITPRO/libounce/include/switch/kernel/svc.h | head -4
             T=$DEVKITPRO/devkitA64/bin/aarch64-none-elf; E=build/pcee2_libretro_libounce.elf
             $T-readelf -dW $E | head -30
             echo "retro_* exported:"; $T-nm -D --defined-only $E | grep -c " T retro_"
             echo "UNDEF-BEGIN"; $T-nm -DC --undefined-only $E; echo "UNDEF-END"
             for l in $(find $DEVKITPRO -name "libounce.so*" -o -name "libstdc++.so*"); do echo "LIB $l"; $T-nm -D --defined-only $l; done | sed "s/.* //;s/@.*//" | sort -u > have.txt
-            wc -l have.txt; echo "MISSING-BEGIN"; $T-nm -D --undefined-only $E | grep " U " | sed "s/.* //;s/@.*//" | sort -u | comm -23 - have.txt | tee missing.txt; echo "MISSING-END"; [ ! -s missing.txt ] || exit 1
+            wc -l have.txt; echo "MISSING-BEGIN"; $T-nm -D --undefined-only $E | grep " U " | sed "s/.* //;s/@.*//" | sort -u | comm -23 - have.txt | tee missing.txt; echo "MISSING-END"; echo "own _M_start_thread: $($T-nm -C $E | grep -c "[tT] std::thread::_M_start_thread")"; $T-nm -DC --undefined-only $E | grep "_M_start_thread" && exit 1; [ ! -s missing.txt ] || exit 1
             $DEVKITPRO/tools/bin/elf2nro $E pcee2_libretro_libounce.nro && ls -la *.nro'
       - uses: actions/upload-artifact@v4
         with:
           name: pcee2_libretro_libounce
           path: pcee2_libretro_libounce.nro
+
+  # .gitlab-ci.yml's job, step by step as libounce-cmake.yml runs it.
+  buildbot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: The buildbot's commands
+        run: |
+          docker run --rm --user root -v "$PWD":/src -w /src reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
+            git config --global --add safe.directory "*"
+            set -e
+            export CI_PROJECT_DIR=/src CORENAME=pcee2 LIBNAME=pcee2_libretro_libounce.nro BUILD_DIR=build/libounce NUMPROC=$(nproc)
+            (source $DEVKITPRO/switch2vars.sh && NPROCS=$NUMPROC bash pcee2-libretro/scripts/build-deps-switch2.sh /src/deps) > deps.log 2>&1 || { tail -40 deps.log; exit 1; }
+            rm -rf deps/build; touch deps/done
+            source $DEVKITPRO/switch2vars.sh
+            export CFLAGS="$CFLAGS -DHAVE_LIBOUNCE=1" CXXFLAGS="$CXXFLAGS -DHAVE_LIBOUNCE=1"
+            CORE_ARGS="-DENABLE_LIBRETRO=ON -DENABLE_QT_UI=OFF -DENABLE_TESTS=OFF -DUSE_VULKAN=OFF -DENABLE_PARALLEL_GS=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.18 -DCMAKE_PREFIX_PATH=/src/deps -DCMAKE_FIND_ROOT_PATH=/src/deps"
+            cmake $CORE_ARGS . -B$BUILD_DIR -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/libounce/cmake/Switch2.cmake -DOUNCE_SHARED=ON -DSWITCH2=ON -DLIBRETRO_SUFFIX=_libounce > make.log 2>&1 || { tail -40 make.log; exit 1; }
+            cmake --build $BUILD_DIR --target pcee2_libretro --config Release -- -j $NUMPROC >> make.log 2>&1 || { grep -E "error:" make.log | head -40; tail -20 make.log; exit 1; }
+            $DEVKITPRO/tools/bin/elf2nro $BUILD_DIR/pcee2_libretro_libounce.elf $LIBNAME; ls -la $LIBNAME'

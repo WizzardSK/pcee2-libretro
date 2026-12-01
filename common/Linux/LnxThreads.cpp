@@ -24,6 +24,7 @@
 #endif
 #elif defined(__SWITCH2__)
 #include <sched.h>
+#include "common/Switch2/NXThread.h"
 #else
 #include <pthread_np.h>
 #endif
@@ -276,6 +277,9 @@ bool Threading::Thread::Start(EntryPoint func)
 void* Threading::Thread::ThreadProc(void* param)
 {
 	std::unique_ptr<EntryPoint> entry(static_cast<EntryPoint*>(param));
+#ifdef __SWITCH2__
+	NXThread::UseAllCores();
+#endif
 	(*entry.get())();
 	return nullptr;
 }
@@ -289,6 +293,11 @@ bool Threading::Thread::Start(EntryPoint func)
 	pthread_attr_t attrs;
 	bool has_attributes = false;
 
+#ifdef __SWITCH2__
+	// The system's default is far less than these threads are used to.
+	if (m_stack_size == 0)
+		m_stack_size = NXThread::STACK_SIZE;
+#endif
 	if (m_stack_size != 0)
 	{
 		has_attributes = true;

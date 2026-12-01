@@ -3935,7 +3935,11 @@ void VMManager::SetHardwareDependentDefaultSettings(SettingsInterface& si)
 {
 	VMManager::EnsureCPUInfoInitialized();
 
+#ifdef __SWITCH2__
+	const u32 core_count = GetCPUInfo().num_big_cores; // cpuinfo aborts there
+#else
 	const u32 core_count = cpuinfo_get_cores_count();
+#endif
 	if (core_count == 0)
 	{
 		Console.Error("Invalid CPU count returned");

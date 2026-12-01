@@ -191,6 +191,8 @@ elseif(SWITCH2)
 		Switch2/NXJit.cpp
 		Switch2/NXJit.h
 		Switch2/NXMisc.cpp
+		Switch2/NXThread.cpp
+		Switch2/NXThread.h
 	)
 else()
 	if(PCSX2_SPLIT_CODE_SIM)

@@ -82,6 +82,10 @@ include:
   - project: 'libretro-infrastructure/ci-templates'
     file: '/webos-cmake.yml'
 
+  # Nintendo Switch 2 (libounce).
+  - project: 'libretro-infrastructure/ci-templates'
+    file: '/libounce-cmake.yml'
+
 # The stock libretro build images are ancient Ubuntu (xenial/bionic): their
 # CMake (3.20), gcc, and system libs (PNG 1.2, zstd, webp, lz4) are far too old
 # for PCSX2's pinned versions (PNG 1.6.40, zstd 1.5.5, ...). Override the image
@@ -495,3 +499,39 @@ libretro-build-webos-aarch64:
       chmod +x /tmp/webos-cmake
       cat /tmp/webos-cmake
     - CMAKE=/tmp/webos-cmake HOST=aarch64-webos-linux-gnu PCEE2_SDL_STATIC=1 bash pcee2-libretro/scripts/build-deps-linux.sh "$CI_PROJECT_DIR/deps"
+
+# Nintendo Switch 2 (libounce): OpenGL ES through the frontend, no SDL, network or
+# fastmem. The image has neither the dependencies' versions nor plutosvg and
+# rapidyaml, so they are built first (build-deps-switch2.sh). allow_failure while
+# it is new.
+libretro-build-libounce-aarch64:
+  allow_failure: true
+  retry: 2
+  extends:
+    - .libretro-libounce-cmake-aarch64
+    - .core-defs
+  variables:
+    CORE_ARGS: >-
+      -DENABLE_LIBRETRO=ON
+      -DENABLE_QT_UI=OFF
+      -DENABLE_TESTS=OFF
+      -DUSE_VULKAN=OFF
+      -DENABLE_PARALLEL_GS=OFF
+      -DCMAKE_POLICY_VERSION_MINIMUM=3.18
+      -DCMAKE_PREFIX_PATH=$CI_PROJECT_DIR/deps
+      -DCMAKE_FIND_ROOT_PATH=$CI_PROJECT_DIR/deps
+  cache:
+    key:
+      files:
+        - pcee2-libretro/scripts/build-deps-switch2.sh
+        - pcee2-libretro/scripts/deps.versions
+      prefix: libounce-aarch64
+    paths:
+      - deps/
+  before_script:
+    - !reference [.libretro-libounce-cmake, before_script]
+    - MEMGB=$(awk '/MemTotal/{print int($2/1024/1024)}' /proc/meminfo); CAP=$((MEMGB/2)); [ "$CAP" -lt 1 ] && CAP=1; [ "$NUMPROC" -gt "$CAP" ] && NUMPROC=$CAP; [ "$NUMPROC" -lt 1 ] && NUMPROC=1; export NUMPROC
+    - |
+      if [ ! -f "$CI_PROJECT_DIR/deps/done" ]; then
+        (source $DEVKITPRO/switch2vars.sh && NPROCS=$NUMPROC bash pcee2-libretro/scripts/build-deps-switch2.sh "$CI_PROJECT_DIR/deps") && rm -rf deps/build && touch deps/done
+      fi

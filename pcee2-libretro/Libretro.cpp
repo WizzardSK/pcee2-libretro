@@ -2412,7 +2412,13 @@ bool retro_load_game(const struct retro_game_info* game)
 			s_metal_readback = true;
 		}
 #endif
+#ifdef PCSX2_SPLIT_CODE
+		// The software renderer has no device of its own to present with there: the only context is
+		// the frontend's.
+		else if (std::strcmp(renderer, "opengl") == 0 || std::strcmp(renderer, "software") == 0)
+#else
 		else if (std::strcmp(renderer, "opengl") == 0)
+#endif
 			s_hw_render = HWRender::OpenGL;
 		else if (std::strcmp(renderer, "software") != 0)
 			s_hw_render = HWRender::Vulkan;

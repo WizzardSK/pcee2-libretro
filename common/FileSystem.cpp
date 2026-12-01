@@ -331,6 +331,13 @@ bool Path::IsAbsolute(const std::string_view path)
 			   path[1] == ':' && (path[2] == '/' || path[2] == '\\')) ||
 		   (path.length() >= 3 && path[0] == '\\' && path[1] == '\\');
 #else
+#ifdef __SWITCH2__
+	// device paths, sdmc:/retroarch/...
+	const size_t colon = path.find(':');
+	if (colon != std::string_view::npos && colon > 0 && path.substr(colon).starts_with(":/") &&
+		path.substr(0, colon).find('/') == std::string_view::npos)
+		return true;
+#endif
 	return (path.length() >= 1 && path[0] == '/');
 #endif
 }
@@ -436,6 +443,11 @@ std::string Path::RealPath(const std::string_view path)
 	}
 
 #else
+#ifdef __SWITCH2__
+	// No links on the card, and the device (sdmc:) is no component below a root.
+	return Path::Canonicalize(path);
+#endif
+
 	// Why this monstrosity instead of calling realpath()? realpath() only works on files that exist.
 	std::string basepath;
 	std::string symlink;
