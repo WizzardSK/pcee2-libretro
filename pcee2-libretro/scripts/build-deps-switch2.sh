@@ -69,11 +69,22 @@ build plutosvg -DPLUTOSVG_ENABLE_FREETYPE=ON -DPLUTOSVG_BUILD_EXAMPLES=OFF
 
 clone https://github.com/biojppm/rapidyaml rapidyaml "$RAPIDYAML"
 git -C rapidyaml submodule update -q --init --recursive --depth 1
-# it knows its platforms by name; what it says of this one only decides where
-# the package configuration goes
+# it knows its platforms by name and, of one it doesn't, not where the package
+# configuration goes: a small one of our own
 sed -i 's/c4_err("unknown platform\./message(STATUS "unknown platform./' rapidyaml/ext/c4core/cmake/c4Project.cmake
-grep -n 'unknown platform' -B4 -A2 rapidyaml/ext/c4core/cmake/c4Project.cmake
 build rapidyaml
+mkdir -p "$PREFIX/lib/cmake/ryml"
+cat > "$PREFIX/lib/cmake/ryml/rymlConfig.cmake" <<'C'
+get_filename_component(_ryml_prefix "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+file(GLOB _ryml_c4core "${_ryml_prefix}/lib/libc4core.a")
+if(NOT TARGET ryml::ryml)
+	add_library(ryml::ryml STATIC IMPORTED)
+	set_target_properties(ryml::ryml PROPERTIES
+		IMPORTED_LOCATION "${_ryml_prefix}/lib/libryml.a"
+		INTERFACE_INCLUDE_DIRECTORIES "${_ryml_prefix}/include"
+		INTERFACE_LINK_LIBRARIES "${_ryml_c4core}")
+endif()
+C
 
 # libpcap's headers only: DEV9 compiles against them but loads the library at
 # run time, and there is none to load.
