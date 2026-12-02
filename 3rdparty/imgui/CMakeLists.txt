@@ -25,7 +25,7 @@ target_link_libraries(imgui PUBLIC plutosvg::plutosvg)
 set_property(TARGET imgui PROPERTY CXX_STANDARD 17)
 set_property(TARGET imgui PROPERTY CXX_STANDARD_REQUIRED ON)
 
-if(SWITCH2)
+if(NINTENDO_SWITCH2)
 	# fork() and execvp() of a file manager
 	target_compile_definitions(imgui PUBLIC IMGUI_DISABLE_DEFAULT_SHELL_FUNCTIONS)
 endif()

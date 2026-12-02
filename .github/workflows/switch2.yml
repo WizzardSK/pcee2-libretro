@@ -31,7 +31,7 @@ jobs:
             source $DEVKITPRO/switch2vars.sh
             export CFLAGS="$CFLAGS -DHAVE_LIBOUNCE=1" CXXFLAGS="$CXXFLAGS -DHAVE_LIBOUNCE=1"
             cmake . -Bbuild -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/libounce/cmake/Switch2.cmake \
-              -DOUNCE_SHARED=ON -DSWITCH2=ON -DLIBRETRO_SUFFIX=_libounce -DENABLE_LIBRETRO=ON -DENABLE_QT_UI=OFF -DENABLE_TESTS=OFF \
+              -DOUNCE_SHARED=ON -DLIBRETRO_SUFFIX=_libounce -DENABLE_LIBRETRO=ON -DENABLE_QT_UI=OFF -DENABLE_TESTS=OFF \
               -DUSE_VULKAN=OFF -DENABLE_PARALLEL_GS=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.18 \
               -DCMAKE_PREFIX_PATH=/src/deps -DCMAKE_FIND_ROOT_PATH=/src/deps'
       - name: Build
@@ -74,6 +74,6 @@ jobs:
             source $DEVKITPRO/switch2vars.sh
             export CFLAGS="$CFLAGS -DHAVE_LIBOUNCE=1" CXXFLAGS="$CXXFLAGS -DHAVE_LIBOUNCE=1"
             CORE_ARGS="-DENABLE_LIBRETRO=ON -DENABLE_QT_UI=OFF -DENABLE_TESTS=OFF -DUSE_VULKAN=OFF -DENABLE_PARALLEL_GS=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.18 -DCMAKE_PREFIX_PATH=/src/deps -DCMAKE_FIND_ROOT_PATH=/src/deps"
-            cmake $CORE_ARGS . -B$BUILD_DIR -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/libounce/cmake/Switch2.cmake -DOUNCE_SHARED=ON -DSWITCH2=ON -DLIBRETRO_SUFFIX=_libounce > make.log 2>&1 || { tail -40 make.log; exit 1; }
+            cmake $CORE_ARGS . -B$BUILD_DIR -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/libounce/cmake/Switch2.cmake -DOUNCE_SHARED=ON -DLIBRETRO_SUFFIX=_libounce > make.log 2>&1 || { tail -40 make.log; exit 1; }
             cmake --build $BUILD_DIR --target pcee2_libretro --config Release -- -j $NUMPROC >> make.log 2>&1 || { grep -E "error:" make.log | head -40; tail -20 make.log; exit 1; }
             $DEVKITPRO/tools/bin/elf2nro $BUILD_DIR/pcee2_libretro_libounce.elf $LIBNAME; ls -la $LIBNAME'

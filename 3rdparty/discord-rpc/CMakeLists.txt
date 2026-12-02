@@ -39,7 +39,7 @@ elseif(APPLE_EMBEDDED)
 		src/connection_unix.cpp
 		src/discord_register_stub.cpp
 	)
-elseif(SWITCH2)
+elseif(NINTENDO_SWITCH2)
 	# no Discord client to talk to
 	target_sources(discord-rpc PRIVATE
 		src/connection_stub.cpp

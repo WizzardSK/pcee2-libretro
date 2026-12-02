@@ -46,7 +46,7 @@ endif()
 #-------------------------------------------------------------------------------
 # Path and lib option
 #-------------------------------------------------------------------------------
-if(ANDROID OR WEBOS OR SWITCH2)
+if(ANDROID OR WEBOS OR NINTENDO_SWITCH2)
 	# None of the desktop display or diagnostic stacks exist on either: no X
 	# server, no Wayland compositor, no session bus, no libbacktrace.
 	set(ENABLE_SETCAP OFF)
@@ -171,7 +171,7 @@ elseif("${PCSX2_TARGET_PROCESSOR}" STREQUAL "arm64" OR "${PCSX2_TARGET_PROCESSOR
 	if(APPLE)
 		# Min spec is an M1
 		add_compile_options("-march=armv8.4-a" "-mcpu=apple-m1")
-	elseif(SWITCH2)
+	elseif(NINTENDO_SWITCH2)
 		# The toolchain file names the console's CPU (Cortex-A78C).
 	elseif(ANDROID)
 		# armv8.0 is the floor for arm64-v8a: phones without the 8.1 atomics
@@ -216,10 +216,10 @@ elseif("${PCSX2_TARGET_PROCESSOR}" STREQUAL "arm64" OR "${PCSX2_TARGET_PROCESSOR
 	# apart as it needs to. The page size is deliberately left alone: 16K page
 	# devices exist and VMManager copes with a host page smaller than the built
 	# one, not the other way around.
-	if(ANDROID OR SWITCH2)
+	if(ANDROID OR NINTENDO_SWITCH2)
 		list(APPEND PCSX2_DEFS OVERRIDE_HOST_CACHE_LINE_SIZE=64)
 	endif()
-	if(SWITCH2)
+	if(NINTENDO_SWITCH2)
 		list(APPEND PCSX2_DEFS OVERRIDE_HOST_PAGE_SIZE=0x1000)
 	endif()
 else()

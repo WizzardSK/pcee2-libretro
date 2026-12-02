@@ -922,7 +922,7 @@ set(pcsx2DebugToolsHeaders
 set(pcsx2HostSources
 	Host/AudioStream.cpp
 	Host/CubebAudioStream.cpp
-	$<$<NOT:$<BOOL:${SWITCH2}>>:Host/SDLAudioStream.cpp>)
+	$<$<NOT:$<BOOL:${NINTENDO_SWITCH2}>>:Host/SDLAudioStream.cpp>)
 
 set(pcsx2HostHeaders
 	Host/AudioStream.h
@@ -948,7 +948,7 @@ set(pcsx2ImGuiHeaders
 set(pcsx2InputSources
 	Input/InputManager.cpp
 	Input/InputSource.cpp
-	$<$<NOT:$<BOOL:${SWITCH2}>>:Input/SDLInputSource.cpp>
+	$<$<NOT:$<BOOL:${NINTENDO_SWITCH2}>>:Input/SDLInputSource.cpp>
 )
 set(pcsx2InputHeaders
 	Input/InputManager.h
@@ -1296,15 +1296,15 @@ if(ANDROID)
 	)
 endif()
 
-if(SWITCH2)
+if(NINTENDO_SWITCH2)
 	# the headers libounce does not have
 	target_include_directories(PCSX2 PRIVATE ${CMAKE_SOURCE_DIR}/common/Switch2/include)
 endif()
 
-if(LINUX OR ANDROID OR SWITCH2)
+if(LINUX OR ANDROID OR NINTENDO_SWITCH2)
 	# A television has no optical drive and no udev to find one with, so webOS
 	# takes the same empty implementation as iOS and tvOS.
-	if(WEBOS OR SWITCH2)
+	if(WEBOS OR NINTENDO_SWITCH2)
 		target_sources(PCSX2 PRIVATE
 			${pcsx2NullDriveSources}
 			${pcsx2LinuxHeaders}
@@ -1362,7 +1362,7 @@ target_link_libraries(PCSX2_FLAGS INTERFACE
 	simpleini
 	freesurround
 	Freetype::Freetype
-	$<$<NOT:$<BOOL:${SWITCH2}>>:SDL3::SDL3>
+	$<$<NOT:$<BOOL:${NINTENDO_SWITCH2}>>:SDL3::SDL3>
 	ZLIB::ZLIB
 	LZ4::LZ4
 	SoundTouch::SoundTouch

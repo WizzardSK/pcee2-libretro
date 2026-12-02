@@ -183,7 +183,7 @@ elseif(APPLE)
 			"-framework IOKit"
 		)
 	endif()
-elseif(SWITCH2)
+elseif(NINTENDO_SWITCH2)
 	target_compile_definitions(common PUBLIC PCSX2_SPLIT_CODE)
 	target_sources(common PRIVATE
 		Linux/LnxThreads.cpp
@@ -209,7 +209,7 @@ else()
 	# have none of the desktop session pieces below it.
 	if(ANDROID)
 		target_link_libraries(common PRIVATE log)
-	elseif(NOT WEBOS AND NOT SWITCH2)
+	elseif(NOT WEBOS AND NOT NINTENDO_SWITCH2)
 		target_include_directories(common PRIVATE
 			${DBUS_INCLUDE_DIRS}
 		)
@@ -242,7 +242,7 @@ if (USE_GCC AND CMAKE_INTERPROCEDURAL_OPTIMIZATION)
 	set_source_files_properties(FastJmp.cpp PROPERTIES COMPILE_FLAGS -fno-lto)
 endif()
 
-if(NOT WIN32 AND NOT ANDROID AND NOT APPLE_EMBEDDED AND NOT WEBOS AND NOT SWITCH2)
+if(NOT WIN32 AND NOT ANDROID AND NOT APPLE_EMBEDDED AND NOT WEBOS AND NOT NINTENDO_SWITCH2)
 	# libcurl-based HTTPDownloader. None of Android, iOS, tvOS or webOS have a
 	# libcurl to link against, and a libretro core has nothing to download -
 	# HTTPDownloader::Create() there returns nothing and the callers

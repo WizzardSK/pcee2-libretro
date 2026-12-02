@@ -48,7 +48,7 @@ else()
 endif()
 # The frontend has the pads and the sound; the Switch 2 has no SDL3 to link
 # against, and these are all the core uses it for.
-if(NOT SWITCH2)
+if(NOT NINTENDO_SWITCH2)
 	find_package(SDL3 3.2.6 REQUIRED)
 endif()
 find_package(Freetype 2.10 REQUIRED) # 2.10 is the first with COLRv0 support, which we need for rendering emoji
@@ -88,7 +88,7 @@ if (WIN32)
 	endif()
 	add_subdirectory(3rdparty/winwil EXCLUDE_FROM_ALL)
 	find_package(Vtune)
-elseif(ANDROID OR APPLE_EMBEDDED OR WEBOS OR SWITCH2)
+elseif(ANDROID OR APPLE_EMBEDDED OR WEBOS OR NINTENDO_SWITCH2)
 	# Everything above comes from the prefix built by
 	# pcee2-libretro/scripts/build-deps-android.sh, or build-deps-macos.sh with
 	# APPLE_PLATFORM set to ios or tvos, or build-deps-linux.sh driven through

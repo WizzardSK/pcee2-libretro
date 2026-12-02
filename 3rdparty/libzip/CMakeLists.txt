@@ -30,7 +30,7 @@ list(APPEND CMAKE_REQUIRED_DEFINITIONS -D__STDC_WANT_LIB_EXT1__=1)
 
 # Replaced these dynamic checks with static, otherwise XCode is slow to configure.
 # the Switch is POSIX enough, but CMake does not call it UNIX
-if(SWITCH2)
+if(NINTENDO_SWITCH2)
 	set(UNIX TRUE)
 endif()
 set(HAVE__CLOSE ${MSVC})
