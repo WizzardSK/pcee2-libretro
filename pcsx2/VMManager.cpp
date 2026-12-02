@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include "Achievements.h"
-#include "common/Switch2/NXStep.h"
 #include "Common.h" // g_ArcadeMode
 #include "BuildVersion.h"
 #include "CDVD/CDVD.h"
@@ -435,13 +434,11 @@ bool VMManager::Internal::CPUThreadInitialize()
 
 	LogCPUCapabilities();
 
-	NX_STEP("allocating memory");
 	if (!SysMemory::Allocate())
 	{
 		Host::ReportErrorAsync("Error", "Failed to allocate VM memory.");
 		return false;
 	}
-	NX_STEP("memory allocated");
 
 	InitializeCPUProviders();
 
@@ -449,9 +446,7 @@ bool VMManager::Internal::CPUThreadInitialize()
 
 	// We want settings loaded so we choose the correct renderer for big picture mode.
 	// This also sorts out input sources.
-	NX_STEP("CPU providers, USB");
 	LoadSettings();
-	NX_STEP("settings loaded");
 
 	if (EmuConfig.Achievements.Enabled)
 		Achievements::Initialize();
@@ -460,7 +455,6 @@ bool VMManager::Internal::CPUThreadInitialize()
 
 	if (EmuConfig.EnableDiscordPresence)
 		InitializeDiscordPresence();
-	NX_STEP("CPU thread initialized");
 
 	// Check for advanced settings status and warn the user if its enabled
 	if (Host::GetBaseBoolSettingValue("UI", "ShowAdvancedSettings", false))
@@ -646,19 +640,12 @@ void VMManager::LoadSettings()
 
 	std::unique_lock<std::mutex> lock = Host::GetSettingsLock();
 	SettingsInterface* si = Host::GetSettingsInterface();
-	NX_STEP("core settings");
 	LoadCoreSettings(*si);
-	NX_STEP("pad config");
 	Pad::LoadConfig(*si);
-	NX_STEP("host settings");
 	Host::LoadSettings(*si, lock);
-	NX_STEP("input sources");
 	InputManager::ReloadSources(*si, lock);
-	NX_STEP("input bindings");
 	LoadInputBindings(*si, lock);
-	NX_STEP("logging settings");
 	UpdateLoggingSettings(*si);
-	NX_STEP("settings done");
 
 	if (HasValidOrInitializingVM())
 	{
@@ -1624,7 +1611,6 @@ VMBootResult VMManager::Initialize(const VMBootParameters& boot_params, Error* e
 	// (or make it thread-local, but that seems silly.)
 	Host::CancelGameListRefresh();
 
-	NX_STEP("VM initializing");
 	s_state.store(VMState::Initializing, std::memory_order_release);
 	s_vm_thread_handle = Threading::ThreadHandle::GetForCallingThread();
 	Host::OnVMStarting();
@@ -3060,9 +3046,11 @@ void VMManager::UpdateCPUImplementations()
 	CpuVU0 = EmuConfig.Cpu.Recompiler.EnableVU0 ? static_cast<BaseVUmicroCPU*>(&CpuMicroVU0) : static_cast<BaseVUmicroCPU*>(&CpuIntVU0);
 	CpuVU1 = EmuConfig.Cpu.Recompiler.EnableVU1 ? static_cast<BaseVUmicroCPU*>(&CpuMicroVU1) : static_cast<BaseVUmicroCPU*>(&CpuIntVU1);
 #endif
-	NX_STEP("CPUs: EE {}, IOP {}, VU0 {}, VU1 {}", Cpu == &recCpu ? "recompiler" : "interpreter",
+#ifdef __SWITCH2__
+	Console.WriteLnFmt("[Switch 2] CPUs: EE {}, IOP {}, VU0 {}, VU1 {}", Cpu == &recCpu ? "recompiler" : "interpreter",
 		psxCpu == &psxRec ? "recompiler" : "interpreter", CpuVU0 == &CpuMicroVU0 ? "recompiler" : "interpreter",
 		CpuVU1 == &CpuMicroVU1 ? "recompiler" : "interpreter");
+#endif
 }
 
 void VMManager::Internal::ClearCPUExecutionCaches()

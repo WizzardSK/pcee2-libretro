@@ -31,7 +31,6 @@
 #include <vector>
 
 #include "common/Assertions.h"
-#include "common/Switch2/NXStep.h"
 #ifdef __SWITCH2__
 #include "common/Switch2/NXJit.h"
 #endif
@@ -1434,11 +1433,9 @@ void LibretroHost::CPUThreadMain()
 			s_running.load(std::memory_order_acquire))
 			std::this_thread::sleep_for(std::chrono::milliseconds(1));
 
-		NX_STEP("context ready");
 		if (init_ok)
 		{
 			VMManager::ApplySettings();
-			NX_STEP("settings applied");
 
 			if (VMManager::Initialize(s_boot_params) == VMBootResult::StartupSuccess)
 			{
@@ -1750,7 +1747,6 @@ static void OnGLContextReset(void)
 #ifdef __SWITCH2__
 	GLLibretro::GetFrontendProcAddress = s_gl_hw_render.get_proc_address;
 #endif
-	NX_STEP("GL context reset");
 	Error error;
 	if (!GLLibretro::CaptureFrontendContext(&error))
 	{
@@ -3510,14 +3506,6 @@ static void SyncReadbackGeometry(u32 width, u32 height)
 
 void retro_run(void)
 {
-#ifdef __SWITCH2__
-	static bool s_ran;
-	if (!s_ran)
-	{
-		s_ran = true;
-		NX_STEP("first retro_run");
-	}
-#endif
 	// apply core option changes on the fly
 	bool options_updated = false;
 	if (s_environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE, &options_updated) && options_updated &&
