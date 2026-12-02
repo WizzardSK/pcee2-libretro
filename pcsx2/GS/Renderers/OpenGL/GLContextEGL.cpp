@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include "GS/Renderers/OpenGL/GLContextEGL.h"
+#include "common/Switch2/NXStep.h"
 
 #ifdef __SWITCH2__
 #include "GS/Renderers/OpenGL/GLLibretro.h"
@@ -34,7 +35,10 @@ static void UnloadEGL()
 
 static void* GetEGLSymbol(const char* name)
 {
-	return reinterpret_cast<void*>(GLLibretro::GetFrontendProcAddress(name));
+	void* const sym = reinterpret_cast<void*>(GLLibretro::GetFrontendProcAddress(name));
+	if (!sym)
+		Console.WarningFmt("[Switch 2] EGL: the frontend has no {}", name);
+	return sym;
 }
 
 #else
@@ -144,14 +148,17 @@ bool GLContextEGL::CaptureCurrentContext(EGLDisplay* display, EGLContext* contex
 	};
 
 	Error load_error;
+	NX_STEP("loading EGL");
 	if (!LoadGLADEGL(EGL_NO_DISPLAY, &load_error))
 	{
 		Console.WarningFmt("EGL: {}", load_error.GetDescription());
 		return fail();
 	}
 
+	NX_STEP("EGL loaded, asking for the current context");
 	EGLDisplay current_display = eglGetCurrentDisplay();
 	EGLContext current_context = eglGetCurrentContext();
+	NX_STEP("current display {}, context {}", static_cast<void*>(current_display), static_cast<void*>(current_context));
 	if (current_display == EGL_NO_DISPLAY || current_context == EGL_NO_CONTEXT)
 		return fail(); // nothing wrong here: the caller's context is a GLX or WGL one
 

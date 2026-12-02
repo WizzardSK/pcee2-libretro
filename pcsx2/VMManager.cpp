@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include "Achievements.h"
+#include "common/Switch2/NXStep.h"
 #include "Common.h" // g_ArcadeMode
 #include "BuildVersion.h"
 #include "CDVD/CDVD.h"
@@ -434,11 +435,13 @@ bool VMManager::Internal::CPUThreadInitialize()
 
 	LogCPUCapabilities();
 
+	NX_STEP("allocating memory");
 	if (!SysMemory::Allocate())
 	{
 		Host::ReportErrorAsync("Error", "Failed to allocate VM memory.");
 		return false;
 	}
+	NX_STEP("memory allocated");
 
 	InitializeCPUProviders();
 
@@ -446,7 +449,9 @@ bool VMManager::Internal::CPUThreadInitialize()
 
 	// We want settings loaded so we choose the correct renderer for big picture mode.
 	// This also sorts out input sources.
+	NX_STEP("CPU providers, USB");
 	LoadSettings();
+	NX_STEP("settings loaded");
 
 	if (EmuConfig.Achievements.Enabled)
 		Achievements::Initialize();
@@ -455,6 +460,7 @@ bool VMManager::Internal::CPUThreadInitialize()
 
 	if (EmuConfig.EnableDiscordPresence)
 		InitializeDiscordPresence();
+	NX_STEP("CPU thread initialized");
 
 	// Check for advanced settings status and warn the user if its enabled
 	if (Host::GetBaseBoolSettingValue("UI", "ShowAdvancedSettings", false))
@@ -1611,6 +1617,7 @@ VMBootResult VMManager::Initialize(const VMBootParameters& boot_params, Error* e
 	// (or make it thread-local, but that seems silly.)
 	Host::CancelGameListRefresh();
 
+	NX_STEP("VM initializing");
 	s_state.store(VMState::Initializing, std::memory_order_release);
 	s_vm_thread_handle = Threading::ThreadHandle::GetForCallingThread();
 	Host::OnVMStarting();
