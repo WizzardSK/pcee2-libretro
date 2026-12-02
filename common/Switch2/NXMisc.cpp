@@ -7,6 +7,7 @@
 #include "common/Threading.h"
 #include "common/WindowInfo.h"
 
+#include <cstdio>
 #include <ctime>
 #include <functional>
 #include <unistd.h>
@@ -76,4 +77,20 @@ void Threading::SleepUntil(u64 ticks)
 	ts.tv_sec = static_cast<time_t>((ticks - now) / 1000000000ULL);
 	ts.tv_nsec = static_cast<long>((ticks - now) % 1000000000ULL);
 	nanosleep(&ts, nullptr);
+}
+
+#include "common/Switch2/NXStep.h"
+
+void NXStep(const std::string& step)
+{
+	Console.WriteLnFmt("[Switch 2] {}", step);
+	static bool s_started;
+	FILE* const f = std::fopen("sdmc:/retroarch/pcee2-steps.txt", s_started ? "a" : "w");
+	s_started = true;
+	if (!f)
+		return;
+	std::fprintf(f, "%s\n", step.c_str());
+	std::fflush(f);
+	fsync(fileno(f));
+	std::fclose(f);
 }

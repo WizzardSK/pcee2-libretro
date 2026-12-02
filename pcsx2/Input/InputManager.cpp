@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include "ImGui/ImGuiManager.h"
+#include "common/Switch2/NXStep.h"
 #include "Input/InputManager.h"
 #include "Input/InputSource.h"
 #include "SIO/Pad/Pad.h"
@@ -611,8 +612,10 @@ void InputManager::AddBindings(const std::vector<std::string>& bindings, const I
 	bool migrate = false;
 	for (const std::string& binding : bindings)
 	{
+		NX_STEP("binding {} {}", key ? key : "", binding);
 		std::shared_ptr<InputBinding> ibinding = AddBinding(binding, handler);
 		ibindings.push_back(ibinding);
+		NX_STEP("binding added");
 
 		if (ibinding)
 		{

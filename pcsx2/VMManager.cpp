@@ -646,12 +646,19 @@ void VMManager::LoadSettings()
 
 	std::unique_lock<std::mutex> lock = Host::GetSettingsLock();
 	SettingsInterface* si = Host::GetSettingsInterface();
+	NX_STEP("core settings");
 	LoadCoreSettings(*si);
+	NX_STEP("pad config");
 	Pad::LoadConfig(*si);
+	NX_STEP("host settings");
 	Host::LoadSettings(*si, lock);
+	NX_STEP("input sources");
 	InputManager::ReloadSources(*si, lock);
+	NX_STEP("input bindings");
 	LoadInputBindings(*si, lock);
+	NX_STEP("logging settings");
 	UpdateLoggingSettings(*si);
+	NX_STEP("settings done");
 
 	if (HasValidOrInitializingVM())
 	{
