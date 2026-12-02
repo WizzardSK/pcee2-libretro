@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include <algorithm>
+#include <atomic>
 #include <cstdio>
 #include <cstdlib>
 #include <mutex>
@@ -17,7 +18,17 @@ namespace NXJit
 	void Free(u8* code);
 	u8* GetWritable(const u8* code);
 	void Publish(u8* code, size_t size);
+	void TakeStats(u64* calls, u64* bytes, u64* micros);
 } // namespace NXJit
+
+static std::atomic<u64> s_publish_calls, s_publish_bytes, s_publish_ticks;
+
+void NXJit::TakeStats(u64* calls, u64* bytes, u64* micros)
+{
+	*calls = s_publish_calls.exchange(0);
+	*bytes = s_publish_bytes.exchange(0);
+	*micros = armTicksToNs(s_publish_ticks.exchange(0)) / 1000;
+}
 
 static std::mutex s_lock;
 static std::vector<Jit*> s_jits;
@@ -83,6 +94,7 @@ void NXJit::Publish(u8* code, size_t size)
 	if (!jit || !size)
 		return;
 
+	const u64 start = armGetSystemTick();
 	const size_t offset = code - static_cast<u8*>(jit->rx_addr);
 	u8* const written = static_cast<u8*>(jit->rw_addr) + offset;
 	if (jit->type == JitType_CodeMemory)
@@ -101,4 +113,7 @@ void NXJit::Publish(u8* code, size_t size)
 		}
 	}
 	armICacheInvalidate(code, size);
+	s_publish_calls.fetch_add(1, std::memory_order_relaxed);
+	s_publish_bytes.fetch_add(size, std::memory_order_relaxed);
+	s_publish_ticks.fetch_add(armGetSystemTick() - start, std::memory_order_relaxed);
 }

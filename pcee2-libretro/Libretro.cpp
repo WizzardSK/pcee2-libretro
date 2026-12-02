@@ -32,6 +32,9 @@
 
 #include "common/Assertions.h"
 #include "common/Switch2/NXStep.h"
+#ifdef __SWITCH2__
+#include "common/Switch2/NXJit.h"
+#endif
 #include "common/Console.h"
 #include "common/CrashHandler.h"
 #include "common/Error.h"
@@ -3263,6 +3266,19 @@ static bool FrontendAheadOfAudio()
 	}
 	if (s_pace_stats.calls >= 600)
 	{
+#ifdef __SWITCH2__
+		{
+			// How fast it really runs, and what making compiled code executable costs.
+			static auto s_last = std::chrono::steady_clock::now();
+			const auto now = std::chrono::steady_clock::now();
+			const double secs = std::chrono::duration<double>(now - s_last).count();
+			s_last = now;
+			u64 calls, bytes, micros;
+			NXJit::TakeStats(&calls, &bytes, &micros);
+			Console.WriteLnFmt("[Switch 2] {:.1f} s: {:.1f} frames/s emulated, code published {} times ({} KB) in {} ms",
+				secs, secs > 0 ? s_pace_stats.frames / secs : 0.0, calls, bytes / 1024, micros / 1000);
+		}
+#endif
 		// A line only when the pacing had something to do in that time
 		if (s_pace_stats.held || s_pace_stats.not_held || s_pace_stats.audio_refused)
 			Console.WriteLnFmt("Pacing, last {} calls: {} frames emulated, {} held, {} not held with a full buffer, audio kept back {} times, "

@@ -19,4 +19,7 @@ namespace NXJit
 
 	/// Makes what was written executable.
 	void Publish(u8* code, size_t size);
+
+	/// Publish calls, bytes and microseconds spent in them since the last call.
+	void TakeStats(u64* calls, u64* bytes, u64* micros);
 } // namespace NXJit

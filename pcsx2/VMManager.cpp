@@ -3060,6 +3060,9 @@ void VMManager::UpdateCPUImplementations()
 	CpuVU0 = EmuConfig.Cpu.Recompiler.EnableVU0 ? static_cast<BaseVUmicroCPU*>(&CpuMicroVU0) : static_cast<BaseVUmicroCPU*>(&CpuIntVU0);
 	CpuVU1 = EmuConfig.Cpu.Recompiler.EnableVU1 ? static_cast<BaseVUmicroCPU*>(&CpuMicroVU1) : static_cast<BaseVUmicroCPU*>(&CpuIntVU1);
 #endif
+	NX_STEP("CPUs: EE {}, IOP {}, VU0 {}, VU1 {}", Cpu == &recCpu ? "recompiler" : "interpreter",
+		psxCpu == &psxRec ? "recompiler" : "interpreter", CpuVU0 == &CpuMicroVU0 ? "recompiler" : "interpreter",
+		CpuVU1 == &CpuMicroVU1 ? "recompiler" : "interpreter");
 }
 
 void VMManager::Internal::ClearCPUExecutionCaches()
