@@ -9185,8 +9185,8 @@ struct retro_core_options_v2 options_ga = {
 #define PCSX2_AXIS_DEADZONE_LABEL_GL "Zona morta analóxica"
 #define PCSX2_AXIS_DEADZONE_INFO_0_GL NULL
 #define OPTION_VAL_0_PCSX2_AXIS_DEADZONE_GL NULL
-#define OPTION_VAL_5_PCSX2_AXIS_DEADZONE_GL NULL
-#define OPTION_VAL_10_GL NULL
+#define OPTION_VAL_5_PCSX2_AXIS_DEADZONE_GL "5 %"
+#define OPTION_VAL_10_GL "10 %"
 #define OPTION_VAL_15_GL NULL
 #define OPTION_VAL_20_GL NULL
 #define OPTION_VAL_30_GL NULL
@@ -16140,7 +16140,7 @@ struct retro_core_options_v2 options_ru = {
 #define PCSX2_FAST_BOOT_LABEL_SK "Rýchly štart"
 #define PCSX2_FAST_BOOT_INFO_0_SK "Preskočí úvodnú animáciu BIOS. Vyžaduje reštart."
 #define PCSX2_OSD_MESSAGES_LABEL_SK "Upozornenia na obrazovke"
-#define PCSX2_OSD_MESSAGES_INFO_0_SK NULL
+#define PCSX2_OSD_MESSAGES_INFO_0_SK "Upozornenia emulátora cez obraz (uložené stavy, pamäťové karty, varovania). Keď je vypnuté, nezobrazujú sa; stále idú do logu."
 #define PCSX2_RENDERER_LABEL_SK "Vykreslenie"
 #define PCSX2_RENDERER_INFO_0_SK "API hardvérového vykresľovača alebo softvérový vykresľovač. Prepnutie na softvérový alebo z neho sa prejaví hneď; prepnutie medzi hardvérovými API sa prejaví po reštarte obsahu. paraLLEl-GS potrebuje video ovládač Vulkan v RetroArchu, prejaví sa po reštarte obsahu a nekreslí zameriavač svetelnej pištole."
 #define OPTION_VAL_VULKAN_SK "Vulkan (hardvér)"
@@ -16242,7 +16242,7 @@ struct retro_core_options_v2 options_ru = {
 #define OPTION_VAL_IN_STEP_SK "Synchronizované (nižšia latencia)"
 #define OPTION_VAL_PREVIOUS_SK "Predchádzajúca snímka (rovnomerné zobrazovanie)"
 #define PCSX2_SKIP_DUPLICATE_FRAMES_LABEL_SK "Preskakovať duplicitné snímky"
-#define PCSX2_SKIP_DUPLICATE_FRAMES_INFO_0_SK NULL
+#define PCSX2_SKIP_DUPLICATE_FRAMES_INFO_0_SK "Zistí, keď hra beží pod plnou snímkovou frekvenciou (napr. 30 fps v režime 60 Hz), a namiesto opätovného zobrazenia signalizuje frontendu duplicitné snímky. Vyžaduje sa pre nastavenie RetroArchu 'Preskakovať duplicitné snímky'."
 #define PCSX2_CAS_SHARPNESS_LABEL_SK "Ostrosť CAS"
 #define PCSX2_ASPECT_RATIO_LABEL_SK "Pomer strán"
 #define PCSX2_ASPECT_RATIO_INFO_0_SK "Automaticky hlási 16:9, keď sú zapnuté širokouhlé záplaty, inak 4:3."
@@ -16261,7 +16261,7 @@ struct retro_core_options_v2 options_ru = {
 #define OPTION_VAL_USB2_SK "Port USB 2"
 #define OPTION_VAL_BOTH_PCSX2_LIGHTGUN_SK "Oba porty"
 #define PCSX2_LIGHTGUN_CROSSHAIR_LABEL_SK "Zameriavač svetelnej pištole"
-#define PCSX2_LIGHTGUN_CROSSHAIR_INFO_0_SK NULL
+#define PCSX2_LIGHTGUN_CROSSHAIR_INFO_0_SK "Kreslí zameriavač tam, kam mieri GunCon 2, vo zvolenej farbe; aj v hrách so svetelnou pištoľou Namco System 246/256. Predvolene vypnuté, ako na konzole. Vyžaduje reštart."
 #define OPTION_VAL_FFFFFF_SK "Biela"
 #define OPTION_VAL_2020FF_SK "Červená"
 #define OPTION_VAL_20FF20_SK "Zelená"
@@ -16328,7 +16328,7 @@ struct retro_core_options_v2 options_ru = {
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_SK "Slot 2 zapnutý"
 #define PCSX2_MEMCARD_SLOT2_ENABLE_INFO_0_SK "Zapne pamäťovú kartu PS2 v slote 2. Zmeny sa prejavia hneď, aj keď obsah beží."
 #define PCSX2_MEMCARD_SLOT1_FILE_LABEL_SK "Karta v slote 1"
-#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_SK NULL
+#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_SK "Vyberie existujúcu kartu .ps2 z <system>/pcsx2/memcards: súbor karty alebo priečinkovú kartu vytvorenú samostatným PCSX2. Zmeny sa prejavia hneď, aj počas behu obsahu."
 #define PCSX2_MEMCARD_SLOT2_FILE_LABEL_SK "Karta v slote 2"
 #define PCSX2_GSDUMP_TRIGGER_LABEL_SK "Spúšťací súbor GS dumpu"
 #define PCSX2_GSDUMP_TRIGGER_INFO_0_SK "Kým je zapnuté, súbor s názvom gsdump.trigger v <system>/pcsx2 zaznamená GS dump toľkých snímok, koľko uvádza (2, ak je prázdny), a odstráni sa; dump a PNG snímky sa uložia vedľa neho. GS dump (.gs) sa načíta ako obsah a prehrá tie isté snímky na ľubovoľnom rendereri, na hlásenie chýb rendereru."
@@ -19949,12 +19949,12 @@ struct retro_core_options_v2 options_val = {
 #define OPTION_VAL_3_PCSX2_PGS_HIGH_RES_SCANOUT_VN "4x (khử răng cưa)"
 #define OPTION_VAL_4_PCSX2_PGS_HIGH_RES_SCANOUT_VN "4x (toàn bộ chiều cao trường hình ảnh)"
 #define OPTION_VAL_5_PCSX2_PGS_HIGH_RES_SCANOUT_VN "4x (khử răng cưa, toàn bộ chiều cao trường hình ảnh)"
-#define PCSX2_PGS_SUPER_SAMPLE_TEXTURES_LABEL_VN "kết cấu lấy mẫu siêu cấp paraLLEl-GS (Thử nghiệm)"
+#define PCSX2_PGS_SUPER_SAMPLE_TEXTURES_LABEL_VN "họa tiết lấy mẫu siêu cấp paraLLEl-GS (Thử nghiệm)"
 #define PCSX2_PGS_SUPER_SAMPLE_TEXTURES_INFO_0_VN "chỉ dành cho paraLLEl-GS. Đưa các mẫu siêu cấp trở lại những hiệu ứng đọc lại hình ảnh (làm mờ, xử lý hậu kỳ). Có thể cải thiện khả năng quét xuất độ phân giải cao; có thể gây lỗi hình ảnh. Có hiệu lực ngay lập tức."
 #define PCSX2_PGS_SHARP_BACKBUFFER_LABEL_VN "bộ đệm hình ảnh phía sau sắc nét paraLLEl-GS (Thử nghiệm)"
 #define PCSX2_PGS_SHARP_BACKBUFFER_INFO_0_VN "chỉ dành cho paraLLEl-GS. Khắc phục trường hợp các trò chơi thực hiện thêm nhiều lượt sao chép hình ảnh trước khi quét xuất, vốn có thể khiến hình ảnh sắc nét hơn trong những trò chơi đó. Có hiệu lực ngay lập tức."
-#define PCSX2_PGS_DISABLE_MIPMAPS_LABEL_VN "buộc mức chi tiết kết cấu LOD0 paraLLEl-GS"
-#define PCSX2_PGS_DISABLE_MIPMAPS_INFO_0_VN "chỉ dành cho paraLLEl-GS. Bỏ qua việc tạo và sử dụng các mức kết cấu thu nhỏ, luôn lấy mẫu kết cấu ở kích thước đầy đủ: hình ảnh sắc nét hơn nhưng một số trò chơi có thể hiển thị sai. Có hiệu lực ngay lập tức."
+#define PCSX2_PGS_DISABLE_MIPMAPS_LABEL_VN "buộc mức chi tiết họa tiết LOD0 paraLLEl-GS"
+#define PCSX2_PGS_DISABLE_MIPMAPS_INFO_0_VN "chỉ dành cho paraLLEl-GS. Bỏ qua việc tạo và sử dụng các mức họa tiết thu nhỏ, luôn lấy mẫu họa tiết ở kích thước đầy đủ: hình ảnh sắc nét hơn nhưng một số trò chơi có thể hiển thị sai. Có hiệu lực ngay lập tức."
 #define PCSX2_UPSCALE_MULTIPLIER_LABEL_VN "Độ phân giải nội bộ"
 #define PCSX2_UPSCALE_MULTIPLIER_INFO_0_VN "Hệ số tăng độ phân giải Dựng hình nội bộ cho trình Dựng hình phần cứng. Đồng thời tăng tỷ lệ khung hình đệm đầu ra. Có hiệu lực ngay lập tức."
 #define OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_VN "1x độ phân giải gốc (640x480)"
@@ -19975,9 +19975,9 @@ struct retro_core_options_v2 options_val = {
 #define OPTION_VAL_FULL_VN "Đầy đủ (Chậm)"
 #define OPTION_VAL_MAXIMUM_VN "Tối đa (Rất chậm)"
 #define PCSX2_ROV_LABEL_VN "Chế độ xem thứ tự điểm ảnh (thử nghiệm)"
-#define PCSX2_ROV_INFO_0_VN "Cho phép các hiệu ứng hòa trộn và độ sâu đọc mục tiêu Dựng hình trực tiếp trong bộ đổ bóng thay vì thông qua hàng rào kết cấu. Trên bộ xử lý đồ họa của Apple (MoltenVK), mỗi hàng rào kết cấu đều chia lượt Dựng hình thành nhiều phần, gây tốn kém tài nguyên; thiết lập này giúp tránh các hàng rào đó khi bộ xử lý đồ họa hỗ trợ. Có thể gây ra lỗi hiển thị đồ họa. Mặc định tắt, giống như bản PCSX2 độc lập."
-#define PCSX2_TEXTURE_FILTERING_LABEL_VN "Lọc kết cấu"
-#define PCSX2_TEXTURE_FILTERING_INFO_0_VN "Lọc song tuyến tính (PS2) mô phỏng đúng cách lọc của máy chơi game; các chế độ cưỡng chế sẽ làm mượt tất cả kết cấu. Chỉ áp dụng cho bộ kết xuất phần cứng và phần mềm: paraLLEl-GS luôn lọc theo đúng cách của máy chơi game."
+#define PCSX2_ROV_INFO_0_VN "Cho phép các hiệu ứng hòa trộn và độ sâu đọc mục tiêu Dựng hình trực tiếp trong bộ đổ bóng thay vì thông qua hàng rào họa tiết. Trên bộ xử lý đồ họa của Apple (MoltenVK), mỗi hàng rào họa tiết đều chia lượt Dựng hình thành nhiều phần, gây tốn kém tài nguyên; thiết lập này giúp tránh các hàng rào đó khi bộ xử lý đồ họa hỗ trợ. Có thể gây ra lỗi hiển thị đồ họa. Mặc định tắt, giống như bản PCSX2 độc lập."
+#define PCSX2_TEXTURE_FILTERING_LABEL_VN "Lọc họa tiết"
+#define PCSX2_TEXTURE_FILTERING_INFO_0_VN "Lọc song tuyến tính (PS2) mô phỏng đúng cách lọc của máy chơi game; các chế độ cưỡng chế sẽ làm mượt tất cả họa tiết. Chỉ áp dụng cho bộ kết xuất phần cứng và phần mềm: paraLLEl-GS luôn lọc theo đúng cách của máy chơi game."
 #define OPTION_VAL_NEAREST_VN "Gần nhất"
 #define OPTION_VAL_BILINEAR_PS2_VN NULL
 #define OPTION_VAL_BILINEAR_FORCED_VN "Bilinear (Bắt buộc)"
@@ -19987,7 +19987,7 @@ struct retro_core_options_v2 options_val = {
 #define OPTION_VAL_PS2_VN NULL
 #define OPTION_VAL_FORCED_VN "Trilinear (Bắt buộc)"
 #define PCSX2_ANISOTROPIC_FILTERING_LABEL_VN "Lọc dị hướng"
-#define PCSX2_ANISOTROPIC_FILTERING_INFO_0_VN "Giảm hiện tượng răng cưa của kết cấu khi nhìn ở góc nghiêng."
+#define PCSX2_ANISOTROPIC_FILTERING_INFO_0_VN "Giảm hiện tượng răng cưa của họa tiết khi nhìn ở góc nghiêng."
 #define OPTION_VAL_8_VN NULL
 #define OPTION_VAL_16_VN NULL
 #define PCSX2_DITHERING_LABEL_VN NULL
