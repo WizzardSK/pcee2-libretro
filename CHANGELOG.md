@@ -2,6 +2,10 @@
 
 What changed in the libretro core of this fork, newest first. Changes that come with a merge of upstream PCSX2 are in upstream's own history; a merge is noted here with the upstream version it brought in.
 
+## December 2026
+
+- Memory cards are kept with RetroArch's other save files, in `<saves>/pcsx2/memcards`, instead of `<system>/pcsx2/memcards` (paperweightorder, #76). The cards an earlier build made are moved over on the first start; if one cannot be moved, they all stay in the old folder and the core keeps using it.
+
 ## November 2026
 
 - Namco System 246/256 games in a folder reached through a symbolic link (for example `mklink /D` on Windows) boot again. The game's `host:` files are found in the folder the link points to, but the boot ELF was compared with its path through the link, didn't match, and loaded from an empty path: a black screen (#71).

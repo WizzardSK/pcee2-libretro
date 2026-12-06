@@ -115,6 +115,74 @@ namespace LibretroHost
 	static MemorySettingsInterface s_settings_interface;
 	static std::string s_system_dir;
 
+	// Memory cards live in <saves>/pcsx2/memcards (#76), with the frontend's
+	// other save files; <system>/pcsx2/memcards is where earlier builds kept
+	// them, and where they stay if moving them over fails.
+	static bool HasMemoryCards(const std::string& dir)
+	{
+		FileSystem::FindResultsArray files;
+		FileSystem::FindFiles(dir.c_str(), "*.ps2", FILESYSTEM_FIND_FILES | FILESYSTEM_FIND_FOLDERS, &files);
+		return !files.empty();
+	}
+
+	static std::string LegacyMemcardsDirectory()
+	{
+		const char* system_dir = nullptr;
+		if (s_environ_cb && s_environ_cb(RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY, &system_dir) && system_dir)
+			return Path::Combine(Path::Combine(system_dir, "pcsx2"), "memcards");
+		return {};
+	}
+
+	static std::string MemcardsDirectory()
+	{
+		const std::string legacy = LegacyMemcardsDirectory();
+		const char* save_dir = nullptr;
+		if (!s_environ_cb || !s_environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &save_dir) || !save_dir || !*save_dir)
+			return legacy;
+		const std::string dir = Path::Combine(Path::Combine(save_dir, "pcsx2"), "memcards");
+		// cards an earlier build left in the system folder and not moved yet
+		if (!legacy.empty() && dir != legacy && HasMemoryCards(legacy) && !HasMemoryCards(dir))
+			return legacy;
+		return dir;
+	}
+
+	// Moves the cards of an earlier build from <system>/pcsx2/memcards to
+	// <saves>/pcsx2/memcards, once; a card that cannot be moved leaves the
+	// rest in place, and the core keeps using the old folder.
+	static void MoveLegacyMemoryCards()
+	{
+		const std::string legacy = LegacyMemcardsDirectory();
+		const char* save_dir = nullptr;
+		if (legacy.empty() || !s_environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &save_dir) || !save_dir || !*save_dir)
+			return;
+		const std::string dir = Path::Combine(Path::Combine(save_dir, "pcsx2"), "memcards");
+		if (dir == legacy || !HasMemoryCards(legacy) || HasMemoryCards(dir))
+			return;
+		if (!FileSystem::EnsureDirectoryExists(dir.c_str(), true))
+		{
+			Console.WarningFmt("Memory cards stay in '{}': cannot create '{}'.", legacy, dir);
+			return;
+		}
+		FileSystem::FindResultsArray files;
+		FileSystem::FindFiles(legacy.c_str(), "*", FILESYSTEM_FIND_FILES | FILESYSTEM_FIND_FOLDERS, &files);
+		for (const FILESYSTEM_FIND_DATA& fd : files)
+		{
+			const std::string to = Path::Combine(dir, Path::GetFileName(fd.FileName));
+			Error error;
+			if (!FileSystem::RenamePath(fd.FileName.c_str(), to.c_str(), &error))
+			{
+				Console.WarningFmt("Memory cards: cannot move '{}' to '{}': {}", fd.FileName, to, error.GetDescription());
+				// put back what was moved, so the cards stay together
+				FileSystem::FindResultsArray moved;
+				FileSystem::FindFiles(dir.c_str(), "*", FILESYSTEM_FIND_FILES | FILESYSTEM_FIND_FOLDERS, &moved);
+				for (const FILESYSTEM_FIND_DATA& m : moved)
+					FileSystem::RenamePath(m.FileName.c_str(), Path::Combine(legacy, Path::GetFileName(m.FileName)).c_str());
+				return;
+			}
+		}
+		Console.WriteLnFmt("Memory cards moved from '{}' to '{}'.", legacy, dir);
+	}
+
 	// CPU thread management. The thread persists across game sessions (like
 	// the Qt frontend's EmuThread) because VMManager::Internal::
 	// CPUThreadInitialize may only run once per process (page fault handler,
@@ -650,6 +718,14 @@ bool LibretroHost::InitializeConfig()
 
 	VMManager::SetDefaultSettings(si, true, true, true, true, true);
 
+	// memory cards with the frontend's save files (#76)
+	MoveLegacyMemoryCards();
+	{
+		const std::string memcards = MemcardsDirectory();
+		if (!memcards.empty())
+			si.SetStringValue("Folders", "MemoryCards", memcards.c_str());
+	}
+
 	// If the user dropped a standalone PCSX2.ini into <system>/pcsx2/inis,
 	// adopt its emulation settings as the baseline. Core options and the
 	// libretro-specific overrides still apply on top, and host-side sections
@@ -808,11 +884,10 @@ void LibretroHost::RegisterCoreOptions()
 	// EmuFolders::MemoryCards, which is populated during startup configuration.
 	s_memcard_names.clear();
 	{
-		const char* system_dir = nullptr;
-		if (s_environ_cb(RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY, &system_dir) && system_dir)
+		const std::string memcards_dir = MemcardsDirectory();
+		if (!memcards_dir.empty())
 		{
 			FileSystem::FindResultsArray files;
-			const std::string memcards_dir = Path::Combine(Path::Combine(system_dir, "pcsx2"), "memcards");
 			FileSystem::FindFiles(memcards_dir.c_str(), "*", FILESYSTEM_FIND_FILES | FILESYSTEM_FIND_FOLDERS, &files);
 			for (const FILESYSTEM_FIND_DATA& fd : files)
 			{
