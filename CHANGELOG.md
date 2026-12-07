@@ -5,7 +5,7 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 ## December 2026
 
 - The DualShock 2's pressure-sensitive buttons (D-pad, face buttons, L1, R1, L2, R2) take how far a button is pressed where RetroArch reads it, as it does for the analog triggers of most pads: Gran Turismo 4's throttle and brake on R2 and L2 are no longer only full or off (carothersmarx, #74). A button RetroArch has no analog value for stays fully pressed or released.
-- L3 and R3 pressed together are the DualShock 2's Analog button, which the RetroPad does not have: games that start with the pad in digital mode and wait for the player to turn analog on, such as Ridge Racer V, can use the sticks (demifiend9, #75). While both are held, neither reaches the game as L3 or R3.
+- L3 and R3 pressed together are the DualShock 2's Analog button, which the RetroPad does not have: games that start with the pad in digital mode and wait for the player to turn analog on, such as Ridge Racer V, can use the sticks (demifiend9, #75). While both are held, neither reaches the game as L3 or R3. Core option Analog Button Combo picks L1 + R1 + Select or L1 + R1 + Start instead, or disables it for games that use L3 + R3 themselves (God of War).
 - Memory cards are kept with RetroArch's other save files, in `<saves>/pcsx2/memcards`, instead of `<system>/pcsx2/memcards` (paperweightorder, #76). The cards an earlier build made are moved over on the first start; if one cannot be moved, they all stay in the old folder and the core keeps using it.
 
 ## November 2026

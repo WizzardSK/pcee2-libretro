@@ -367,6 +367,9 @@ namespace LibretroHost
 	// retro_run; packed as (large << 16) | small, each 0..65535
 	static std::array<std::atomic<u32>, 8> s_pad_rumble;
 	static bool s_rumble_enabled = true;
+	// the buttons that press the DualShock 2's ANALOG button (#75):
+	// 0 none, 1 L3 + R3, 2 L1 + R1 + Select, 3 L1 + R1 + Start
+	static int s_analog_combo = 1;
 	static retro_rumble_interface s_rumble_interface = {};
 
 	static void PadVibrationCallback(u32 pad_index, float large_motor, float small_motor)
@@ -1352,6 +1355,12 @@ void LibretroHost::ReadCoreOptions(bool startup)
 		}
 
 		s_rumble_enabled = std::strcmp(get_option("pcsx2_rumble", "enabled"), "enabled") == 0;
+
+		const char* combo = get_option("pcsx2_analog_combo", "l3_r3");
+		s_analog_combo = std::strcmp(combo, "disabled") == 0 ? 0 :
+			std::strcmp(combo, "l1_r1_select") == 0       ? 2 :
+			std::strcmp(combo, "l1_r1_start") == 0        ? 3 :
+															1;
 	}
 
 	// lightguns: configure GunCon2 USB devices; the presence of the Relative*
@@ -3153,17 +3162,26 @@ static void UpdateInput()
 	{
 		const u32 pad = s_pad_map[port];
 
-		// L3 and R3 pressed together are the DualShock 2's Analog button,
+		// The buttons of the Analog Button Combo option (L3 + R3 unless set
+		// otherwise) pressed together are the DualShock 2's Analog button,
 		// which the RetroPad lacks: a game that leaves the pad in digital
 		// mode until the player turns analog on (Ridge Racer V, #75) gets it
-		// so, and neither stick button while both are held. Only the frame
+		// so, and none of the combo's buttons while it is held. Only the frame
 		// they go down presses it: the pad forgets the button is held when
 		// any other button is set after it, which here is every frame, so a
 		// held one would toggle the mode again and again.
 		static bool analog_held[8];
-		const bool l3 = s_input_state_cb(port, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L3) != 0;
-		const bool r3 = s_input_state_cb(port, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R3) != 0;
-		const bool analog_button = l3 && r3;
+		static const unsigned combos[4][3] = {
+			{},
+			{RETRO_DEVICE_ID_JOYPAD_L3, RETRO_DEVICE_ID_JOYPAD_R3},
+			{RETRO_DEVICE_ID_JOYPAD_L, RETRO_DEVICE_ID_JOYPAD_R, RETRO_DEVICE_ID_JOYPAD_SELECT},
+			{RETRO_DEVICE_ID_JOYPAD_L, RETRO_DEVICE_ID_JOYPAD_R, RETRO_DEVICE_ID_JOYPAD_START},
+		};
+		const unsigned* combo = combos[s_analog_combo];
+		const unsigned combo_len = s_analog_combo == 0 ? 0 : s_analog_combo == 1 ? 2 : 3;
+		bool analog_button = combo_len != 0;
+		for (unsigned i = 0; i < combo_len; i++)
+			analog_button = analog_button && s_input_state_cb(port, RETRO_DEVICE_JOYPAD, 0, combo[i]) != 0;
 		const bool analog_press = analog_button && port < std::size(analog_held) && !analog_held[port];
 		if (port < std::size(analog_held))
 			analog_held[port] = analog_button;
@@ -3171,7 +3189,7 @@ static void UpdateInput()
 
 		for (const auto& [retro_id, ds2_bind] : button_map)
 		{
-			if (analog_button && (retro_id == RETRO_DEVICE_ID_JOYPAD_L3 || retro_id == RETRO_DEVICE_ID_JOYPAD_R3))
+			if (analog_button && std::find(combo, combo + combo_len, static_cast<unsigned>(retro_id)) != combo + combo_len)
 			{
 				Pad::SetControllerState(pad, ds2_bind, 0.0f);
 				continue;

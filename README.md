@@ -25,7 +25,7 @@ This project is not affiliated with or endorsed by the PCSX2 team.
 | Zero-copy Vulkan output (libretro HW render) | ✅ working, default on Vulkan |
 | Software renderer (presented via Vulkan) | ✅ working |
 | Audio (48 kHz / 44.1 kHz PSX mode) | ✅ working |
-| Pad input (DualShock 2, 2 ports, analogs, pressure-sensitive buttons where the frontend reads them, Analog button = L3 + R3) | ✅ working |
+| Pad input (DualShock 2, 2 ports, analogs, pressure-sensitive buttons where the frontend reads them, Analog button = L3 + R3 or another combo, or none) | ✅ working |
 | Savestates (`retro_serialize`) | ✅ working, deterministic |
 | Memory cards | ✅ working (`<saves>/pcsx2/memcards`) |
 | Core options (renderer, resolution, BIOS, fast boot) | ✅ working |
