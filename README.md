@@ -27,7 +27,7 @@ This project is not affiliated with or endorsed by the PCSX2 team.
 | Audio (48 kHz / 44.1 kHz PSX mode) | ✅ working |
 | Pad input (DualShock 2, 2 ports, analogs, pressure-sensitive buttons where the frontend reads them, Analog button = L3 + R3 or another combo, or none) | ✅ working |
 | Savestates (`retro_serialize`) | ✅ working, deterministic |
-| Memory cards | ✅ working (`<saves>/pcsx2/memcards`) |
+| Memory cards | ✅ working (`<saves>/pcsx2/memcards`, or `<system>/pcsx2/memcards` with Memory Card Folder = System) |
 | Core options (renderer, resolution, BIOS, fast boot) | ✅ working |
 | PAL (50 Hz) / NTSC av_info | ✅ working |
 | Fast-forward | ✅ working |
@@ -80,7 +80,7 @@ the buildbot does not cover.
 4. Start the core without content to open the PS2 BIOS / System Menu, or load a disc image (`.iso`, `.chd`, `.cso`, `.gz`, `.bin`, `.mdf`, `.nrg`, `.elf`) with the core.
 5. Optional: copy your standalone `PCSX2.ini` to `<retroarch system dir>/pcsx2/inis/PCSX2.ini` — the core adopts its emulation settings (EmuCore, speed hacks, CPU, GS, game fixes, memory cards, DEV9 network/HDD) as the baseline. Core options still override their respective settings.
 
-Memory cards live in `<retroarch save dir>/pcsx2/memcards/`; savestates metadata, cache, etc. under `<retroarch system dir>/pcsx2/`.
+Memory cards live in `<retroarch save dir>/pcsx2/memcards/` (core option Memory Card Folder = System: `<retroarch system dir>/pcsx2/memcards/`, where earlier builds kept them); savestates metadata, cache, etc. under `<retroarch system dir>/pcsx2/`.
 
 ### Namco System 246 / 256
 
@@ -123,7 +123,7 @@ the exact steps on all three platforms.
 |---|---|---|
 | BIOS | auto / discovered images | restart required |
 | Fast Boot | enabled / disabled | restart required |
-| Memory Cards | Slot 1/2 enabled / disabled + discovered `.ps2` cards | applies immediately; scanned from `<saves>/pcsx2/memcards` |
+| Memory Cards | Slot 1/2 enabled / disabled + discovered `.ps2` cards | applies immediately; scanned from the Memory Card Folder |
 | Renderer | Vulkan / paraLLEl-GS / OpenGL / Software | applies on the fly; between the hardware APIs, and to or from paraLLEl-GS, at the next start of the content |
 | paraLLEl-GS options | Super Sampling, High-Res Scanout, Super-Sampled Textures, Sharp Backbuffer, Force Texture LOD0 | paraLLEl-GS only, apply on the fly |
 | Internal Resolution | 1x–4x | applies on the fly, scales output too |

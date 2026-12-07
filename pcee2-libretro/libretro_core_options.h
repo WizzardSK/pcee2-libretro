@@ -295,6 +295,9 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		{{"enabled", "Enabled (Default)"}, {"disabled", "Disabled (Interpreter)"}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", "Memory Card Folder", NULL,
+		"Where the memory cards are kept. Saves: <saves>/pcsx2/memcards, with RetroArch's other save files. System: <system>/pcsx2/memcards, where earlier versions of this core kept them. If the chosen folder has no card yet, the cards of the other one are copied into it; the other folder keeps its own. Takes effect when content is loaded.",
+		NULL, "memory_cards", {{"saves", "Saves"}, {"system", "System"}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", "Slot 1 Enabled", NULL,
 		"Enable the Slot 1 PS2 memory card. Changes apply immediately while content is running.",
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -302,10 +305,10 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		"Enable the Slot 2 PS2 memory card. Changes apply immediately while content is running.",
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
 	{"pcsx2_memcard_slot1_file", "Slot 1 Card", NULL,
-		"Select an existing .ps2 card from <saves>/pcsx2/memcards: a card file, or a folder card made by the standalone PCSX2. Changes apply immediately while content is running.",
+		"Select an existing .ps2 card from the Memory Card Folder: a card file, or a folder card made by the standalone PCSX2. Changes apply immediately while content is running.",
 		NULL, "memory_cards", {{NULL, NULL}}, "Mcd001.ps2"},
 	{"pcsx2_memcard_slot2_file", "Slot 2 Card", NULL,
-		"Select an existing .ps2 card from <saves>/pcsx2/memcards: a card file, or a folder card made by the standalone PCSX2. Changes apply immediately while content is running.",
+		"Select an existing .ps2 card from the Memory Card Folder: a card file, or a folder card made by the standalone PCSX2. Changes apply immediately while content is running.",
 		NULL, "memory_cards", {{NULL, NULL}}, "Mcd002.ps2"},
 	// debug
 	{"pcsx2_gsdump_trigger", "GS Dump Trigger File", NULL,

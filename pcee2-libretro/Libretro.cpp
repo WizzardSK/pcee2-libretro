@@ -115,9 +115,12 @@ namespace LibretroHost
 	static MemorySettingsInterface s_settings_interface;
 	static std::string s_system_dir;
 
-	// Memory cards live in <saves>/pcsx2/memcards (#76), with the frontend's
-	// other save files; <system>/pcsx2/memcards is where earlier builds kept
-	// them, and where they stay if moving them over fails.
+	// Memory cards (#76): in <saves>/pcsx2/memcards, with the frontend's other
+	// save files, or, with the option Memory Card Folder set to System, in
+	// <system>/pcsx2/memcards, where earlier builds kept them and where a
+	// player may share them with other software. When the chosen folder has
+	// no card and the other one has, the cards are copied over, never moved:
+	// the other folder keeps its own.
 	static bool HasMemoryCards(const std::string& dir)
 	{
 		FileSystem::FindResultsArray files;
@@ -125,7 +128,7 @@ namespace LibretroHost
 		return !files.empty();
 	}
 
-	static std::string LegacyMemcardsDirectory()
+	static std::string SystemMemcardsDirectory()
 	{
 		const char* system_dir = nullptr;
 		if (s_environ_cb && s_environ_cb(RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY, &system_dir) && system_dir)
@@ -133,54 +136,93 @@ namespace LibretroHost
 		return {};
 	}
 
+	static std::string SavesMemcardsDirectory()
+	{
+		const char* save_dir = nullptr;
+		if (s_environ_cb && s_environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &save_dir) && save_dir && *save_dir)
+			return Path::Combine(Path::Combine(save_dir, "pcsx2"), "memcards");
+		return {};
+	}
+
+	// the folder the option chooses (first) and the other one (second)
+	static std::pair<std::string, std::string> MemcardsFolders()
+	{
+		retro_variable var = {"pcsx2_memcard_folder", nullptr};
+		const bool system = s_environ_cb && s_environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value &&
+							std::strcmp(var.value, "system") == 0;
+		std::string sys = SystemMemcardsDirectory(), saves = SavesMemcardsDirectory();
+		if (saves.empty())
+			return {sys, {}};
+		return system ? std::make_pair(sys, saves) : std::make_pair(saves, sys);
+	}
+
 	static std::string MemcardsDirectory()
 	{
-		const std::string legacy = LegacyMemcardsDirectory();
-		const char* save_dir = nullptr;
-		if (!s_environ_cb || !s_environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &save_dir) || !save_dir || !*save_dir)
-			return legacy;
-		const std::string dir = Path::Combine(Path::Combine(save_dir, "pcsx2"), "memcards");
-		// cards an earlier build left in the system folder and not moved yet
-		if (!legacy.empty() && dir != legacy && HasMemoryCards(legacy) && !HasMemoryCards(dir))
-			return legacy;
+		const auto [dir, other] = MemcardsFolders();
+		// the copy failed: the cards are still only in the other folder
+		if (!other.empty() && dir != other && !HasMemoryCards(dir) && HasMemoryCards(other))
+			return other;
 		return dir;
 	}
 
-	// Moves the cards of an earlier build from <system>/pcsx2/memcards to
-	// <saves>/pcsx2/memcards, once; a card that cannot be moved leaves the
-	// rest in place, and the core keeps using the old folder.
-	static void MoveLegacyMemoryCards()
+	// a card file, or a folder card with everything in it
+	static bool CopyCardPath(const std::string& from, const std::string& to, Error* error)
 	{
-		const std::string legacy = LegacyMemcardsDirectory();
-		const char* save_dir = nullptr;
-		if (legacy.empty() || !s_environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &save_dir) || !save_dir || !*save_dir)
-			return;
-		const std::string dir = Path::Combine(Path::Combine(save_dir, "pcsx2"), "memcards");
-		if (dir == legacy || !HasMemoryCards(legacy) || HasMemoryCards(dir))
+		FILESYSTEM_STAT_DATA sd;
+		if (!FileSystem::StatFile(from.c_str(), &sd))
+			return false;
+		if (!(sd.Attributes & FILESYSTEM_FILE_ATTRIBUTE_DIRECTORY))
+			return FileSystem::CopyFilePath(from.c_str(), to.c_str(), false);
+		if (!FileSystem::CreateDirectoryPath(to.c_str(), false, error))
+			return false;
+		FileSystem::FindResultsArray files;
+		FileSystem::FindFiles(from.c_str(), "*", FILESYSTEM_FIND_FILES | FILESYSTEM_FIND_FOLDERS | FILESYSTEM_FIND_HIDDEN_FILES, &files);
+		for (const FILESYSTEM_FIND_DATA& fd : files)
+		{
+			if (!CopyCardPath(fd.FileName, Path::Combine(to, Path::GetFileName(fd.FileName)), error))
+				return false;
+		}
+		return true;
+	}
+
+	// Copies the cards to the chosen folder when it has none and the other
+	// folder has some; if one cannot be copied, what was copied is removed
+	// again and the core keeps using the other folder.
+	static void CopyMemoryCards()
+	{
+		const auto [dir, other] = MemcardsFolders();
+		if (other.empty() || dir == other || HasMemoryCards(dir) || !HasMemoryCards(other))
 			return;
 		if (!FileSystem::EnsureDirectoryExists(dir.c_str(), true))
 		{
-			Console.WarningFmt("Memory cards stay in '{}': cannot create '{}'.", legacy, dir);
+			Console.WarningFmt("Memory cards stay in '{}': cannot create '{}'.", other, dir);
 			return;
 		}
 		FileSystem::FindResultsArray files;
-		FileSystem::FindFiles(legacy.c_str(), "*", FILESYSTEM_FIND_FILES | FILESYSTEM_FIND_FOLDERS, &files);
+		FileSystem::FindFiles(other.c_str(), "*", FILESYSTEM_FIND_FILES | FILESYSTEM_FIND_FOLDERS, &files);
+		std::vector<std::string> copied;
 		for (const FILESYSTEM_FIND_DATA& fd : files)
 		{
 			const std::string to = Path::Combine(dir, Path::GetFileName(fd.FileName));
+			if (FileSystem::FileExists(to.c_str()) || FileSystem::DirectoryExists(to.c_str()))
+				continue;
 			Error error;
-			if (!FileSystem::RenamePath(fd.FileName.c_str(), to.c_str(), &error))
+			const bool ok = CopyCardPath(fd.FileName, to, &error);
+			copied.push_back(to);
+			if (!ok)
 			{
-				Console.WarningFmt("Memory cards: cannot move '{}' to '{}': {}", fd.FileName, to, error.GetDescription());
-				// put back what was moved, so the cards stay together
-				FileSystem::FindResultsArray moved;
-				FileSystem::FindFiles(dir.c_str(), "*", FILESYSTEM_FIND_FILES | FILESYSTEM_FIND_FOLDERS, &moved);
-				for (const FILESYSTEM_FIND_DATA& m : moved)
-					FileSystem::RenamePath(m.FileName.c_str(), Path::Combine(legacy, Path::GetFileName(m.FileName)).c_str());
+				Console.WarningFmt("Memory cards: cannot copy '{}' to '{}': {}", fd.FileName, to, error.GetDescription());
+				for (const std::string& c : copied)
+				{
+					if (FileSystem::DirectoryExists(c.c_str()))
+						FileSystem::RecursiveDeleteDirectory(c.c_str());
+					else
+						FileSystem::DeleteFilePath(c.c_str());
+				}
 				return;
 			}
 		}
-		Console.WriteLnFmt("Memory cards moved from '{}' to '{}'.", legacy, dir);
+		Console.WriteLnFmt("Memory cards copied from '{}' to '{}'.", other, dir);
 	}
 
 	// CPU thread management. The thread persists across game sessions (like
@@ -721,8 +763,8 @@ bool LibretroHost::InitializeConfig()
 
 	VMManager::SetDefaultSettings(si, true, true, true, true, true);
 
-	// memory cards with the frontend's save files (#76)
-	MoveLegacyMemoryCards();
+	// memory cards in the folder Memory Card Folder chooses (#76)
+	CopyMemoryCards();
 	{
 		const std::string memcards = MemcardsDirectory();
 		if (!memcards.empty())
