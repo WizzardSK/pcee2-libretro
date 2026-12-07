@@ -3153,10 +3153,43 @@ static void UpdateInput()
 	{
 		const u32 pad = s_pad_map[port];
 
+		// L3 and R3 pressed together are the DualShock 2's Analog button,
+		// which the RetroPad lacks: a game that leaves the pad in digital
+		// mode until the player turns analog on (Ridge Racer V, #75) gets it
+		// so, and neither stick button while both are held. Only the frame
+		// they go down presses it: the pad forgets the button is held when
+		// any other button is set after it, which here is every frame, so a
+		// held one would toggle the mode again and again.
+		static bool analog_held[8];
+		const bool l3 = s_input_state_cb(port, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L3) != 0;
+		const bool r3 = s_input_state_cb(port, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R3) != 0;
+		const bool analog_button = l3 && r3;
+		const bool analog_press = analog_button && port < std::size(analog_held) && !analog_held[port];
+		if (port < std::size(analog_held))
+			analog_held[port] = analog_button;
+		Pad::SetControllerState(pad, PadDualshock2::Inputs::PAD_ANALOG, analog_press ? 1.0f : 0.0f);
+
 		for (const auto& [retro_id, ds2_bind] : button_map)
 		{
-			const int16_t state = s_input_state_cb(port, RETRO_DEVICE_JOYPAD, 0, retro_id);
-			Pad::SetControllerState(pad, ds2_bind, state ? 1.0f : 0.0f);
+			if (analog_button && (retro_id == RETRO_DEVICE_ID_JOYPAD_L3 || retro_id == RETRO_DEVICE_ID_JOYPAD_R3))
+			{
+				Pad::SetControllerState(pad, ds2_bind, 0.0f);
+				continue;
+			}
+			float value = s_input_state_cb(port, RETRO_DEVICE_JOYPAD, 0, retro_id) ? 1.0f : 0.0f;
+			// The DualShock 2's D-pad, face buttons and shoulder buttons are
+			// pressure sensitive (Gran Turismo 4's throttle and brake, #74):
+			// where the frontend reads how far a button is pressed (the
+			// triggers of most pads), the game gets that; a button with no
+			// analog value is fully pressed or not at all
+			if (retro_id != RETRO_DEVICE_ID_JOYPAD_SELECT && retro_id != RETRO_DEVICE_ID_JOYPAD_START &&
+				retro_id != RETRO_DEVICE_ID_JOYPAD_L3 && retro_id != RETRO_DEVICE_ID_JOYPAD_R3)
+			{
+				const int16_t pressure = s_input_state_cb(port, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_BUTTON, retro_id);
+				if (pressure > 0)
+					value = static_cast<float>(pressure) / 32767.0f;
+			}
+			Pad::SetControllerState(pad, ds2_bind, value);
 		}
 
 		// analog sticks: split each axis into the two directional binds
