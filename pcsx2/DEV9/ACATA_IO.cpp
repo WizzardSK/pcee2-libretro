@@ -11,6 +11,7 @@
 #include "ACATA_IO_CHD.h"
 
 #include <cstring>
+#include <vector>
 
 #if __POSIX__
 #define INVALID_HANDLE_VALUE -1
@@ -44,13 +45,30 @@ void ACATA::TH::IO_Read(u32* addr, u32 size) {
 			 size, (size2), sectorsize, nsector);
 	
 	if (isCHD) {
-		u32 scale = sectorsize / CHD.GetSectorSize();
-		u64 chd_lba = LBA * scale;
-		u32 chd_count = nsector * scale;
-		if (!CHD.ReadSectors(chd_lba, chd_count, (void*)addr)) {
-			Console.ErrorFmt("ACATA:IO_ReadCHD: lba:{} nsector:{} failed", chd_lba, chd_count);
-			pxAssert(false);
-			abort();
+		const u32 chd_sector = CHD.GetSectorSize();
+		if (chd_sector && sectorsize % chd_sector == 0) {
+			u32 scale = sectorsize / chd_sector;
+			u64 chd_lba = LBA * scale;
+			u32 chd_count = nsector * scale;
+			if (!CHD.ReadSectors(chd_lba, chd_count, (void*)addr)) {
+				Console.ErrorFmt("ACATA:IO_ReadCHD: lba:{} nsector:{} failed", chd_lba, chd_count);
+				pxAssert(false);
+				abort();
+			}
+		} else {
+			// A hard disk addressed in 512-byte sectors in a CHD made with
+			// 2048-byte units (converted as a DVD): the scale above came to 0
+			// and nothing was read (#73, Gundam vs. Gundam NEXT). The CHD
+			// sectors holding the range are read and its bytes taken.
+			const u64 first = pos / chd_sector;
+			const u64 last = (pos + size2 + chd_sector - 1) / chd_sector;
+			std::vector<u8> tmp(static_cast<size_t>((last - first) * chd_sector));
+			if (!CHD.ReadSectors(first, static_cast<u32>(last - first), tmp.data())) {
+				Console.ErrorFmt("ACATA:IO_ReadCHD: bytes {}+{} failed", pos, size2);
+				pxAssert(false);
+				abort();
+			}
+			std::memcpy(addr, tmp.data() + (pos - first * chd_sector), static_cast<size_t>(size2));
 		}
 
 	} else {
@@ -154,10 +172,16 @@ int ACATA::TH::IO_OpenImage() {
 	if (isCHD) {
 		if (CHD.Open(ACATA::imgpath)) {
 			u32 secsize = CHD.GetSectorSize();
-			if (secsize != sectorsize) 
-				Console.ErrorFmt("ACATA: CHD sectorsize mismatches declaration {} vs {}", secsize, sectorsize);
-			sectorsize = secsize;
-			ACATA::TH::IMAGESIZE = (CHD.GetSectorCount() * sectorsize);
+			if (secsize > sectorsize && secsize % sectorsize == 0) {
+				// a hard disk image in a CHD with larger units: the disk keeps
+				// its own sector size, IO_Read takes the bytes
+				Console.WarningFmt("ACATA: CHD has {}-byte units, read as {}-byte sectors", secsize, sectorsize);
+			} else {
+				if (secsize != sectorsize)
+					Console.ErrorFmt("ACATA: CHD sectorsize mismatches declaration {} vs {}", secsize, sectorsize);
+				sectorsize = secsize;
+			}
+			ACATA::TH::IMAGESIZE = (CHD.GetSectorCount() * secsize);
 		} else return EIO;
 		Console.WriteLn("%s: CHD image opened ok", __FUNCTION__);
 	} else {
