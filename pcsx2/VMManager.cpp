@@ -1428,6 +1428,22 @@ bool VMManager::LoadArcadeManifest(const std::string& filename, Error* error)
 		SetArcadeSetting("MemoryCards", "Slot1_Filename", dongle.c_str());
 	}
 	const std::string card = INI.GetStringValue("data", "card", "");
+	// A save card beside the game is copied only when the memory card folder has none: the
+	// game saves to it (Soulcalibur II's Conquest card), so a copy there is never overwritten
+	if (!card.empty() && !FileSystem::FileExists(Path::Combine(EmuFolders::MemoryCards, card).c_str()))
+	{
+		for (const std::string& dir : {basedir, acgamedir})
+		{
+			const std::string src = Path::Combine(dir, card);
+			if (FileSystem::FileExists(src.c_str()))
+			{
+				FileSystem::EnsureDirectoryExists(EmuFolders::MemoryCards.c_str(), false);
+				if (!FileSystem::CopyFilePath(src.c_str(), Path::Combine(EmuFolders::MemoryCards, card).c_str(), false))
+					Console.ErrorFmt("ACGAME: cannot copy the card '{}' to '{}'", src, EmuFolders::MemoryCards);
+				break;
+			}
+		}
+	}
 	if (!card.empty() && !FileSystem::FileExists(Path::Combine(EmuFolders::MemoryCards, card).c_str()))
 	{
 		Error::SetStringFmt(error, "The memory card image '{}' is not in the memory card folder", card);
