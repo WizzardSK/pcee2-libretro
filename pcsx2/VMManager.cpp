@@ -1414,7 +1414,7 @@ bool VMManager::LoadArcadeManifest(const std::string& filename, Error* error)
 			const std::string src = Path::Combine(dir, dongle);
 			if (FileSystem::FileExists(src.c_str()))
 			{
-				FileSystem::EnsureDirectoryExists(EmuFolders::MemoryCards.c_str(), false);
+				FileSystem::EnsureDirectoryExists(EmuFolders::MemoryCards.c_str(), true);
 				if (!FileSystem::CopyFilePath(src.c_str(), Path::Combine(EmuFolders::MemoryCards, dongle).c_str(), true))
 					Console.ErrorFmt("ACGAME: cannot copy the dongle '{}' to '{}'", src, EmuFolders::MemoryCards);
 				break;
@@ -1437,7 +1437,7 @@ bool VMManager::LoadArcadeManifest(const std::string& filename, Error* error)
 			const std::string src = Path::Combine(dir, card);
 			if (FileSystem::FileExists(src.c_str()))
 			{
-				FileSystem::EnsureDirectoryExists(EmuFolders::MemoryCards.c_str(), false);
+				FileSystem::EnsureDirectoryExists(EmuFolders::MemoryCards.c_str(), true);
 				if (!FileSystem::CopyFilePath(src.c_str(), Path::Combine(EmuFolders::MemoryCards, card).c_str(), false))
 					Console.ErrorFmt("ACGAME: cannot copy the card '{}' to '{}'", src, EmuFolders::MemoryCards);
 				break;
