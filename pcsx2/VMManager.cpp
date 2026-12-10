@@ -1453,7 +1453,20 @@ bool VMManager::LoadArcadeManifest(const std::string& filename, Error* error)
 
 	s_elf_override = Path::Combine(basedir, INI.GetStringValue("data", "elf", "boot.elf"));
 	EmuConfig.CurrentGameArgs = INI.GetStringValue("data", "args");
-	ACSRAM::filepath = Path::Combine(basedir, INI.GetStringValue("data", "sram", "sram.bin"));
+	// The SRAM is kept in the memory card folder, named after the .acgame (Tekken 5 and 5.1
+	// share a game ID), not in the game's folder (#78). One already beside the game is copied
+	// there the first time, so its scores carry over; the one beside the game is never written.
+	{
+		const std::string sram_name = INI.GetStringValue("data", "sram", "sram.bin");
+		const std::string sram_path = Path::Combine(EmuFolders::MemoryCards,
+			fmt::format("{}.{}", Path::GetFileTitle(filename), Path::GetFileName(sram_name)));
+		const std::string old_path = Path::Combine(basedir, sram_name);
+		FileSystem::EnsureDirectoryExists(EmuFolders::MemoryCards.c_str(), false);
+		if (!FileSystem::FileExists(sram_path.c_str()) && FileSystem::FileExists(old_path.c_str()) &&
+			!FileSystem::CopyFilePath(old_path.c_str(), sram_path.c_str(), false))
+			Console.ErrorFmt("ACGAME: cannot copy the SRAM '{}' to '{}'", old_path, sram_path);
+		ACSRAM::filepath = sram_path;
+	}
 
 	// JVS device mode: jvsmode= in the .acgame overrides; otherwise it follows the game ID
 	const std::string jvsmode = INI.GetStringValue("data", "jvsmode", "");
