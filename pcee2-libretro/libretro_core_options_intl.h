@@ -189,6 +189,11 @@ extern "C" {
 #define PCSX2_USB_MOUSE_INFO_0_AR NULL
 #define PCSX2_RUMBLE_LABEL_AR NULL
 #define PCSX2_RUMBLE_INFO_0_AR NULL
+#define PCSX2_ANALOG_COMBO_LABEL_AR NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_AR NULL
+#define OPTION_VAL_L3_R3_AR NULL
+#define OPTION_VAL_L1_R1_SELECT_AR NULL
+#define OPTION_VAL_L1_R1_START_AR NULL
 #define PCSX2_AXIS_SCALE_LABEL_AR NULL
 #define PCSX2_AXIS_SCALE_INFO_0_AR NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_AR NULL
@@ -241,6 +246,9 @@ extern "C" {
 #define PCSX2_REC_VU0_INFO_0_AR NULL
 #define PCSX2_REC_VU1_LABEL_AR NULL
 #define PCSX2_REC_VU1_INFO_0_AR NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_AR NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_AR NULL
+#define OPTION_VAL_SAVES_AR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_AR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_AR NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_AR NULL
@@ -419,6 +427,12 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_AR, NULL, PCSX2_RUMBLE_INFO_0_AR,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_AR, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_AR,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_AR}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_AR}, {"l1_r1_start", OPTION_VAL_L1_R1_START_AR},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_AR, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_AR,
 		NULL, "system",
@@ -487,6 +501,9 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_AR}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_AR}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_AR, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_AR,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_AR}, {"system", CATEGORY_SYSTEM_LABEL_AR}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_AR, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_AR,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -662,6 +679,11 @@ struct retro_core_options_v2 options_ar = {
 #define PCSX2_USB_MOUSE_INFO_0_AST NULL
 #define PCSX2_RUMBLE_LABEL_AST NULL
 #define PCSX2_RUMBLE_INFO_0_AST NULL
+#define PCSX2_ANALOG_COMBO_LABEL_AST NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_AST NULL
+#define OPTION_VAL_L3_R3_AST NULL
+#define OPTION_VAL_L1_R1_SELECT_AST NULL
+#define OPTION_VAL_L1_R1_START_AST NULL
 #define PCSX2_AXIS_SCALE_LABEL_AST NULL
 #define PCSX2_AXIS_SCALE_INFO_0_AST NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_AST NULL
@@ -714,6 +736,9 @@ struct retro_core_options_v2 options_ar = {
 #define PCSX2_REC_VU0_INFO_0_AST NULL
 #define PCSX2_REC_VU1_LABEL_AST NULL
 #define PCSX2_REC_VU1_INFO_0_AST NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_AST NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_AST NULL
+#define OPTION_VAL_SAVES_AST NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_AST NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_AST NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_AST NULL
@@ -892,6 +917,12 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_AST, NULL, PCSX2_RUMBLE_INFO_0_AST,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_AST, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_AST,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_AST}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_AST}, {"l1_r1_start", OPTION_VAL_L1_R1_START_AST},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_AST, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_AST,
 		NULL, "system",
@@ -960,6 +991,9 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_AST}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_AST}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_AST, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_AST,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_AST}, {"system", CATEGORY_SYSTEM_LABEL_AST}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_AST, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_AST,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -1135,6 +1169,11 @@ struct retro_core_options_v2 options_ast = {
 #define PCSX2_USB_MOUSE_INFO_0_BE NULL
 #define PCSX2_RUMBLE_LABEL_BE NULL
 #define PCSX2_RUMBLE_INFO_0_BE NULL
+#define PCSX2_ANALOG_COMBO_LABEL_BE NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_BE NULL
+#define OPTION_VAL_L3_R3_BE NULL
+#define OPTION_VAL_L1_R1_SELECT_BE NULL
+#define OPTION_VAL_L1_R1_START_BE NULL
 #define PCSX2_AXIS_SCALE_LABEL_BE NULL
 #define PCSX2_AXIS_SCALE_INFO_0_BE NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_BE "100 %"
@@ -1187,6 +1226,9 @@ struct retro_core_options_v2 options_ast = {
 #define PCSX2_REC_VU0_INFO_0_BE NULL
 #define PCSX2_REC_VU1_LABEL_BE NULL
 #define PCSX2_REC_VU1_INFO_0_BE NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_BE NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_BE NULL
+#define OPTION_VAL_SAVES_BE NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_BE NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_BE NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_BE NULL
@@ -1365,6 +1407,12 @@ struct retro_core_option_v2_definition option_defs_be[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_BE, NULL, PCSX2_RUMBLE_INFO_0_BE,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_BE, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_BE,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_BE}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_BE}, {"l1_r1_start", OPTION_VAL_L1_R1_START_BE},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_BE, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_BE,
 		NULL, "system",
@@ -1433,6 +1481,9 @@ struct retro_core_option_v2_definition option_defs_be[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_BE}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_BE}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_BE, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_BE,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_BE}, {"system", CATEGORY_SYSTEM_LABEL_BE}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_BE, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_BE,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -1608,6 +1659,11 @@ struct retro_core_options_v2 options_be = {
 #define PCSX2_USB_MOUSE_INFO_0_BG NULL
 #define PCSX2_RUMBLE_LABEL_BG NULL
 #define PCSX2_RUMBLE_INFO_0_BG NULL
+#define PCSX2_ANALOG_COMBO_LABEL_BG NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_BG NULL
+#define OPTION_VAL_L3_R3_BG NULL
+#define OPTION_VAL_L1_R1_SELECT_BG NULL
+#define OPTION_VAL_L1_R1_START_BG NULL
 #define PCSX2_AXIS_SCALE_LABEL_BG NULL
 #define PCSX2_AXIS_SCALE_INFO_0_BG NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_BG NULL
@@ -1660,6 +1716,9 @@ struct retro_core_options_v2 options_be = {
 #define PCSX2_REC_VU0_INFO_0_BG NULL
 #define PCSX2_REC_VU1_LABEL_BG NULL
 #define PCSX2_REC_VU1_INFO_0_BG NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_BG NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_BG NULL
+#define OPTION_VAL_SAVES_BG NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_BG NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_BG NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_BG NULL
@@ -1838,6 +1897,12 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_BG, NULL, PCSX2_RUMBLE_INFO_0_BG,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_BG, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_BG,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_BG}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_BG}, {"l1_r1_start", OPTION_VAL_L1_R1_START_BG},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_BG, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_BG,
 		NULL, "system",
@@ -1906,6 +1971,9 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_BG}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_BG}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_BG, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_BG,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_BG}, {"system", CATEGORY_SYSTEM_LABEL_BG}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_BG, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_BG,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -2081,6 +2149,11 @@ struct retro_core_options_v2 options_bg = {
 #define PCSX2_USB_MOUSE_INFO_0_CA "Connecteu un ratolí USB a un port USB; aquest es mourà mitjançant el ratolí de la interfície corresponent al port del comandament en qüestió (port USB 1: jugador 1). Això s'aplica als jocs que en requereixen un, com ara *Police 24/7*. El port on es connecti la pistola òptica (*lightgun*) quedarà assignat a aquesta. Cal reiniciar el sistema."
 #define PCSX2_RUMBLE_LABEL_CA "Vibració"
 #define PCSX2_RUMBLE_INFO_0_CA "Transmet la vibració del controlador DualShock 2 al suport de vibració del front-end."
+#define PCSX2_ANALOG_COMBO_LABEL_CA "Combinació de botons analògics"
+#define PCSX2_ANALOG_COMBO_INFO_0_CA "Si es premen aquests botons simultàniament, s'acciona el botó ANALOG del comandament DualShock 2, la qual cosa commuta el comandament entre el mode digital i l'analògic. Això és útil per a jocs que inicien el comandament en mode digital i esperen que es premi el botó ANALOG per activar els joysticks (com ara Ridge Racer V). Mentre es mantenen premuts els botons de la combinació, aquesta no es transmet al joc. Es pot desactivar per a jocs que utilitzen la combinació L3 + R3 per a les seves pròpies funcions."
+#define OPTION_VAL_L3_R3_CA NULL
+#define OPTION_VAL_L1_R1_SELECT_CA NULL
+#define OPTION_VAL_L1_R1_START_CA NULL
 #define PCSX2_AXIS_SCALE_LABEL_CA "Escala de l'eix analògic"
 #define PCSX2_AXIS_SCALE_INFO_0_CA "Ajusta la sensibilitat de l'entrada de les palanques perquè sigui com la d'un DualShock 2 real (el valor per defecte al PCSX2 és del 133 %). Redueix-la si notes que les diagonals estan limitades o retallades."
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_CA NULL
@@ -2133,12 +2206,15 @@ struct retro_core_options_v2 options_bg = {
 #define PCSX2_REC_VU0_INFO_0_CA "Diagnòstic. Desactiva només el *dynarec* de l'IOP (R3000) i deixa activats els altres per determinar, mitjançant el mètode de bisecció, quin recompilador provoca una fallada. Requereix reiniciar."
 #define PCSX2_REC_VU1_LABEL_CA "  Recompilador - VU1"
 #define PCSX2_REC_VU1_INFO_0_CA "Diagnòstic. Desactiva només el dynarec microVU de la VU1 i deixa activats els altres per identificar, mitjançant el mètode de bisecció, quin recompilador provoca una fallada. Requereix reiniciar."
+#define PCSX2_MEMCARD_FOLDER_LABEL_CA "Carpeta de la targeta de memòria"
+#define PCSX2_MEMCARD_FOLDER_INFO_0_CA "On es guarden les targetes de memòria. Partides desades: <saves>/pcsx2/memcards, juntament amb la resta de fitxers de partides desades de RetroArch. Sistema: <system>/pcsx2/memcards, on les guardaven les versions anteriors d'aquest nucli. Si la carpeta triada encara no conté cap targeta, s'hi copien les de l'altra carpeta; l'altra carpeta conserva les seves pròpies. Els canvis s'apliquen en carregar el contingut."
+#define OPTION_VAL_SAVES_CA "Desats"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_CA "Ranura 1 activada"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_CA "Activa la targeta de memòria de PS2 de la ranura 1. Els canvis s'apliquen immediatament mentre el contingut s'està executant."
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_CA "Ranura 2 activada"
 #define PCSX2_MEMCARD_SLOT2_ENABLE_INFO_0_CA "Activa la targeta de memòria de PS2 de la ranura 2. Els canvis s'apliquen immediatament mentre s'executa el contingut."
 #define PCSX2_MEMCARD_SLOT1_FILE_LABEL_CA "Ranura 1 de la targeta"
-#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_CA "Selecciona una targeta .ps2 existent a <system>/pcsx2/memcards: pot ser un fitxer de targeta o una carpeta de targeta creada amb la versió autònoma de PCSX2. Els canvis s'apliquen immediatament mentre s'executa el contingut."
+#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_CA "Selecciona una targeta .ps2 existent a /pcsx2/memcards: pot ser un fitxer de targeta o una carpeta de targeta creada amb la versió autònoma de PCSX2. Els canvis s'apliquen immediatament mentre s'executa el contingut."
 #define PCSX2_MEMCARD_SLOT2_FILE_LABEL_CA "Ranura 2 de la targeta"
 #define PCSX2_GSDUMP_TRIGGER_LABEL_CA "Fitxer activador de bolcat GS"
 #define PCSX2_GSDUMP_TRIGGER_INFO_0_CA "Mentre està activat, un fitxer anomenat `gsdump.trigger` situat a `<system>/pcsx2` registra un bolcament GS dels fotogrames processats (2 si no n'hi ha cap) i després s'elimina; el fitxer de bolcament i una imatge PNG del fotograma es generen al costat. Un bolcament GS (`.gs`) es pot carregar per reproduir els mateixos fotogrames en qualsevol motor de renderització, la qual cosa és útil per informar d'errors en aquests motors."
@@ -2311,6 +2387,12 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_CA, NULL, PCSX2_RUMBLE_INFO_0_CA,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_CA, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_CA,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_CA}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_CA}, {"l1_r1_start", OPTION_VAL_L1_R1_START_CA},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_CA, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_CA,
 		NULL, "system",
@@ -2379,6 +2461,9 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_CA}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_CA}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_CA, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_CA,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_CA}, {"system", CATEGORY_SYSTEM_LABEL_CA}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_CA, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_CA,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -2554,6 +2639,11 @@ struct retro_core_options_v2 options_ca = {
 #define PCSX2_USB_MOUSE_INFO_0_CHS "将 USB 鼠标连接至 USB 端口，其移动由对应手柄端口的前端鼠标控制（USB 端口 1 对应 1 号玩家）。适用于支持鼠标的游戏，如《24小时反恐 (Police 24/7)》。若该端口已配置光枪，则保持光枪不变。需重新启动生效。"
 #define PCSX2_RUMBLE_LABEL_CHS "手柄震动"
 #define PCSX2_RUMBLE_INFO_0_CHS "将 DualShock 2 手柄的震动信号转发至前端的震动支持系统。"
+#define PCSX2_ANALOG_COMBO_LABEL_CHS NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_CHS NULL
+#define OPTION_VAL_L3_R3_CHS NULL
+#define OPTION_VAL_L1_R1_SELECT_CHS "L1 + R1 + 选择键"
+#define OPTION_VAL_L1_R1_START_CHS "L1 + R1 + 开始键"
 #define PCSX2_AXIS_SCALE_LABEL_CHS "摇杆轴向缩放"
 #define PCSX2_AXIS_SCALE_INFO_0_CHS "像真实 DualShock 2 手柄一样缩放摇杆输入（PCSX2 默认值为 133%）。如果感觉斜向输入受限/被锁定，可调低此数值。"
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_CHS NULL
@@ -2606,6 +2696,9 @@ struct retro_core_options_v2 options_ca = {
 #define PCSX2_REC_VU0_INFO_0_CHS "诊断选项。仅禁用 VU0 microVU 的动态重编译并保持其他开启，用于排查具体是哪个重编译器导致了崩溃。需要重启核心。"
 #define PCSX2_REC_VU1_LABEL_CHS "- VU1 重编译器"
 #define PCSX2_REC_VU1_INFO_0_CHS "诊断选项。仅禁用 VU1 microVU 的动态重编译并保持其他开启，用于排查具体是哪个重编译器导致了崩溃。需要重启核心。"
+#define PCSX2_MEMCARD_FOLDER_LABEL_CHS NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_CHS NULL
+#define OPTION_VAL_SAVES_CHS NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_CHS "启用槽位 1"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_CHS "启用槽位 1 的 PS2 记忆卡。更改会在游戏运行期间立即生效。"
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_CHS "启用槽位 2"
@@ -2784,6 +2877,12 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_CHS, NULL, PCSX2_RUMBLE_INFO_0_CHS,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_CHS, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_CHS,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_CHS}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_CHS}, {"l1_r1_start", OPTION_VAL_L1_R1_START_CHS},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_CHS, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_CHS,
 		NULL, "system",
@@ -2852,6 +2951,9 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_CHS}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_CHS}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_CHS, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_CHS,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_CHS}, {"system", CATEGORY_SYSTEM_LABEL_CHS}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_CHS, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_CHS,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -3027,6 +3129,11 @@ struct retro_core_options_v2 options_chs = {
 #define PCSX2_USB_MOUSE_INFO_0_CHT NULL
 #define PCSX2_RUMBLE_LABEL_CHT NULL
 #define PCSX2_RUMBLE_INFO_0_CHT NULL
+#define PCSX2_ANALOG_COMBO_LABEL_CHT NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_CHT NULL
+#define OPTION_VAL_L3_R3_CHT NULL
+#define OPTION_VAL_L1_R1_SELECT_CHT NULL
+#define OPTION_VAL_L1_R1_START_CHT NULL
 #define PCSX2_AXIS_SCALE_LABEL_CHT NULL
 #define PCSX2_AXIS_SCALE_INFO_0_CHT NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_CHT NULL
@@ -3079,6 +3186,9 @@ struct retro_core_options_v2 options_chs = {
 #define PCSX2_REC_VU0_INFO_0_CHT NULL
 #define PCSX2_REC_VU1_LABEL_CHT NULL
 #define PCSX2_REC_VU1_INFO_0_CHT NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_CHT NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_CHT NULL
+#define OPTION_VAL_SAVES_CHT NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_CHT NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_CHT NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_CHT NULL
@@ -3257,6 +3367,12 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_CHT, NULL, PCSX2_RUMBLE_INFO_0_CHT,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_CHT, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_CHT,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_CHT}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_CHT}, {"l1_r1_start", OPTION_VAL_L1_R1_START_CHT},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_CHT, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_CHT,
 		NULL, "system",
@@ -3325,6 +3441,9 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_CHT}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_CHT}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_CHT, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_CHT,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_CHT}, {"system", CATEGORY_SYSTEM_LABEL_CHT}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_CHT, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_CHT,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -3500,6 +3619,11 @@ struct retro_core_options_v2 options_cht = {
 #define PCSX2_USB_MOUSE_INFO_0_CS NULL
 #define PCSX2_RUMBLE_LABEL_CS NULL
 #define PCSX2_RUMBLE_INFO_0_CS NULL
+#define PCSX2_ANALOG_COMBO_LABEL_CS NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_CS NULL
+#define OPTION_VAL_L3_R3_CS NULL
+#define OPTION_VAL_L1_R1_SELECT_CS NULL
+#define OPTION_VAL_L1_R1_START_CS NULL
 #define PCSX2_AXIS_SCALE_LABEL_CS NULL
 #define PCSX2_AXIS_SCALE_INFO_0_CS NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_CS NULL
@@ -3552,6 +3676,9 @@ struct retro_core_options_v2 options_cht = {
 #define PCSX2_REC_VU0_INFO_0_CS NULL
 #define PCSX2_REC_VU1_LABEL_CS NULL
 #define PCSX2_REC_VU1_INFO_0_CS NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_CS NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_CS NULL
+#define OPTION_VAL_SAVES_CS NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_CS NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_CS NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_CS NULL
@@ -3730,6 +3857,12 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_CS, NULL, PCSX2_RUMBLE_INFO_0_CS,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_CS, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_CS,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_CS}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_CS}, {"l1_r1_start", OPTION_VAL_L1_R1_START_CS},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_CS, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_CS,
 		NULL, "system",
@@ -3798,6 +3931,9 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_CS}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_CS}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_CS, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_CS,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_CS}, {"system", CATEGORY_SYSTEM_LABEL_CS}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_CS, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_CS,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -3973,6 +4109,11 @@ struct retro_core_options_v2 options_cs = {
 #define PCSX2_USB_MOUSE_INFO_0_CY NULL
 #define PCSX2_RUMBLE_LABEL_CY NULL
 #define PCSX2_RUMBLE_INFO_0_CY NULL
+#define PCSX2_ANALOG_COMBO_LABEL_CY NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_CY NULL
+#define OPTION_VAL_L3_R3_CY NULL
+#define OPTION_VAL_L1_R1_SELECT_CY NULL
+#define OPTION_VAL_L1_R1_START_CY NULL
 #define PCSX2_AXIS_SCALE_LABEL_CY NULL
 #define PCSX2_AXIS_SCALE_INFO_0_CY NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_CY NULL
@@ -4025,6 +4166,9 @@ struct retro_core_options_v2 options_cs = {
 #define PCSX2_REC_VU0_INFO_0_CY NULL
 #define PCSX2_REC_VU1_LABEL_CY NULL
 #define PCSX2_REC_VU1_INFO_0_CY NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_CY NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_CY NULL
+#define OPTION_VAL_SAVES_CY NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_CY NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_CY NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_CY NULL
@@ -4203,6 +4347,12 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_CY, NULL, PCSX2_RUMBLE_INFO_0_CY,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_CY, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_CY,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_CY}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_CY}, {"l1_r1_start", OPTION_VAL_L1_R1_START_CY},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_CY, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_CY,
 		NULL, "system",
@@ -4271,6 +4421,9 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_CY}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_CY}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_CY, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_CY,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_CY}, {"system", CATEGORY_SYSTEM_LABEL_CY}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_CY, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_CY,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -4446,6 +4599,11 @@ struct retro_core_options_v2 options_cy = {
 #define PCSX2_USB_MOUSE_INFO_0_DA NULL
 #define PCSX2_RUMBLE_LABEL_DA NULL
 #define PCSX2_RUMBLE_INFO_0_DA NULL
+#define PCSX2_ANALOG_COMBO_LABEL_DA NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_DA NULL
+#define OPTION_VAL_L3_R3_DA NULL
+#define OPTION_VAL_L1_R1_SELECT_DA NULL
+#define OPTION_VAL_L1_R1_START_DA NULL
 #define PCSX2_AXIS_SCALE_LABEL_DA NULL
 #define PCSX2_AXIS_SCALE_INFO_0_DA NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_DA NULL
@@ -4498,6 +4656,9 @@ struct retro_core_options_v2 options_cy = {
 #define PCSX2_REC_VU0_INFO_0_DA NULL
 #define PCSX2_REC_VU1_LABEL_DA NULL
 #define PCSX2_REC_VU1_INFO_0_DA NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_DA NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_DA NULL
+#define OPTION_VAL_SAVES_DA NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_DA NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_DA NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_DA NULL
@@ -4676,6 +4837,12 @@ struct retro_core_option_v2_definition option_defs_da[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_DA, NULL, PCSX2_RUMBLE_INFO_0_DA,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_DA, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_DA,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_DA}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_DA}, {"l1_r1_start", OPTION_VAL_L1_R1_START_DA},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_DA, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_DA,
 		NULL, "system",
@@ -4744,6 +4911,9 @@ struct retro_core_option_v2_definition option_defs_da[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_DA}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_DA}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_DA, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_DA,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_DA}, {"system", CATEGORY_SYSTEM_LABEL_DA}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_DA, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_DA,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -4919,6 +5089,11 @@ struct retro_core_options_v2 options_da = {
 #define PCSX2_USB_MOUSE_INFO_0_DE "Eine USB-Maus an einen USB-Anschluss anschließen. Sie wird mit der Maus des Frontends am entsprechenden Controllerport bewegt (USB-Port 1: Spieler 1). Für Spiele, die eine Maus unterstützen, etwa Police 24/7. Einem Port mit zugewiesener Lightgun bleibt die Lightgun zugeordnet. Neustart erforderlich."
 #define PCSX2_RUMBLE_LABEL_DE "Vibration"
 #define PCSX2_RUMBLE_INFO_0_DE "Leitet die Vibration des DualShock 2 an die „Rumble“-Unterstützung des Frontends weiter."
+#define PCSX2_ANALOG_COMBO_LABEL_DE "Tastenkombination für Analogmodus"
+#define PCSX2_ANALOG_COMBO_INFO_0_DE "Wenn diese Tasten gleichzeitig gedrückt werden, wird die ANALOG-Taste des DualShock 2 betätigt und der Controller zwischen Digital- und Analogmodus umgeschaltet. Das ist für Spiele gedacht, die den Controller im Digitalmodus starten und erst nach Drücken der ANALOG-Taste die Sticks aktivieren (z. B. Ridge Racer V). Solange die Kombination gehalten wird, werden ihre Tasten nicht an das Spiel weitergegeben. Deaktiviere die Option für Spiele, die L3 + R3 selbst verwenden."
+#define OPTION_VAL_L3_R3_DE NULL
+#define OPTION_VAL_L1_R1_SELECT_DE NULL
+#define OPTION_VAL_L1_R1_START_DE NULL
 #define PCSX2_AXIS_SCALE_LABEL_DE "Skalierung der Analogachse"
 #define PCSX2_AXIS_SCALE_INFO_0_DE "Skaliert die Stick-Eingabe wie bei einem echten DualShock 2 (PCSX2-Standard: 133 %). Bei eingeschränkt wirkenden diagonalen Bewegungen den Wert verringern."
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_DE "100 %"
@@ -4971,12 +5146,15 @@ struct retro_core_options_v2 options_da = {
 #define PCSX2_REC_VU0_INFO_0_DE "Diagnose. Nur den Dynarec des VU0 microVU deaktivieren, während die anderen aktiviert bleiben, um durch Bisektion festzustellen, welcher Rekompilierer einen Absturz verursacht. Erfordert einen Neustart."
 #define PCSX2_REC_VU1_LABEL_DE "  - VU1-Recompiler"
 #define PCSX2_REC_VU1_INFO_0_DE "Diagnose. Nur den Dynarec des VU1 microVU deaktivieren, während die anderen aktiviert bleiben, um durch Bisektion festzustellen, welcher Rekompilierer einen Absturz verursacht. Erfordert einen Neustart."
+#define PCSX2_MEMCARD_FOLDER_LABEL_DE "Speicherkartenordner"
+#define PCSX2_MEMCARD_FOLDER_INFO_0_DE "Speicherort der Speicherkarten. „Speicherstände“: <saves>/pcsx2/memcards, zusammen mit den anderen Speicherdateien von RetroArch. „System“: <system>/pcsx2/memcards, wo frühere Versionen dieses Cores die Karten abgelegt haben. Wenn im gewählten Ordner noch keine Karte vorhanden ist, werden die Karten aus dem jeweils anderen Ordner dorthin kopiert; im ursprünglichen Ordner bleiben sie erhalten. Die Änderung wird beim Laden eines Inhalts wirksam."
+#define OPTION_VAL_SAVES_DE "Speicherstände"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_DE "Slot 1 aktiviert"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_DE "Aktiviert die PS2-Speicherkarte in Steckplatz 1. Änderungen werden sofort übernommen, auch während Inhalte ausgeführt werden."
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_DE "Slot 2 aktiviert"
 #define PCSX2_MEMCARD_SLOT2_ENABLE_INFO_0_DE "Aktiviert die PS2-Speicherkarte in Steckplatz 2. Änderungen werden sofort übernommen, auch während Inhalte ausgeführt werden."
 #define PCSX2_MEMCARD_SLOT1_FILE_LABEL_DE "Karte in Slot 1"
-#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_DE "Eine vorhandene .ps2-Speicherkarte aus <system>/pcsx2/memcards auswählen: eine Speicherkartendatei oder eine von der eigenständigen PCSX2-Version erstellte Speicherkartenmappe. Änderungen werden sofort übernommen, während Inhalte ausgeführt werden."
+#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_DE "Eine vorhandene .ps2-Speicherkarte aus dem Speicherkartenordner auswählen: entweder eine Kartendatei oder eine von der eigenständigen PCSX2-Version erstellte Ordnerkarte. Änderungen werden sofort wirksam, auch während ein Inhalt läuft."
 #define PCSX2_MEMCARD_SLOT2_FILE_LABEL_DE "Karte in Slot 2"
 #define PCSX2_GSDUMP_TRIGGER_LABEL_DE "GS-Dump-Triggerdatei"
 #define PCSX2_GSDUMP_TRIGGER_INFO_0_DE "Wenn diese Option aktiviert ist, zeichnet eine Datei mit dem Namen gsdump.trigger in <system>/pcsx2 einen GS-Dump der ausgegebenen Frames auf (2, wenn die Datei leer ist) und wird anschließend entfernt. Der Dump und ein PNG-Bild des Frames werden im selben Verzeichnis gespeichert. Ein GS-Dump (.gs) kann als Inhalt geladen werden und gibt dieselben Frames auf jedem Renderer wieder, um Fehler in Renderern zu melden."
@@ -5149,6 +5327,12 @@ struct retro_core_option_v2_definition option_defs_de[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_DE, NULL, PCSX2_RUMBLE_INFO_0_DE,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_DE, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_DE,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_DE}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_DE}, {"l1_r1_start", OPTION_VAL_L1_R1_START_DE},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_DE, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_DE,
 		NULL, "system",
@@ -5217,6 +5401,9 @@ struct retro_core_option_v2_definition option_defs_de[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_DE}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_DE}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_DE, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_DE,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_DE}, {"system", CATEGORY_SYSTEM_LABEL_DE}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_DE, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_DE,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -5392,6 +5579,11 @@ struct retro_core_options_v2 options_de = {
 #define PCSX2_USB_MOUSE_INFO_0_EL NULL
 #define PCSX2_RUMBLE_LABEL_EL NULL
 #define PCSX2_RUMBLE_INFO_0_EL NULL
+#define PCSX2_ANALOG_COMBO_LABEL_EL NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_EL NULL
+#define OPTION_VAL_L3_R3_EL NULL
+#define OPTION_VAL_L1_R1_SELECT_EL NULL
+#define OPTION_VAL_L1_R1_START_EL NULL
 #define PCSX2_AXIS_SCALE_LABEL_EL NULL
 #define PCSX2_AXIS_SCALE_INFO_0_EL NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_EL NULL
@@ -5444,6 +5636,9 @@ struct retro_core_options_v2 options_de = {
 #define PCSX2_REC_VU0_INFO_0_EL NULL
 #define PCSX2_REC_VU1_LABEL_EL NULL
 #define PCSX2_REC_VU1_INFO_0_EL NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_EL NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_EL NULL
+#define OPTION_VAL_SAVES_EL NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_EL NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_EL NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_EL NULL
@@ -5622,6 +5817,12 @@ struct retro_core_option_v2_definition option_defs_el[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_EL, NULL, PCSX2_RUMBLE_INFO_0_EL,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_EL, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_EL,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_EL}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_EL}, {"l1_r1_start", OPTION_VAL_L1_R1_START_EL},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_EL, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_EL,
 		NULL, "system",
@@ -5690,6 +5891,9 @@ struct retro_core_option_v2_definition option_defs_el[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_EL}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_EL}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_EL, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_EL,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_EL}, {"system", CATEGORY_SYSTEM_LABEL_EL}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_EL, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_EL,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -5865,6 +6069,11 @@ struct retro_core_options_v2 options_el = {
 #define PCSX2_USB_MOUSE_INFO_0_EN NULL
 #define PCSX2_RUMBLE_LABEL_EN NULL
 #define PCSX2_RUMBLE_INFO_0_EN NULL
+#define PCSX2_ANALOG_COMBO_LABEL_EN NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_EN NULL
+#define OPTION_VAL_L3_R3_EN NULL
+#define OPTION_VAL_L1_R1_SELECT_EN NULL
+#define OPTION_VAL_L1_R1_START_EN NULL
 #define PCSX2_AXIS_SCALE_LABEL_EN NULL
 #define PCSX2_AXIS_SCALE_INFO_0_EN NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_EN NULL
@@ -5917,6 +6126,9 @@ struct retro_core_options_v2 options_el = {
 #define PCSX2_REC_VU0_INFO_0_EN NULL
 #define PCSX2_REC_VU1_LABEL_EN NULL
 #define PCSX2_REC_VU1_INFO_0_EN NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_EN NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_EN NULL
+#define OPTION_VAL_SAVES_EN NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_EN NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_EN NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_EN NULL
@@ -6095,6 +6307,12 @@ struct retro_core_option_v2_definition option_defs_en[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_EN, NULL, PCSX2_RUMBLE_INFO_0_EN,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_EN, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_EN,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_EN}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_EN}, {"l1_r1_start", OPTION_VAL_L1_R1_START_EN},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_EN, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_EN,
 		NULL, "system",
@@ -6163,6 +6381,9 @@ struct retro_core_option_v2_definition option_defs_en[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_EN}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_EN}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_EN, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_EN,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_EN}, {"system", CATEGORY_SYSTEM_LABEL_EN}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_EN, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_EN,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -6338,6 +6559,11 @@ struct retro_core_options_v2 options_en = {
 #define PCSX2_USB_MOUSE_INFO_0_EO NULL
 #define PCSX2_RUMBLE_LABEL_EO NULL
 #define PCSX2_RUMBLE_INFO_0_EO NULL
+#define PCSX2_ANALOG_COMBO_LABEL_EO NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_EO NULL
+#define OPTION_VAL_L3_R3_EO NULL
+#define OPTION_VAL_L1_R1_SELECT_EO NULL
+#define OPTION_VAL_L1_R1_START_EO NULL
 #define PCSX2_AXIS_SCALE_LABEL_EO NULL
 #define PCSX2_AXIS_SCALE_INFO_0_EO NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_EO NULL
@@ -6390,6 +6616,9 @@ struct retro_core_options_v2 options_en = {
 #define PCSX2_REC_VU0_INFO_0_EO NULL
 #define PCSX2_REC_VU1_LABEL_EO NULL
 #define PCSX2_REC_VU1_INFO_0_EO NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_EO NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_EO NULL
+#define OPTION_VAL_SAVES_EO NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_EO NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_EO NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_EO NULL
@@ -6568,6 +6797,12 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_EO, NULL, PCSX2_RUMBLE_INFO_0_EO,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_EO, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_EO,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_EO}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_EO}, {"l1_r1_start", OPTION_VAL_L1_R1_START_EO},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_EO, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_EO,
 		NULL, "system",
@@ -6636,6 +6871,9 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_EO}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_EO}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_EO, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_EO,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_EO}, {"system", CATEGORY_SYSTEM_LABEL_EO}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_EO, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_EO,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -6811,6 +7049,11 @@ struct retro_core_options_v2 options_eo = {
 #define PCSX2_USB_MOUSE_INFO_0_ES "Conecta un ratón a un puerto USB que se controlará con el ratón del front-end del puerto de mando correspondiente (Puerto USB 1: jugador 1). Para aquellos juegos que admitan ratones, como Police 24/7. Los puertos que tengan lightgun conectadas conservarán las lightgun. Es necesario reiniciar."
 #define PCSX2_RUMBLE_LABEL_ES "Vibración"
 #define PCSX2_RUMBLE_INFO_0_ES "Transmite las vibraciones de los DualShock 2 al soporte de vibración del front-end."
+#define PCSX2_ANALOG_COMBO_LABEL_ES NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_ES NULL
+#define OPTION_VAL_L3_R3_ES NULL
+#define OPTION_VAL_L1_R1_SELECT_ES NULL
+#define OPTION_VAL_L1_R1_START_ES NULL
 #define PCSX2_AXIS_SCALE_LABEL_ES "Escala de ejes analógicos"
 #define PCSX2_AXIS_SCALE_INFO_0_ES "Escala la señal de entrada de los sticks a la de un DualShock 3 (el valor predeterminado de PCSX2 es del 133 %). Baja este valor si notas que las diagonales se cortan antes de tiempo."
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_ES "100 %"
@@ -6863,12 +7106,15 @@ struct retro_core_options_v2 options_eo = {
 #define PCSX2_REC_VU0_INFO_0_ES "Para diagnósticos. Desactiva solo el recompilador dinámico de la microVU VU0 y deja los demás activados para estudiar cuál de todos los recompiladores está provocando un cuelgue. Es necesario reiniciar."
 #define PCSX2_REC_VU1_LABEL_ES "  - Recompilador de la VU1"
 #define PCSX2_REC_VU1_INFO_0_ES "Para diagnósticos. Desactiva solo el recompilador dinámico de la microVU VU1 y deja los demás activados para estudiar cuál de todos los recompiladores está provocando un cuelgue. Es necesario reiniciar."
+#define PCSX2_MEMCARD_FOLDER_LABEL_ES NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_ES NULL
+#define OPTION_VAL_SAVES_ES NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_ES "Activar ranura 1"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_ES "Activa la Memory Card de PS2 de la ranura 1. Los cambios se aplicarán inmediatamente mientras haya un contenido en marcha."
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_ES "Activar ranura 2"
 #define PCSX2_MEMCARD_SLOT2_ENABLE_INFO_0_ES "Activa la Memory Card de PS2 de la ranura 2. Los cambios se aplicarán inmediatamente mientras haya un contenido en marcha."
 #define PCSX2_MEMCARD_SLOT1_FILE_LABEL_ES "Memory Card de la ranura 1"
-#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_ES "Selecciona una Memory Card ya existente en formato .ps2 de <system>/pcsx2/memcards: puede ser un archivo o carpeta de Memory Card creados por la versión independiente de PCSX2. Los cambios se aplicarán inmediatamente mientras haya un contenido en marcha."
+#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_ES NULL
 #define PCSX2_MEMCARD_SLOT2_FILE_LABEL_ES "Memory Card de la ranura 2"
 #define PCSX2_GSDUMP_TRIGGER_LABEL_ES "Archivo desencadenador de volcado del GS"
 #define PCSX2_GSDUMP_TRIGGER_INFO_0_ES "Al activar esta opción, un archivo llamado gsdump.trigger guardado en <system>/pcsx2 registrará un volcado del GS con los fotogramas indicados (2 si se deja en blanco) y se eliminará; irá acompañado del volcado y de una imagen PNG del fotograma. Un volcado del GS (.gs) se cargará como si fuese un contenido y reproducirá los mismos fotogramas en cualquier renderizador de cara a informar de fallos de los renderizadores."
@@ -7041,6 +7287,12 @@ struct retro_core_option_v2_definition option_defs_es[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_ES, NULL, PCSX2_RUMBLE_INFO_0_ES,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_ES, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_ES,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_ES}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_ES}, {"l1_r1_start", OPTION_VAL_L1_R1_START_ES},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_ES, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_ES,
 		NULL, "system",
@@ -7109,6 +7361,9 @@ struct retro_core_option_v2_definition option_defs_es[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_ES}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_ES}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_ES, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_ES,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_ES}, {"system", CATEGORY_SYSTEM_LABEL_ES}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_ES, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_ES,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -7284,6 +7539,11 @@ struct retro_core_options_v2 options_es = {
 #define PCSX2_USB_MOUSE_INFO_0_FA NULL
 #define PCSX2_RUMBLE_LABEL_FA NULL
 #define PCSX2_RUMBLE_INFO_0_FA NULL
+#define PCSX2_ANALOG_COMBO_LABEL_FA NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_FA NULL
+#define OPTION_VAL_L3_R3_FA NULL
+#define OPTION_VAL_L1_R1_SELECT_FA NULL
+#define OPTION_VAL_L1_R1_START_FA NULL
 #define PCSX2_AXIS_SCALE_LABEL_FA NULL
 #define PCSX2_AXIS_SCALE_INFO_0_FA NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_FA NULL
@@ -7336,6 +7596,9 @@ struct retro_core_options_v2 options_es = {
 #define PCSX2_REC_VU0_INFO_0_FA NULL
 #define PCSX2_REC_VU1_LABEL_FA NULL
 #define PCSX2_REC_VU1_INFO_0_FA NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_FA NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_FA NULL
+#define OPTION_VAL_SAVES_FA NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_FA NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_FA NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_FA NULL
@@ -7514,6 +7777,12 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_FA, NULL, PCSX2_RUMBLE_INFO_0_FA,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_FA, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_FA,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_FA}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_FA}, {"l1_r1_start", OPTION_VAL_L1_R1_START_FA},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_FA, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_FA,
 		NULL, "system",
@@ -7582,6 +7851,9 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_FA}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_FA}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_FA, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_FA,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_FA}, {"system", CATEGORY_SYSTEM_LABEL_FA}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_FA, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_FA,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -7757,6 +8029,11 @@ struct retro_core_options_v2 options_fa = {
 #define PCSX2_USB_MOUSE_INFO_0_FI NULL
 #define PCSX2_RUMBLE_LABEL_FI NULL
 #define PCSX2_RUMBLE_INFO_0_FI NULL
+#define PCSX2_ANALOG_COMBO_LABEL_FI NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_FI NULL
+#define OPTION_VAL_L3_R3_FI NULL
+#define OPTION_VAL_L1_R1_SELECT_FI NULL
+#define OPTION_VAL_L1_R1_START_FI NULL
 #define PCSX2_AXIS_SCALE_LABEL_FI NULL
 #define PCSX2_AXIS_SCALE_INFO_0_FI NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_FI "100 %"
@@ -7809,6 +8086,9 @@ struct retro_core_options_v2 options_fa = {
 #define PCSX2_REC_VU0_INFO_0_FI NULL
 #define PCSX2_REC_VU1_LABEL_FI NULL
 #define PCSX2_REC_VU1_INFO_0_FI NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_FI NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_FI NULL
+#define OPTION_VAL_SAVES_FI NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_FI NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_FI NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_FI NULL
@@ -7987,6 +8267,12 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_FI, NULL, PCSX2_RUMBLE_INFO_0_FI,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_FI, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_FI,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_FI}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_FI}, {"l1_r1_start", OPTION_VAL_L1_R1_START_FI},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_FI, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_FI,
 		NULL, "system",
@@ -8055,6 +8341,9 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_FI}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_FI}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_FI, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_FI,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_FI}, {"system", CATEGORY_SYSTEM_LABEL_FI}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_FI, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_FI,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -8230,6 +8519,11 @@ struct retro_core_options_v2 options_fi = {
 #define PCSX2_USB_MOUSE_INFO_0_FR NULL
 #define PCSX2_RUMBLE_LABEL_FR "Vibration"
 #define PCSX2_RUMBLE_INFO_0_FR "Transmettre les vibrations de la DualShock 2 à la fonction de retour de force de l'interface graphique."
+#define PCSX2_ANALOG_COMBO_LABEL_FR NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_FR NULL
+#define OPTION_VAL_L3_R3_FR NULL
+#define OPTION_VAL_L1_R1_SELECT_FR NULL
+#define OPTION_VAL_L1_R1_START_FR NULL
 #define PCSX2_AXIS_SCALE_LABEL_FR "Échelle d'axe analogique"
 #define PCSX2_AXIS_SCALE_INFO_0_FR "Ajuste la sensibilité des sticks pour reproduire le comportement d'une véritable DualShock 2 (valeur par défaut de 133 % sur PCSX2). Réduisez cette valeur si les diagonales semblent bridées."
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_FR "100 %"
@@ -8282,6 +8576,9 @@ struct retro_core_options_v2 options_fi = {
 #define PCSX2_REC_VU0_INFO_0_FR "Diagnostic. Désactiver uniquement le recompilateur dynamique du processeur mathématique microVU du VU0 tout en laissant les autres activés, afin d'identifier par dichotomie quel recompilateur provoque un plantage. Redémarrage requis."
 #define PCSX2_REC_VU1_LABEL_FR "  - Recompilateur du processeur mathématique VU1"
 #define PCSX2_REC_VU1_INFO_0_FR "Diagnostic. Désactiver uniquement le recompilateur dynamique du processeur mathématique microVU du VU1 tout en laissant les autres activés, afin d'identifier par dichotomie quel recompilateur provoque un plantage. Redémarrage requis."
+#define PCSX2_MEMCARD_FOLDER_LABEL_FR NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_FR NULL
+#define OPTION_VAL_SAVES_FR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_FR "Port 1 activé"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_FR "Activez la carte mémoire PS2 du port 1. Les modifications prennent effet immédiatement pendant l'exécution du contenu."
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_FR "Port 2 activé"
@@ -8460,6 +8757,12 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_FR, NULL, PCSX2_RUMBLE_INFO_0_FR,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_FR, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_FR,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_FR}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_FR}, {"l1_r1_start", OPTION_VAL_L1_R1_START_FR},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_FR, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_FR,
 		NULL, "system",
@@ -8528,6 +8831,9 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_FR}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_FR}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_FR, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_FR,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_FR}, {"system", CATEGORY_SYSTEM_LABEL_FR}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_FR, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_FR,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -8703,6 +9009,11 @@ struct retro_core_options_v2 options_fr = {
 #define PCSX2_USB_MOUSE_INFO_0_GA "Ceangail luch USB le port USB; oibreoidh sí mar an luch don phort rialaitheora comhfhreagrach (Port USB 1: imreoir 1). Baineann sé seo le cluichí a úsáideann luch, ar nós *Police 24/7*. Má tá *lightgun* ceangailte le port, fanfaidh an gunna sin ag an bport sin. Teastaíonn atosú."
 #define PCSX2_RUMBLE_LABEL_GA "Tormán"
 #define PCSX2_RUMBLE_INFO_0_GA "Creathadh DualShock 2 ar aghaidh chuig tacaíocht torann an tosaigh."
+#define PCSX2_ANALOG_COMBO_LABEL_GA "Comhcheangal Cnaipí Analógacha"
+#define PCSX2_ANALOG_COMBO_INFO_0_GA "Má bhrúitear na cnaipí seo le chéile, gníomhachtaítear an cnaipe ANALOG ar an DualShock 2, rud a athraíonn an rialtóir idir an modh digiteach agus an modh analógach. Tá sé seo i gceist do chluichí a thosaíonn sa mhodh digiteach agus a fhanann go mbrúfar an cnaipe ANALOG chun na luamháin a chur i ngníomh (mar shampla, Ridge Racer V). Ní ​​chuirtear na cnaipí atá mar chuid den teaglaim seo ar aghaidh chuig an gcluiche fad is atá siad á mbrú. Is féidir an ghné seo a dhíchumasú i gcás cluichí a úsáideann L3 + R3 dóibh féin."
+#define OPTION_VAL_L3_R3_GA NULL
+#define OPTION_VAL_L1_R1_SELECT_GA NULL
+#define OPTION_VAL_L1_R1_START_GA NULL
 #define PCSX2_AXIS_SCALE_LABEL_GA "Scála Ais Analógaí"
 #define PCSX2_AXIS_SCALE_INFO_0_GA "Déantar scáláil ar ionchur an luamháin stiúrtha díreach mar a bhíonn ar DualShock 2 fíor (réamhshocrú PCSX2: 133%). Laghdaigh an luach má bhraitheann gluaiseachtaí trasnánacha srianta."
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_GA NULL
@@ -8755,12 +9066,15 @@ struct retro_core_options_v2 options_fr = {
 #define PCSX2_REC_VU0_INFO_0_GA "Diagnóiseach. Díchumasaigh an VU0 microVU dynarec amháin agus fág na cinn eile ar siúl, chun a fháil amach trí dheighilt dhénártha cé acu aththiomsaitheoir is cúis leis an tuairteáil. Teastaíonn atosú."
 #define PCSX2_REC_VU1_LABEL_GA "  - Aththiomsaitheoir VU1"
 #define PCSX2_REC_VU1_INFO_0_GA "Diagnóiseach. Díchumasaigh an VU1 microVU dynarec amháin agus fág na cinn eile ar siúl, chun a fháil amach trí dheighilt dhénártha cé acu aththiomsaitheoir is cúis leis an tuairteáil. Teastaíonn atosú."
+#define PCSX2_MEMCARD_FOLDER_LABEL_GA "Fillteán Cárta Cuimhne"
+#define PCSX2_MEMCARD_FOLDER_INFO_0_GA "Áit a gcoinnítear na cártaí cuimhne. Sábhálacha: <saves>/pcsx2/memcards, mar aon le comhaid shábhála eile de chuid RetroArch. Córas: <system>/pcsx2/memcards, an áit a gcoinnítí iad i leaganacha níos luaithe den chroíleacán seo. Mura bhfuil cárta ar bith sa fhillteán roghnaithe go fóill, déantar cóip de na cártaí ón bhfillteán eile a chur isteach ann; coinníonn an fillteán eile a chuid cártaí féin. Tagann an t-athrú i bhfeidhm nuair a luchtútar ábhar."
+#define OPTION_VAL_SAVES_GA "Sábhálacha"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_GA "Sliotán 1 Cumasaithe"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_GA "Cumasaigh an cárta cuimhne PS2 i Sliotán 1. Cuirtear na hathruithe i bhfeidhm láithreach agus an t-ábhar ag rith."
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_GA "Sliotán 2 Cumasaithe"
 #define PCSX2_MEMCARD_SLOT2_ENABLE_INFO_0_GA "Cumasaigh an cárta cuimhne PS2 i Sliotán 2. Cuirtear na hathruithe i bhfeidhm láithreach agus an t-ábhar ag rith."
 #define PCSX2_MEMCARD_SLOT1_FILE_LABEL_GA "Cárta Sliotán 1"
-#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_GA "Roghnaigh cárta .ps2 atá ann cheana ó <system>/pcsx2/memcards: comhad cárta, nó fillteán cárta a cruthaíodh leis an PCSX2 neamhspleách. Cuirtear athruithe i bhfeidhm láithreach agus ábhar á rith."
+#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_GA "Roghnaigh cárta .ps2 atá ann cheana ón bhFillteán Cártaí Cuimhne: comhad cárta, nó cárta i bhfoirm fillteáin a chruthaigh an feidhmchlár neamhspleách PCSX2. Cuirtear athruithe i bhfeidhm láithreach fad is atá an t-ábhar ag rith."
 #define PCSX2_MEMCARD_SLOT2_FILE_LABEL_GA "Cárta Sliotán 2"
 #define PCSX2_GSDUMP_TRIGGER_LABEL_GA "Comhad Spreagtha Dumpála GS"
 #define PCSX2_GSDUMP_TRIGGER_INFO_0_GA "Nuair a bhíonn sé cumasaithe, cruthaítear comhad dar ainm gsdump.trigger in <system>/pcsx2; taifeadann sé seo dumpa GS de na frámaí a sholáthraítear (2 fhráma má bhíonn sé folamh) agus baintear an comhad ina dhiaidh sin. Cruthaítear an dumpa GS chomh maith le comhad PNG den fhráma, agus cuirtear iad in aice leis an gcomhad sin. Is féidir dumpa GS (.gs) a luchtú mar ábhar, rud a ligeann d’aon inneall rindreála na frámaí céanna a athsheinm — gné atá úsáideach chun fabhtanna san inneall rindreála a thuairisciú."
@@ -8933,6 +9247,12 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_GA, NULL, PCSX2_RUMBLE_INFO_0_GA,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_GA, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_GA,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_GA}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_GA}, {"l1_r1_start", OPTION_VAL_L1_R1_START_GA},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_GA, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_GA,
 		NULL, "system",
@@ -9001,6 +9321,9 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_GA}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_GA}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_GA, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_GA,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_GA}, {"system", CATEGORY_SYSTEM_LABEL_GA}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_GA, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_GA,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -9176,6 +9499,11 @@ struct retro_core_options_v2 options_ga = {
 #define PCSX2_USB_MOUSE_INFO_0_GL NULL
 #define PCSX2_RUMBLE_LABEL_GL NULL
 #define PCSX2_RUMBLE_INFO_0_GL NULL
+#define PCSX2_ANALOG_COMBO_LABEL_GL NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_GL NULL
+#define OPTION_VAL_L3_R3_GL NULL
+#define OPTION_VAL_L1_R1_SELECT_GL NULL
+#define OPTION_VAL_L1_R1_START_GL NULL
 #define PCSX2_AXIS_SCALE_LABEL_GL NULL
 #define PCSX2_AXIS_SCALE_INFO_0_GL NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_GL NULL
@@ -9228,6 +9556,9 @@ struct retro_core_options_v2 options_ga = {
 #define PCSX2_REC_VU0_INFO_0_GL NULL
 #define PCSX2_REC_VU1_LABEL_GL NULL
 #define PCSX2_REC_VU1_INFO_0_GL NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_GL NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_GL NULL
+#define OPTION_VAL_SAVES_GL NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_GL NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_GL NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_GL NULL
@@ -9406,6 +9737,12 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_GL, NULL, PCSX2_RUMBLE_INFO_0_GL,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_GL, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_GL,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_GL}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_GL}, {"l1_r1_start", OPTION_VAL_L1_R1_START_GL},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_GL, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_GL,
 		NULL, "system",
@@ -9474,6 +9811,9 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_GL}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_GL}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_GL, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_GL,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_GL}, {"system", CATEGORY_SYSTEM_LABEL_GL}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_GL, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_GL,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -9649,6 +9989,11 @@ struct retro_core_options_v2 options_gl = {
 #define PCSX2_USB_MOUSE_INFO_0_HE NULL
 #define PCSX2_RUMBLE_LABEL_HE NULL
 #define PCSX2_RUMBLE_INFO_0_HE NULL
+#define PCSX2_ANALOG_COMBO_LABEL_HE NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_HE NULL
+#define OPTION_VAL_L3_R3_HE NULL
+#define OPTION_VAL_L1_R1_SELECT_HE NULL
+#define OPTION_VAL_L1_R1_START_HE NULL
 #define PCSX2_AXIS_SCALE_LABEL_HE NULL
 #define PCSX2_AXIS_SCALE_INFO_0_HE NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_HE NULL
@@ -9701,6 +10046,9 @@ struct retro_core_options_v2 options_gl = {
 #define PCSX2_REC_VU0_INFO_0_HE NULL
 #define PCSX2_REC_VU1_LABEL_HE NULL
 #define PCSX2_REC_VU1_INFO_0_HE NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_HE NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_HE NULL
+#define OPTION_VAL_SAVES_HE NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_HE NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_HE NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_HE NULL
@@ -9879,6 +10227,12 @@ struct retro_core_option_v2_definition option_defs_he[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_HE, NULL, PCSX2_RUMBLE_INFO_0_HE,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_HE, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_HE,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_HE}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_HE}, {"l1_r1_start", OPTION_VAL_L1_R1_START_HE},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_HE, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_HE,
 		NULL, "system",
@@ -9947,6 +10301,9 @@ struct retro_core_option_v2_definition option_defs_he[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_HE}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_HE}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_HE, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_HE,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_HE}, {"system", CATEGORY_SYSTEM_LABEL_HE}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_HE, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_HE,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -10122,6 +10479,11 @@ struct retro_core_options_v2 options_he = {
 #define PCSX2_USB_MOUSE_INFO_0_HR NULL
 #define PCSX2_RUMBLE_LABEL_HR NULL
 #define PCSX2_RUMBLE_INFO_0_HR NULL
+#define PCSX2_ANALOG_COMBO_LABEL_HR NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_HR NULL
+#define OPTION_VAL_L3_R3_HR NULL
+#define OPTION_VAL_L1_R1_SELECT_HR NULL
+#define OPTION_VAL_L1_R1_START_HR NULL
 #define PCSX2_AXIS_SCALE_LABEL_HR NULL
 #define PCSX2_AXIS_SCALE_INFO_0_HR NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_HR NULL
@@ -10174,6 +10536,9 @@ struct retro_core_options_v2 options_he = {
 #define PCSX2_REC_VU0_INFO_0_HR NULL
 #define PCSX2_REC_VU1_LABEL_HR NULL
 #define PCSX2_REC_VU1_INFO_0_HR NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_HR NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_HR NULL
+#define OPTION_VAL_SAVES_HR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_HR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_HR NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_HR NULL
@@ -10352,6 +10717,12 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_HR, NULL, PCSX2_RUMBLE_INFO_0_HR,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_HR, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_HR,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_HR}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_HR}, {"l1_r1_start", OPTION_VAL_L1_R1_START_HR},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_HR, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_HR,
 		NULL, "system",
@@ -10420,6 +10791,9 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_HR}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_HR}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_HR, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_HR,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_HR}, {"system", CATEGORY_SYSTEM_LABEL_HR}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_HR, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_HR,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -10595,6 +10969,11 @@ struct retro_core_options_v2 options_hr = {
 #define PCSX2_USB_MOUSE_INFO_0_HU NULL
 #define PCSX2_RUMBLE_LABEL_HU NULL
 #define PCSX2_RUMBLE_INFO_0_HU NULL
+#define PCSX2_ANALOG_COMBO_LABEL_HU NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_HU NULL
+#define OPTION_VAL_L3_R3_HU NULL
+#define OPTION_VAL_L1_R1_SELECT_HU NULL
+#define OPTION_VAL_L1_R1_START_HU NULL
 #define PCSX2_AXIS_SCALE_LABEL_HU NULL
 #define PCSX2_AXIS_SCALE_INFO_0_HU NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_HU NULL
@@ -10647,6 +11026,9 @@ struct retro_core_options_v2 options_hr = {
 #define PCSX2_REC_VU0_INFO_0_HU NULL
 #define PCSX2_REC_VU1_LABEL_HU NULL
 #define PCSX2_REC_VU1_INFO_0_HU NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_HU NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_HU NULL
+#define OPTION_VAL_SAVES_HU NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_HU NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_HU NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_HU NULL
@@ -10825,6 +11207,12 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_HU, NULL, PCSX2_RUMBLE_INFO_0_HU,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_HU, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_HU,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_HU}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_HU}, {"l1_r1_start", OPTION_VAL_L1_R1_START_HU},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_HU, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_HU,
 		NULL, "system",
@@ -10893,6 +11281,9 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_HU}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_HU}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_HU, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_HU,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_HU}, {"system", CATEGORY_SYSTEM_LABEL_HU}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_HU, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_HU,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -11068,6 +11459,11 @@ struct retro_core_options_v2 options_hu = {
 #define PCSX2_USB_MOUSE_INFO_0_ID NULL
 #define PCSX2_RUMBLE_LABEL_ID NULL
 #define PCSX2_RUMBLE_INFO_0_ID NULL
+#define PCSX2_ANALOG_COMBO_LABEL_ID NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_ID NULL
+#define OPTION_VAL_L3_R3_ID NULL
+#define OPTION_VAL_L1_R1_SELECT_ID NULL
+#define OPTION_VAL_L1_R1_START_ID NULL
 #define PCSX2_AXIS_SCALE_LABEL_ID NULL
 #define PCSX2_AXIS_SCALE_INFO_0_ID NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_ID NULL
@@ -11120,6 +11516,9 @@ struct retro_core_options_v2 options_hu = {
 #define PCSX2_REC_VU0_INFO_0_ID NULL
 #define PCSX2_REC_VU1_LABEL_ID NULL
 #define PCSX2_REC_VU1_INFO_0_ID NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_ID NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_ID NULL
+#define OPTION_VAL_SAVES_ID NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_ID NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_ID NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_ID NULL
@@ -11298,6 +11697,12 @@ struct retro_core_option_v2_definition option_defs_id[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_ID, NULL, PCSX2_RUMBLE_INFO_0_ID,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_ID, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_ID,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_ID}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_ID}, {"l1_r1_start", OPTION_VAL_L1_R1_START_ID},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_ID, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_ID,
 		NULL, "system",
@@ -11366,6 +11771,9 @@ struct retro_core_option_v2_definition option_defs_id[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_ID}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_ID}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_ID, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_ID,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_ID}, {"system", CATEGORY_SYSTEM_LABEL_ID}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_ID, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_ID,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -11541,6 +11949,11 @@ struct retro_core_options_v2 options_id = {
 #define PCSX2_USB_MOUSE_INFO_0_IT NULL
 #define PCSX2_RUMBLE_LABEL_IT NULL
 #define PCSX2_RUMBLE_INFO_0_IT NULL
+#define PCSX2_ANALOG_COMBO_LABEL_IT NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_IT NULL
+#define OPTION_VAL_L3_R3_IT NULL
+#define OPTION_VAL_L1_R1_SELECT_IT NULL
+#define OPTION_VAL_L1_R1_START_IT NULL
 #define PCSX2_AXIS_SCALE_LABEL_IT NULL
 #define PCSX2_AXIS_SCALE_INFO_0_IT NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_IT NULL
@@ -11593,6 +12006,9 @@ struct retro_core_options_v2 options_id = {
 #define PCSX2_REC_VU0_INFO_0_IT NULL
 #define PCSX2_REC_VU1_LABEL_IT NULL
 #define PCSX2_REC_VU1_INFO_0_IT NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_IT NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_IT NULL
+#define OPTION_VAL_SAVES_IT NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_IT NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_IT NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_IT NULL
@@ -11771,6 +12187,12 @@ struct retro_core_option_v2_definition option_defs_it[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_IT, NULL, PCSX2_RUMBLE_INFO_0_IT,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_IT, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_IT,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_IT}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_IT}, {"l1_r1_start", OPTION_VAL_L1_R1_START_IT},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_IT, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_IT,
 		NULL, "system",
@@ -11839,6 +12261,9 @@ struct retro_core_option_v2_definition option_defs_it[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_IT}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_IT}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_IT, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_IT,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_IT}, {"system", CATEGORY_SYSTEM_LABEL_IT}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_IT, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_IT,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -12014,6 +12439,11 @@ struct retro_core_options_v2 options_it = {
 #define PCSX2_USB_MOUSE_INFO_0_JA NULL
 #define PCSX2_RUMBLE_LABEL_JA NULL
 #define PCSX2_RUMBLE_INFO_0_JA NULL
+#define PCSX2_ANALOG_COMBO_LABEL_JA NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_JA NULL
+#define OPTION_VAL_L3_R3_JA NULL
+#define OPTION_VAL_L1_R1_SELECT_JA "L1 + R1 + セレクト"
+#define OPTION_VAL_L1_R1_START_JA "L1 + R1 + スタート"
 #define PCSX2_AXIS_SCALE_LABEL_JA NULL
 #define PCSX2_AXIS_SCALE_INFO_0_JA NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_JA NULL
@@ -12066,6 +12496,9 @@ struct retro_core_options_v2 options_it = {
 #define PCSX2_REC_VU0_INFO_0_JA NULL
 #define PCSX2_REC_VU1_LABEL_JA NULL
 #define PCSX2_REC_VU1_INFO_0_JA NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_JA NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_JA NULL
+#define OPTION_VAL_SAVES_JA NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_JA NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_JA NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_JA NULL
@@ -12244,6 +12677,12 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_JA, NULL, PCSX2_RUMBLE_INFO_0_JA,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_JA, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_JA,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_JA}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_JA}, {"l1_r1_start", OPTION_VAL_L1_R1_START_JA},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_JA, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_JA,
 		NULL, "system",
@@ -12312,6 +12751,9 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_JA}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_JA}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_JA, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_JA,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_JA}, {"system", CATEGORY_SYSTEM_LABEL_JA}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_JA, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_JA,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -12487,6 +12929,11 @@ struct retro_core_options_v2 options_ja = {
 #define PCSX2_USB_MOUSE_INFO_0_KO NULL
 #define PCSX2_RUMBLE_LABEL_KO NULL
 #define PCSX2_RUMBLE_INFO_0_KO NULL
+#define PCSX2_ANALOG_COMBO_LABEL_KO NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_KO NULL
+#define OPTION_VAL_L3_R3_KO NULL
+#define OPTION_VAL_L1_R1_SELECT_KO "L1 + R1 + 선택"
+#define OPTION_VAL_L1_R1_START_KO "L1 + R1 + 시작"
 #define PCSX2_AXIS_SCALE_LABEL_KO NULL
 #define PCSX2_AXIS_SCALE_INFO_0_KO NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_KO NULL
@@ -12539,6 +12986,9 @@ struct retro_core_options_v2 options_ja = {
 #define PCSX2_REC_VU0_INFO_0_KO NULL
 #define PCSX2_REC_VU1_LABEL_KO NULL
 #define PCSX2_REC_VU1_INFO_0_KO NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_KO NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_KO NULL
+#define OPTION_VAL_SAVES_KO NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_KO NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_KO NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_KO NULL
@@ -12717,6 +13167,12 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_KO, NULL, PCSX2_RUMBLE_INFO_0_KO,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_KO, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_KO,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_KO}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_KO}, {"l1_r1_start", OPTION_VAL_L1_R1_START_KO},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_KO, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_KO,
 		NULL, "system",
@@ -12785,6 +13241,9 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_KO}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_KO}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_KO, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_KO,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_KO}, {"system", CATEGORY_SYSTEM_LABEL_KO}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_KO, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_KO,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -12960,6 +13419,11 @@ struct retro_core_options_v2 options_ko = {
 #define PCSX2_USB_MOUSE_INFO_0_NL NULL
 #define PCSX2_RUMBLE_LABEL_NL NULL
 #define PCSX2_RUMBLE_INFO_0_NL NULL
+#define PCSX2_ANALOG_COMBO_LABEL_NL NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_NL NULL
+#define OPTION_VAL_L3_R3_NL NULL
+#define OPTION_VAL_L1_R1_SELECT_NL NULL
+#define OPTION_VAL_L1_R1_START_NL NULL
 #define PCSX2_AXIS_SCALE_LABEL_NL NULL
 #define PCSX2_AXIS_SCALE_INFO_0_NL NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_NL NULL
@@ -13012,6 +13476,9 @@ struct retro_core_options_v2 options_ko = {
 #define PCSX2_REC_VU0_INFO_0_NL NULL
 #define PCSX2_REC_VU1_LABEL_NL NULL
 #define PCSX2_REC_VU1_INFO_0_NL NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_NL NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_NL NULL
+#define OPTION_VAL_SAVES_NL NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_NL NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_NL NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_NL NULL
@@ -13190,6 +13657,12 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_NL, NULL, PCSX2_RUMBLE_INFO_0_NL,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_NL, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_NL,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_NL}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_NL}, {"l1_r1_start", OPTION_VAL_L1_R1_START_NL},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_NL, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_NL,
 		NULL, "system",
@@ -13258,6 +13731,9 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_NL}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_NL}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_NL, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_NL,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_NL}, {"system", CATEGORY_SYSTEM_LABEL_NL}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_NL, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_NL,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -13433,6 +13909,11 @@ struct retro_core_options_v2 options_nl = {
 #define PCSX2_USB_MOUSE_INFO_0_NO NULL
 #define PCSX2_RUMBLE_LABEL_NO NULL
 #define PCSX2_RUMBLE_INFO_0_NO NULL
+#define PCSX2_ANALOG_COMBO_LABEL_NO NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_NO NULL
+#define OPTION_VAL_L3_R3_NO NULL
+#define OPTION_VAL_L1_R1_SELECT_NO NULL
+#define OPTION_VAL_L1_R1_START_NO NULL
 #define PCSX2_AXIS_SCALE_LABEL_NO NULL
 #define PCSX2_AXIS_SCALE_INFO_0_NO NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_NO NULL
@@ -13485,6 +13966,9 @@ struct retro_core_options_v2 options_nl = {
 #define PCSX2_REC_VU0_INFO_0_NO NULL
 #define PCSX2_REC_VU1_LABEL_NO NULL
 #define PCSX2_REC_VU1_INFO_0_NO NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_NO NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_NO NULL
+#define OPTION_VAL_SAVES_NO NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_NO NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_NO NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_NO NULL
@@ -13663,6 +14147,12 @@ struct retro_core_option_v2_definition option_defs_no[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_NO, NULL, PCSX2_RUMBLE_INFO_0_NO,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_NO, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_NO,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_NO}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_NO}, {"l1_r1_start", OPTION_VAL_L1_R1_START_NO},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_NO, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_NO,
 		NULL, "system",
@@ -13731,6 +14221,9 @@ struct retro_core_option_v2_definition option_defs_no[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_NO}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_NO}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_NO, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_NO,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_NO}, {"system", CATEGORY_SYSTEM_LABEL_NO}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_NO, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_NO,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -13906,6 +14399,11 @@ struct retro_core_options_v2 options_no = {
 #define PCSX2_USB_MOUSE_INFO_0_OR NULL
 #define PCSX2_RUMBLE_LABEL_OR NULL
 #define PCSX2_RUMBLE_INFO_0_OR NULL
+#define PCSX2_ANALOG_COMBO_LABEL_OR NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_OR NULL
+#define OPTION_VAL_L3_R3_OR NULL
+#define OPTION_VAL_L1_R1_SELECT_OR NULL
+#define OPTION_VAL_L1_R1_START_OR NULL
 #define PCSX2_AXIS_SCALE_LABEL_OR NULL
 #define PCSX2_AXIS_SCALE_INFO_0_OR NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_OR NULL
@@ -13958,6 +14456,9 @@ struct retro_core_options_v2 options_no = {
 #define PCSX2_REC_VU0_INFO_0_OR NULL
 #define PCSX2_REC_VU1_LABEL_OR NULL
 #define PCSX2_REC_VU1_INFO_0_OR NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_OR NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_OR NULL
+#define OPTION_VAL_SAVES_OR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_OR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_OR NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_OR NULL
@@ -14136,6 +14637,12 @@ struct retro_core_option_v2_definition option_defs_or[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_OR, NULL, PCSX2_RUMBLE_INFO_0_OR,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_OR, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_OR,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_OR}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_OR}, {"l1_r1_start", OPTION_VAL_L1_R1_START_OR},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_OR, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_OR,
 		NULL, "system",
@@ -14204,6 +14711,9 @@ struct retro_core_option_v2_definition option_defs_or[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_OR}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_OR}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_OR, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_OR,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_OR}, {"system", CATEGORY_SYSTEM_LABEL_OR}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_OR, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_OR,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -14379,6 +14889,11 @@ struct retro_core_options_v2 options_or = {
 #define PCSX2_USB_MOUSE_INFO_0_PL NULL
 #define PCSX2_RUMBLE_LABEL_PL NULL
 #define PCSX2_RUMBLE_INFO_0_PL NULL
+#define PCSX2_ANALOG_COMBO_LABEL_PL NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_PL NULL
+#define OPTION_VAL_L3_R3_PL NULL
+#define OPTION_VAL_L1_R1_SELECT_PL NULL
+#define OPTION_VAL_L1_R1_START_PL NULL
 #define PCSX2_AXIS_SCALE_LABEL_PL NULL
 #define PCSX2_AXIS_SCALE_INFO_0_PL NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_PL NULL
@@ -14431,6 +14946,9 @@ struct retro_core_options_v2 options_or = {
 #define PCSX2_REC_VU0_INFO_0_PL NULL
 #define PCSX2_REC_VU1_LABEL_PL NULL
 #define PCSX2_REC_VU1_INFO_0_PL NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_PL NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_PL NULL
+#define OPTION_VAL_SAVES_PL NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_PL NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_PL NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_PL NULL
@@ -14609,6 +15127,12 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_PL, NULL, PCSX2_RUMBLE_INFO_0_PL,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_PL, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_PL,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_PL}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_PL}, {"l1_r1_start", OPTION_VAL_L1_R1_START_PL},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_PL, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_PL,
 		NULL, "system",
@@ -14677,6 +15201,9 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_PL}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_PL}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_PL, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_PL,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_PL}, {"system", CATEGORY_SYSTEM_LABEL_PL}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_PL, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_PL,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -14852,6 +15379,11 @@ struct retro_core_options_v2 options_pl = {
 #define PCSX2_USB_MOUSE_INFO_0_PT_BR NULL
 #define PCSX2_RUMBLE_LABEL_PT_BR NULL
 #define PCSX2_RUMBLE_INFO_0_PT_BR NULL
+#define PCSX2_ANALOG_COMBO_LABEL_PT_BR NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_PT_BR NULL
+#define OPTION_VAL_L3_R3_PT_BR NULL
+#define OPTION_VAL_L1_R1_SELECT_PT_BR NULL
+#define OPTION_VAL_L1_R1_START_PT_BR NULL
 #define PCSX2_AXIS_SCALE_LABEL_PT_BR NULL
 #define PCSX2_AXIS_SCALE_INFO_0_PT_BR NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_PT_BR NULL
@@ -14904,6 +15436,9 @@ struct retro_core_options_v2 options_pl = {
 #define PCSX2_REC_VU0_INFO_0_PT_BR NULL
 #define PCSX2_REC_VU1_LABEL_PT_BR NULL
 #define PCSX2_REC_VU1_INFO_0_PT_BR NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_PT_BR NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_PT_BR NULL
+#define OPTION_VAL_SAVES_PT_BR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_PT_BR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_PT_BR NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_PT_BR NULL
@@ -15082,6 +15617,12 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_PT_BR, NULL, PCSX2_RUMBLE_INFO_0_PT_BR,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_PT_BR, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_PT_BR,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_PT_BR}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_PT_BR}, {"l1_r1_start", OPTION_VAL_L1_R1_START_PT_BR},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_PT_BR, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_PT_BR,
 		NULL, "system",
@@ -15150,6 +15691,9 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_PT_BR}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_PT_BR}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_PT_BR, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_PT_BR,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_PT_BR}, {"system", CATEGORY_SYSTEM_LABEL_PT_BR}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_PT_BR, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_PT_BR,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -15325,6 +15869,11 @@ struct retro_core_options_v2 options_pt_br = {
 #define PCSX2_USB_MOUSE_INFO_0_PT_PT NULL
 #define PCSX2_RUMBLE_LABEL_PT_PT NULL
 #define PCSX2_RUMBLE_INFO_0_PT_PT NULL
+#define PCSX2_ANALOG_COMBO_LABEL_PT_PT NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_PT_PT NULL
+#define OPTION_VAL_L3_R3_PT_PT NULL
+#define OPTION_VAL_L1_R1_SELECT_PT_PT NULL
+#define OPTION_VAL_L1_R1_START_PT_PT NULL
 #define PCSX2_AXIS_SCALE_LABEL_PT_PT NULL
 #define PCSX2_AXIS_SCALE_INFO_0_PT_PT NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_PT_PT NULL
@@ -15377,6 +15926,9 @@ struct retro_core_options_v2 options_pt_br = {
 #define PCSX2_REC_VU0_INFO_0_PT_PT NULL
 #define PCSX2_REC_VU1_LABEL_PT_PT NULL
 #define PCSX2_REC_VU1_INFO_0_PT_PT NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_PT_PT NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_PT_PT NULL
+#define OPTION_VAL_SAVES_PT_PT NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_PT_PT NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_PT_PT NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_PT_PT NULL
@@ -15555,6 +16107,12 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_PT_PT, NULL, PCSX2_RUMBLE_INFO_0_PT_PT,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_PT_PT, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_PT_PT,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_PT_PT}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_PT_PT}, {"l1_r1_start", OPTION_VAL_L1_R1_START_PT_PT},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_PT_PT, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_PT_PT,
 		NULL, "system",
@@ -15623,6 +16181,9 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_PT_PT}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_PT_PT}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_PT_PT, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_PT_PT,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_PT_PT}, {"system", CATEGORY_SYSTEM_LABEL_PT_PT}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_PT_PT, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_PT_PT,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -15798,6 +16359,11 @@ struct retro_core_options_v2 options_pt_pt = {
 #define PCSX2_USB_MOUSE_INFO_0_RU NULL
 #define PCSX2_RUMBLE_LABEL_RU NULL
 #define PCSX2_RUMBLE_INFO_0_RU NULL
+#define PCSX2_ANALOG_COMBO_LABEL_RU NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_RU NULL
+#define OPTION_VAL_L3_R3_RU NULL
+#define OPTION_VAL_L1_R1_SELECT_RU NULL
+#define OPTION_VAL_L1_R1_START_RU NULL
 #define PCSX2_AXIS_SCALE_LABEL_RU NULL
 #define PCSX2_AXIS_SCALE_INFO_0_RU NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_RU NULL
@@ -15850,6 +16416,9 @@ struct retro_core_options_v2 options_pt_pt = {
 #define PCSX2_REC_VU0_INFO_0_RU NULL
 #define PCSX2_REC_VU1_LABEL_RU NULL
 #define PCSX2_REC_VU1_INFO_0_RU NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_RU NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_RU NULL
+#define OPTION_VAL_SAVES_RU NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_RU NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_RU NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_RU NULL
@@ -16028,6 +16597,12 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_RU, NULL, PCSX2_RUMBLE_INFO_0_RU,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_RU, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_RU,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_RU}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_RU}, {"l1_r1_start", OPTION_VAL_L1_R1_START_RU},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_RU, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_RU,
 		NULL, "system",
@@ -16096,6 +16671,9 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_RU}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_RU}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_RU, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_RU,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_RU}, {"system", CATEGORY_SYSTEM_LABEL_RU}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_RU, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_RU,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -16271,6 +16849,11 @@ struct retro_core_options_v2 options_ru = {
 #define PCSX2_USB_MOUSE_INFO_0_SK "Pripojí USB myš do portu USB, ovládanú myšou frontendu z príslušného portu ovládača (Port USB 1: hráč 1). Pre hry, ktoré ju podporujú, napríklad Police 24/7. Port so svetelnou pištoľou si pištoľ ponechá. Vyžaduje reštart."
 #define PCSX2_RUMBLE_LABEL_SK "Vibrácie"
 #define PCSX2_RUMBLE_INFO_0_SK "Posiela vibrácie DualShock 2 do podpory vibrácií vo frontende."
+#define PCSX2_ANALOG_COMBO_LABEL_SK NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_SK NULL
+#define OPTION_VAL_L3_R3_SK NULL
+#define OPTION_VAL_L1_R1_SELECT_SK NULL
+#define OPTION_VAL_L1_R1_START_SK NULL
 #define PCSX2_AXIS_SCALE_LABEL_SK "Mierka analógových osí"
 #define PCSX2_AXIS_SCALE_INFO_0_SK "Škáluje vstup páčky ako skutočný DualShock 2 (predvolené v PCSX2 je 133 %). Znížte, ak sa zdá, že uhlopriečky sú orezané."
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_SK NULL
@@ -16323,12 +16906,15 @@ struct retro_core_options_v2 options_ru = {
 #define PCSX2_REC_VU0_INFO_0_SK "Diagnostika. Vypne len dynamický rekompilátor microVU pre VU0 a ostatné nechá zapnuté, aby sa dalo zistiť, ktorý rekompilátor spôsobuje pád. Vyžaduje reštart."
 #define PCSX2_REC_VU1_LABEL_SK "  - Rekompilátor VU1"
 #define PCSX2_REC_VU1_INFO_0_SK "Diagnostika. Vypne len dynamický rekompilátor microVU pre VU1 a ostatné nechá zapnuté, aby sa dalo zistiť, ktorý rekompilátor spôsobuje pád. Vyžaduje reštart."
+#define PCSX2_MEMCARD_FOLDER_LABEL_SK NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_SK NULL
+#define OPTION_VAL_SAVES_SK NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_SK "Slot 1 zapnutý"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_SK "Zapne pamäťovú kartu PS2 v slote 1. Zmeny sa prejavia hneď, aj keď obsah beží."
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_SK "Slot 2 zapnutý"
 #define PCSX2_MEMCARD_SLOT2_ENABLE_INFO_0_SK "Zapne pamäťovú kartu PS2 v slote 2. Zmeny sa prejavia hneď, aj keď obsah beží."
 #define PCSX2_MEMCARD_SLOT1_FILE_LABEL_SK "Karta v slote 1"
-#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_SK "Vyberie existujúcu kartu .ps2 z <system>/pcsx2/memcards: súbor karty alebo priečinkovú kartu vytvorenú samostatným PCSX2. Zmeny sa prejavia hneď, aj počas behu obsahu."
+#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_SK NULL
 #define PCSX2_MEMCARD_SLOT2_FILE_LABEL_SK "Karta v slote 2"
 #define PCSX2_GSDUMP_TRIGGER_LABEL_SK "Spúšťací súbor GS dumpu"
 #define PCSX2_GSDUMP_TRIGGER_INFO_0_SK "Kým je zapnuté, súbor s názvom gsdump.trigger v <system>/pcsx2 zaznamená GS dump toľkých snímok, koľko uvádza (2, ak je prázdny), a odstráni sa; dump a PNG snímky sa uložia vedľa neho. GS dump (.gs) sa načíta ako obsah a prehrá tie isté snímky na ľubovoľnom rendereri, na hlásenie chýb rendereru."
@@ -16501,6 +17087,12 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_SK, NULL, PCSX2_RUMBLE_INFO_0_SK,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_SK, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_SK,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_SK}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_SK}, {"l1_r1_start", OPTION_VAL_L1_R1_START_SK},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_SK, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_SK,
 		NULL, "system",
@@ -16569,6 +17161,9 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_SK}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_SK}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_SK, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_SK,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_SK}, {"system", CATEGORY_SYSTEM_LABEL_SK}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_SK, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_SK,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -16744,6 +17339,11 @@ struct retro_core_options_v2 options_sk = {
 #define PCSX2_USB_MOUSE_INFO_0_SR NULL
 #define PCSX2_RUMBLE_LABEL_SR NULL
 #define PCSX2_RUMBLE_INFO_0_SR NULL
+#define PCSX2_ANALOG_COMBO_LABEL_SR NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_SR NULL
+#define OPTION_VAL_L3_R3_SR NULL
+#define OPTION_VAL_L1_R1_SELECT_SR NULL
+#define OPTION_VAL_L1_R1_START_SR NULL
 #define PCSX2_AXIS_SCALE_LABEL_SR NULL
 #define PCSX2_AXIS_SCALE_INFO_0_SR NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_SR NULL
@@ -16796,6 +17396,9 @@ struct retro_core_options_v2 options_sk = {
 #define PCSX2_REC_VU0_INFO_0_SR NULL
 #define PCSX2_REC_VU1_LABEL_SR NULL
 #define PCSX2_REC_VU1_INFO_0_SR NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_SR NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_SR NULL
+#define OPTION_VAL_SAVES_SR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_SR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_SR NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_SR NULL
@@ -16974,6 +17577,12 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_SR, NULL, PCSX2_RUMBLE_INFO_0_SR,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_SR, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_SR,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_SR}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_SR}, {"l1_r1_start", OPTION_VAL_L1_R1_START_SR},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_SR, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_SR,
 		NULL, "system",
@@ -17042,6 +17651,9 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_SR}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_SR}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_SR, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_SR,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_SR}, {"system", CATEGORY_SYSTEM_LABEL_SR}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_SR, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_SR,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -17217,6 +17829,11 @@ struct retro_core_options_v2 options_sr = {
 #define PCSX2_USB_MOUSE_INFO_0_SV "Anslut en USB-mus till en USB-port och styr den med klientdelens mus för motsvarande handkontrollsport (USB-port 1: spelare 1). För spel som använder en sådan, exempelvis Police 24/7. En port med ljuspistol behåller pistolen. Kräver omstart."
 #define PCSX2_RUMBLE_LABEL_SV "Vibration"
 #define PCSX2_RUMBLE_INFO_0_SV "Vidarebefordra vibration från DualShock 2 till klientdelens vibrationsstöd."
+#define PCSX2_ANALOG_COMBO_LABEL_SV NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_SV NULL
+#define OPTION_VAL_L3_R3_SV NULL
+#define OPTION_VAL_L1_R1_SELECT_SV NULL
+#define OPTION_VAL_L1_R1_START_SV NULL
 #define PCSX2_AXIS_SCALE_LABEL_SV "Skala för analog axel"
 #define PCSX2_AXIS_SCALE_INFO_0_SV "Skalar spakindata som en riktig DualShock 2 (PCSX2-standard är 133 %). Minska om diagonaler känns begränsade."
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_SV NULL
@@ -17269,6 +17886,9 @@ struct retro_core_options_v2 options_sr = {
 #define PCSX2_REC_VU0_INFO_0_SV "Diagnostik. Inaktivera endast VU0 microVU-dynarec och lämna de andra på för att dela upp vilken rekompilator som orsakar en krasch. Kräver omstart."
 #define PCSX2_REC_VU1_LABEL_SV "  - VU1-omkompilerare"
 #define PCSX2_REC_VU1_INFO_0_SV "Diagnostik. Inaktivera endast VU1 microVU-dynarec och lämna de andra på för att dela upp vilken rekompilator som orsakar en krasch. Kräver omstart."
+#define PCSX2_MEMCARD_FOLDER_LABEL_SV NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_SV NULL
+#define OPTION_VAL_SAVES_SV NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_SV "Plats 1 aktiverad"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_SV "Aktivera PS2-minneskortet i plats 1. Ändringar tillämpas direkt när innehåll körs."
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_SV "Plats 2 aktiverad"
@@ -17447,6 +18067,12 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_SV, NULL, PCSX2_RUMBLE_INFO_0_SV,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_SV, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_SV,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_SV}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_SV}, {"l1_r1_start", OPTION_VAL_L1_R1_START_SV},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_SV, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_SV,
 		NULL, "system",
@@ -17515,6 +18141,9 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_SV}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_SV}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_SV, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_SV,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_SV}, {"system", CATEGORY_SYSTEM_LABEL_SV}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_SV, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_SV,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -17690,6 +18319,11 @@ struct retro_core_options_v2 options_sv = {
 #define PCSX2_USB_MOUSE_INFO_0_TH NULL
 #define PCSX2_RUMBLE_LABEL_TH NULL
 #define PCSX2_RUMBLE_INFO_0_TH NULL
+#define PCSX2_ANALOG_COMBO_LABEL_TH NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_TH NULL
+#define OPTION_VAL_L3_R3_TH NULL
+#define OPTION_VAL_L1_R1_SELECT_TH NULL
+#define OPTION_VAL_L1_R1_START_TH NULL
 #define PCSX2_AXIS_SCALE_LABEL_TH NULL
 #define PCSX2_AXIS_SCALE_INFO_0_TH NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_TH NULL
@@ -17742,6 +18376,9 @@ struct retro_core_options_v2 options_sv = {
 #define PCSX2_REC_VU0_INFO_0_TH NULL
 #define PCSX2_REC_VU1_LABEL_TH NULL
 #define PCSX2_REC_VU1_INFO_0_TH NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_TH NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_TH NULL
+#define OPTION_VAL_SAVES_TH NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_TH NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_TH NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_TH NULL
@@ -17920,6 +18557,12 @@ struct retro_core_option_v2_definition option_defs_th[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_TH, NULL, PCSX2_RUMBLE_INFO_0_TH,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_TH, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_TH,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_TH}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_TH}, {"l1_r1_start", OPTION_VAL_L1_R1_START_TH},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_TH, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_TH,
 		NULL, "system",
@@ -17988,6 +18631,9 @@ struct retro_core_option_v2_definition option_defs_th[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_TH}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_TH}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_TH, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_TH,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_TH}, {"system", CATEGORY_SYSTEM_LABEL_TH}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_TH, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_TH,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -18163,6 +18809,11 @@ struct retro_core_options_v2 options_th = {
 #define PCSX2_USB_MOUSE_INFO_0_TR NULL
 #define PCSX2_RUMBLE_LABEL_TR NULL
 #define PCSX2_RUMBLE_INFO_0_TR NULL
+#define PCSX2_ANALOG_COMBO_LABEL_TR NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_TR NULL
+#define OPTION_VAL_L3_R3_TR NULL
+#define OPTION_VAL_L1_R1_SELECT_TR NULL
+#define OPTION_VAL_L1_R1_START_TR NULL
 #define PCSX2_AXIS_SCALE_LABEL_TR NULL
 #define PCSX2_AXIS_SCALE_INFO_0_TR NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_TR "%100"
@@ -18215,6 +18866,9 @@ struct retro_core_options_v2 options_th = {
 #define PCSX2_REC_VU0_INFO_0_TR NULL
 #define PCSX2_REC_VU1_LABEL_TR NULL
 #define PCSX2_REC_VU1_INFO_0_TR NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_TR NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_TR NULL
+#define OPTION_VAL_SAVES_TR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_TR NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_TR NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_TR NULL
@@ -18393,6 +19047,12 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_TR, NULL, PCSX2_RUMBLE_INFO_0_TR,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_TR, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_TR,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_TR}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_TR}, {"l1_r1_start", OPTION_VAL_L1_R1_START_TR},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_TR, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_TR,
 		NULL, "system",
@@ -18461,6 +19121,9 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_TR}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_TR}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_TR, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_TR,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_TR}, {"system", CATEGORY_SYSTEM_LABEL_TR}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_TR, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_TR,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -18636,6 +19299,11 @@ struct retro_core_options_v2 options_tr = {
 #define PCSX2_USB_MOUSE_INFO_0_TT NULL
 #define PCSX2_RUMBLE_LABEL_TT NULL
 #define PCSX2_RUMBLE_INFO_0_TT NULL
+#define PCSX2_ANALOG_COMBO_LABEL_TT NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_TT NULL
+#define OPTION_VAL_L3_R3_TT NULL
+#define OPTION_VAL_L1_R1_SELECT_TT NULL
+#define OPTION_VAL_L1_R1_START_TT NULL
 #define PCSX2_AXIS_SCALE_LABEL_TT NULL
 #define PCSX2_AXIS_SCALE_INFO_0_TT NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_TT NULL
@@ -18688,6 +19356,9 @@ struct retro_core_options_v2 options_tr = {
 #define PCSX2_REC_VU0_INFO_0_TT NULL
 #define PCSX2_REC_VU1_LABEL_TT NULL
 #define PCSX2_REC_VU1_INFO_0_TT NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_TT NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_TT NULL
+#define OPTION_VAL_SAVES_TT NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_TT NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_TT NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_TT NULL
@@ -18866,6 +19537,12 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_TT, NULL, PCSX2_RUMBLE_INFO_0_TT,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_TT, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_TT,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_TT}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_TT}, {"l1_r1_start", OPTION_VAL_L1_R1_START_TT},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_TT, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_TT,
 		NULL, "system",
@@ -18934,6 +19611,9 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_TT}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_TT}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_TT, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_TT,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_TT}, {"system", CATEGORY_SYSTEM_LABEL_TT}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_TT, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_TT,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -19109,6 +19789,11 @@ struct retro_core_options_v2 options_tt = {
 #define PCSX2_USB_MOUSE_INFO_0_UK NULL
 #define PCSX2_RUMBLE_LABEL_UK NULL
 #define PCSX2_RUMBLE_INFO_0_UK NULL
+#define PCSX2_ANALOG_COMBO_LABEL_UK NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_UK NULL
+#define OPTION_VAL_L3_R3_UK "L3 + Р3"
+#define OPTION_VAL_L1_R1_SELECT_UK "L1 + R1 + Вибрати"
+#define OPTION_VAL_L1_R1_START_UK "L1 + R1 + Старт"
 #define PCSX2_AXIS_SCALE_LABEL_UK NULL
 #define PCSX2_AXIS_SCALE_INFO_0_UK NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_UK NULL
@@ -19161,6 +19846,9 @@ struct retro_core_options_v2 options_tt = {
 #define PCSX2_REC_VU0_INFO_0_UK NULL
 #define PCSX2_REC_VU1_LABEL_UK NULL
 #define PCSX2_REC_VU1_INFO_0_UK NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_UK NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_UK NULL
+#define OPTION_VAL_SAVES_UK NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_UK NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_UK NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_UK NULL
@@ -19339,6 +20027,12 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_UK, NULL, PCSX2_RUMBLE_INFO_0_UK,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_UK, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_UK,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_UK}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_UK}, {"l1_r1_start", OPTION_VAL_L1_R1_START_UK},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_UK, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_UK,
 		NULL, "system",
@@ -19407,6 +20101,9 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_UK}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_UK}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_UK, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_UK,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_UK}, {"system", CATEGORY_SYSTEM_LABEL_UK}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_UK, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_UK,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -19582,6 +20279,11 @@ struct retro_core_options_v2 options_uk = {
 #define PCSX2_USB_MOUSE_INFO_0_VAL NULL
 #define PCSX2_RUMBLE_LABEL_VAL NULL
 #define PCSX2_RUMBLE_INFO_0_VAL NULL
+#define PCSX2_ANALOG_COMBO_LABEL_VAL NULL
+#define PCSX2_ANALOG_COMBO_INFO_0_VAL NULL
+#define OPTION_VAL_L3_R3_VAL NULL
+#define OPTION_VAL_L1_R1_SELECT_VAL NULL
+#define OPTION_VAL_L1_R1_START_VAL NULL
 #define PCSX2_AXIS_SCALE_LABEL_VAL NULL
 #define PCSX2_AXIS_SCALE_INFO_0_VAL NULL
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_VAL NULL
@@ -19634,6 +20336,9 @@ struct retro_core_options_v2 options_uk = {
 #define PCSX2_REC_VU0_INFO_0_VAL NULL
 #define PCSX2_REC_VU1_LABEL_VAL NULL
 #define PCSX2_REC_VU1_INFO_0_VAL NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_VAL NULL
+#define PCSX2_MEMCARD_FOLDER_INFO_0_VAL NULL
+#define OPTION_VAL_SAVES_VAL NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_VAL NULL
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_VAL NULL
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_VAL NULL
@@ -19812,6 +20517,12 @@ struct retro_core_option_v2_definition option_defs_val[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_VAL, NULL, PCSX2_RUMBLE_INFO_0_VAL,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_VAL, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_VAL,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_VAL}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_VAL}, {"l1_r1_start", OPTION_VAL_L1_R1_START_VAL},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_VAL, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_VAL,
 		NULL, "system",
@@ -19880,6 +20591,9 @@ struct retro_core_option_v2_definition option_defs_val[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_VAL}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_VAL}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_VAL, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_VAL,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_VAL}, {"system", CATEGORY_SYSTEM_LABEL_VAL}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_VAL, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_VAL,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
@@ -19925,7 +20639,7 @@ struct retro_core_options_v2 options_val = {
 #define PCSX2_FAST_BOOT_INFO_0_VN "Bỏ qua hoạt ảnh khởi động BIOS. Yêu cầu khởi động lại."
 #define PCSX2_OSD_MESSAGES_LABEL_VN "Thông báo trên màn hình"
 #define PCSX2_OSD_MESSAGES_INFO_0_VN "Các thông báo của trình giả lập hiển thị chồng lên hình ảnh (trạng thái lưu, thẻ nhớ, cảnh báo). Tắt sẽ không hiển thị bất kỳ thông báo nào; các thông báo vẫn được ghi vào nhật ký."
-#define PCSX2_RENDERER_LABEL_VN "Renderer (Trình Dựng hình)"
+#define PCSX2_RENDERER_LABEL_VN "Trình dựng hình"
 #define PCSX2_RENDERER_INFO_0_VN "Giao diện lập trình Dựng hình phần cứng hoặc bộ Dựng hình phần mềm. Chuyển sang hoặc rời khỏi chế độ Phần mềm có hiệu lực ngay lập tức; chuyển đổi giữa các giao diện lập trình phần cứng sẽ có hiệu lực khi khởi động lại nội dung. paraLLEl-GS cần trình điều khiển video Vulkan của RetroArch, có hiệu lực khi khởi động lại nội dung và không hiển thị tâm ngắm súng quang."
 #define OPTION_VAL_VULKAN_VN "Vulkan (Phần cứng)"
 #define OPTION_VAL_PARALLEL_GS_VN NULL
@@ -19977,7 +20691,7 @@ struct retro_core_options_v2 options_val = {
 #define PCSX2_ROV_LABEL_VN "Chế độ xem thứ tự điểm ảnh (thử nghiệm)"
 #define PCSX2_ROV_INFO_0_VN "Cho phép các hiệu ứng hòa trộn và độ sâu đọc mục tiêu Dựng hình trực tiếp trong bộ đổ bóng thay vì thông qua hàng rào họa tiết. Trên bộ xử lý đồ họa của Apple (MoltenVK), mỗi hàng rào họa tiết đều chia lượt Dựng hình thành nhiều phần, gây tốn kém tài nguyên; thiết lập này giúp tránh các hàng rào đó khi bộ xử lý đồ họa hỗ trợ. Có thể gây ra lỗi hiển thị đồ họa. Mặc định tắt, giống như bản PCSX2 độc lập."
 #define PCSX2_TEXTURE_FILTERING_LABEL_VN "Lọc họa tiết"
-#define PCSX2_TEXTURE_FILTERING_INFO_0_VN "Lọc song tuyến tính (PS2) mô phỏng đúng cách lọc của máy chơi game; các chế độ cưỡng chế sẽ làm mượt tất cả họa tiết. Chỉ áp dụng cho bộ kết xuất phần cứng và phần mềm: paraLLEl-GS luôn lọc theo đúng cách của máy chơi game."
+#define PCSX2_TEXTURE_FILTERING_INFO_0_VN "Lọc song tuyến tính (PS2) mô phỏng đúng cách lọc của máy chơi game; các chế độ cưỡng chế sẽ làm mượt tất cả họa tiết. Chỉ áp dụng cho bộ Dựng hình phần cứng và phần mềm: paraLLEl-GS luôn lọc theo đúng cách của máy chơi game."
 #define OPTION_VAL_NEAREST_VN "Gần nhất"
 #define OPTION_VAL_BILINEAR_PS2_VN NULL
 #define OPTION_VAL_BILINEAR_FORCED_VN "Bilinear (Bắt buộc)"
@@ -20055,6 +20769,11 @@ struct retro_core_options_v2 options_val = {
 #define PCSX2_USB_MOUSE_INFO_0_VN "Kết nối chuột USB với một cổng USB, điều khiển chuột bằng chuột của giao diện điều khiển trên cổng tay cầm tương ứng (Cổng USB 1: người chơi 1). Dành cho các trò chơi hỗ trợ chuột, chẳng hạn như Police 24/7. Cổng đã kết nối súng quang sẽ tiếp tục sử dụng súng quang. Cần khởi động lại."
 #define PCSX2_RUMBLE_LABEL_VN "Rung"
 #define PCSX2_RUMBLE_INFO_0_VN "Chuyển độ rung DualShock 2 sang tính năng rung của giao diện chính."
+#define PCSX2_ANALOG_COMBO_LABEL_VN "Tổ hợp nút tương tự"
+#define PCSX2_ANALOG_COMBO_INFO_0_VN "Nhấn đồng thời các nút này sẽ kích hoạt nút ANALOG của tay cầm DualShock 2, chuyển tay cầm giữa chế độ kỹ thuật số và tương tự. Dành cho các trò chơi khởi động tay cầm ở chế độ kỹ thuật số và chờ nút ANALOG được nhấn để kích hoạt cần điều khiển (Ridge Racer V). Các nút trong tổ hợp sẽ không được gửi đến trò chơi trong lúc giữ tổ hợp. Tắt tùy chọn này đối với những trò chơi tự sử dụng tổ hợp L3 + R3."
+#define OPTION_VAL_L3_R3_VN NULL
+#define OPTION_VAL_L1_R1_SELECT_VN NULL
+#define OPTION_VAL_L1_R1_START_VN NULL
 #define PCSX2_AXIS_SCALE_LABEL_VN "Tỷ lệ trục analog"
 #define PCSX2_AXIS_SCALE_INFO_0_VN "Điều chỉnh tỷ lệ tín hiệu cần analog giống như DualShock 2 thật (mặc định của PCSX2 là 133%). Giảm giá trị này nếu hướng chéo có cảm giác bị giới hạn."
 #define OPTION_VAL_100_PCSX2_AXIS_SCALE_VN NULL
@@ -20107,12 +20826,15 @@ struct retro_core_options_v2 options_val = {
 #define PCSX2_REC_VU0_INFO_0_VN "Chẩn đoán. Chỉ tắt trình biên dịch lại động microVU của VU0 trong khi vẫn giữ các trình biên dịch khác hoạt động, để xác định trình biên dịch lại nào gây ra lỗi. Yêu cầu khởi động lại."
 #define PCSX2_REC_VU1_LABEL_VN "  - Trình biên dịch lại VU1"
 #define PCSX2_REC_VU1_INFO_0_VN "Chẩn đoán. Chỉ tắt trình biên dịch lại động microVU của VU1 trong khi vẫn giữ các trình biên dịch khác hoạt động, để xác định trình biên dịch lại nào gây ra lỗi. Yêu cầu khởi động lại."
+#define PCSX2_MEMCARD_FOLDER_LABEL_VN "Thư mục thẻ nhớ"
+#define PCSX2_MEMCARD_FOLDER_INFO_0_VN "Nơi lưu trữ các thẻ nhớ. Thư mục dữ liệu lưu: <saves>/pcsx2/memcards, cùng với các tập tin lưu khác của RetroArch. Thư mục hệ thống: <system>/pcsx2/memcards, nơi các phiên bản trước đây của trình giả lập này lưu trữ thẻ nhớ. Nếu thư mục được chọn chưa có thẻ nhớ nào, các thẻ nhớ từ thư mục còn lại sẽ được sao chép vào đó; thư mục còn lại vẫn giữ nguyên dữ liệu riêng. Thiết lập có hiệu lực khi nội dung được tải."
+#define OPTION_VAL_SAVES_VN "Đã lưu"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_VN "Khe cắm 1 được bật"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_VN "Bật thẻ nhớ PS2 ở Khe cắm 1. Thay đổi có hiệu lực ngay lập tức khi nội dung đang chạy."
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_VN "Khe cắm 2 được bật"
 #define PCSX2_MEMCARD_SLOT2_ENABLE_INFO_0_VN "Bật thẻ nhớ PS2 ở Khe cắm 2. Thay đổi có hiệu lực ngay lập tức khi nội dung đang chạy."
 #define PCSX2_MEMCARD_SLOT1_FILE_LABEL_VN "Thẻ nhớ Khe cắm 1"
-#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_VN "Chọn một thẻ nhớ .ps2 có sẵn trong <system>/pcsx2/memcards: tệp thẻ nhớ hoặc thư mục thẻ nhớ được tạo bằng PCSX2 độc lập. Các thay đổi được áp dụng ngay lập tức khi nội dung đang chạy."
+#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_VN "Chọn một thẻ nhớ .ps2 có sẵn trong thư mục thẻ nhớ: một tập tin thẻ nhớ hoặc một thẻ nhớ dạng thư mục được tạo bằng phiên bản PCSX2 độc lập. Thay đổi có hiệu lực ngay lập tức khi nội dung đang chạy."
 #define PCSX2_MEMCARD_SLOT2_FILE_LABEL_VN "Thẻ nhớ Khe cắm 2"
 #define PCSX2_GSDUMP_TRIGGER_LABEL_VN "Tệp kích hoạt ghi dữ liệu GS"
 #define PCSX2_GSDUMP_TRIGGER_INFO_0_VN "Khi tính năng này được bật, một tệp có tên là gsdump.trigger nằm trong thư mục <system>/pcsx2 sẽ ghi lại dữ liệu GS của các khung hình được xử lý (mặc định là 2 khung hình nếu không chỉ định cụ thể), sau đó tệp này sẽ tự động bị xóa; dữ liệu GS cùng với một tệp ảnh PNG của khung hình đó sẽ được lưu tại cùng vị trí. Dữ liệu GS (.gs) có thể được tải vào chương trình để phát lại các khung hình tương tự trên bất kỳ bộ Dựng hình nào, giúp ích cho việc báo cáo các lỗi liên quan đến bộ Dựng hình đó."
@@ -20285,6 +21007,12 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
 		"disabled"},
 	{"pcsx2_rumble", PCSX2_RUMBLE_LABEL_VN, NULL, PCSX2_RUMBLE_INFO_0_VN,
 		NULL, "system", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
+	{"pcsx2_analog_combo", PCSX2_ANALOG_COMBO_LABEL_VN, NULL,
+		PCSX2_ANALOG_COMBO_INFO_0_VN,
+		NULL, "system",
+		{{"l3_r3", OPTION_VAL_L3_R3_VN}, {"l1_r1_select", OPTION_VAL_L1_R1_SELECT_VN}, {"l1_r1_start", OPTION_VAL_L1_R1_START_VN},
+			{"disabled", NULL}, {NULL, NULL}},
+		"l3_r3"},
 	{"pcsx2_axis_scale", PCSX2_AXIS_SCALE_LABEL_VN, NULL,
 		PCSX2_AXIS_SCALE_INFO_0_VN,
 		NULL, "system",
@@ -20353,6 +21081,9 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
 		{{"enabled", OPTION_VAL_ENABLED_PCSX2_REC_EE_VN}, {"disabled", OPTION_VAL_DISABLED_PCSX2_CPU_RECOMPILER_VN}, {NULL, NULL}},
 		"enabled"},
 	// memory cards
+	{"pcsx2_memcard_folder", PCSX2_MEMCARD_FOLDER_LABEL_VN, NULL,
+		PCSX2_MEMCARD_FOLDER_INFO_0_VN,
+		NULL, "memory_cards", {{"saves", OPTION_VAL_SAVES_VN}, {"system", CATEGORY_SYSTEM_LABEL_VN}, {NULL, NULL}}, "saves"},
 	{"pcsx2_memcard_slot1_enable", PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_VN, NULL,
 		PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_VN,
 		NULL, "memory_cards", {{"enabled", NULL}, {"disabled", NULL}, {NULL, NULL}}, "enabled"},
