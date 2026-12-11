@@ -53,6 +53,7 @@ namespace Patch
 		std::optional<GSInterlaceMode> override_interlace_mode;
 		std::vector<PatchCommand> patches;
 		std::vector<DynamicPatch> dpatches;
+		bool from_disk = false; // a .pnach file of the user's, not patches.zip
 	};
 
 	struct PatchTextTable
@@ -628,6 +629,26 @@ void Patch::ReloadEnabledLists()
 		}
 	}
 
+#ifdef PCSX2_LIBRETRO
+	// The core has no per-game list to tick a patch or cheat in (standalone's
+	// Patches and Cheats tabs): every named one in the player's own .pnach
+	// files is on, cheats with the Cheats option. The bundled patches.zip
+	// holds alternatives that exclude each other, so only its widescreen and
+	// no-interlacing patches are on, by their options (#79).
+	const auto enable_named = [](std::vector<std::string>* list, const std::vector<PatchGroup>& groups) {
+		for (const PatchGroup& group : groups)
+		{
+			if (!group.from_disk || group.name.empty() || group.name == WS_PATCH_NAME || group.name == NI_PATCH_NAME)
+				continue;
+			if (std::none_of(list->begin(), list->end(), [&group](const std::string& it) { return (it == group.name); }))
+				list->emplace_back(group.name);
+		}
+	};
+	enable_named(&s_enabled_patches, s_game_patches);
+	if (EmuConfig.EnableCheats && !Achievements::IsHardcoreModeActive())
+		enable_named(&s_enabled_cheats, s_cheat_patches);
+#endif
+
 	// arcade: labeled game patches are on by default (uncheck disables via the disabled list below)
 	for (const PatchGroup& group : s_game_patches)
 	{
@@ -772,7 +793,10 @@ void Patch::ReloadPatches(const std::string& serial, u32 crc, bool reload_files,
 		s_game_patches.clear();
 		EnumeratePnachFiles(
 			serial, s_patches_crc, false, false, [](const std::string& filename, const std::string& pnach_data) {
+				const size_t first = s_game_patches.size();
 				const u32 patch_count = LoadPatchesFromString(&s_game_patches, pnach_data);
+				for (size_t i = first; i < s_game_patches.size(); i++)
+					s_game_patches[i].from_disk = Path::IsAbsolute(filename);
 				if (patch_count > 0)
 					Console.WriteLn(Color_Green, fmt::format("Found {} game patches in {}.", patch_count, filename));
 			});
@@ -780,7 +804,10 @@ void Patch::ReloadPatches(const std::string& serial, u32 crc, bool reload_files,
 		s_cheat_patches.clear();
 		EnumeratePnachFiles(
 			serial, s_patches_crc, true, false, [](const std::string& filename, const std::string& pnach_data) {
+				const size_t first = s_cheat_patches.size();
 				const u32 patch_count = LoadPatchesFromString(&s_cheat_patches, pnach_data);
+				for (size_t i = first; i < s_cheat_patches.size(); i++)
+					s_cheat_patches[i].from_disk = Path::IsAbsolute(filename);
 				if (patch_count > 0)
 					Console.WriteLn(Color_Green, fmt::format("Found {} cheats in {}.", patch_count, filename));
 			});

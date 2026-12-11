@@ -4,6 +4,8 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## December 2026
 
+- The patches in your own `.pnach` files in `system/pcsx2/patches/` are applied, and with the Cheats option the cheats in `system/pcsx2/cheats/` (Watkinsjo2, #79). Named ones, such as Silent Hill 2's and 3's 60 FPS patches, were skipped: standalone PCSX2 turns each on in a game's properties, which the core has no place for, so only the widescreen and no-interlacing patches ever came on. Now every patch and cheat in those files is on. Of the built-in patches, which hold alternatives that exclude each other, only widescreen and no-interlacing are applied, by their options, as before.
+
 - Namco System 246/256: a game's SRAM is kept in the memory card folder, as `<.acgame name>.sram.bin`, instead of beside the game's files (manliodp, #78). An SRAM already beside the game is copied there the first time, so its settings and scores carry over; the one beside the game is no longer written.
 - Namco System 246/256: a game boots on the first start after installing the core, when the memory card folder (`<saves>/pcsx2/memcards`) does not exist yet. Only its last level was created, so with `pcsx2` missing too the dongle could not be copied there and the game stopped with "The dongle image is not in the memory card folder".
 - The DualShock 2's pressure-sensitive buttons (D-pad, face buttons, L1, R1, L2, R2) take how far a button is pressed where RetroArch reads it, as it does for the analog triggers of most pads: Gran Turismo 4's throttle and brake on R2 and L2 are no longer only full or off (carothersmarx, #74). A button RetroArch has no analog value for stays fully pressed or released.

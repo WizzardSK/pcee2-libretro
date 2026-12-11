@@ -76,7 +76,7 @@ the buildbot does not cover.
 
 1. Put a PS2 BIOS dump into `<retroarch system dir>/pcsx2/bios/`.
 2. Optional: copy the `resources` directory from a PCSX2 installation of the same version (or from `bin/resources` of this repo) to `<retroarch system dir>/pcsx2/resources/`. The shaders and fonts the core cannot start without, and the `GameIndex.yaml` game database that carries the per-game fixes, are all compiled into it, so this only adds the remaining optional files; `PCEE2_EXTERNAL_RESOURCES=1` makes the on-disk copies win over the built-in ones, which is how you use a newer game database than the one the core was built with.
-3. The built-in game patches (including the widescreen / no-interlacing options) are compiled into the core from [pcsx2_patches](https://github.com/PCSX2/pcsx2_patches), so nothing needs downloading; with `PCEE2_EXTERNAL_RESOURCES=1` a `patches.zip` in `<retroarch system dir>/pcsx2/resources/` is used instead.
+3. The built-in game patches (including the widescreen / no-interlacing options) are compiled into the core from [pcsx2_patches](https://github.com/PCSX2/pcsx2_patches), so nothing needs downloading; with `PCEE2_EXTERNAL_RESOURCES=1` a `patches.zip` in `<retroarch system dir>/pcsx2/resources/` is used instead. Of those, only the widescreen and no-interlacing patches are applied, by their options. Your own `.pnach` files in `<retroarch system dir>/pcsx2/patches/` (named after the game's serial and CRC, as in standalone PCSX2) are applied whole: every patch in them is on, also the named ones (`[60 FPS]` and the like) that standalone PCSX2 turns on one by one in a game's properties.
 4. Start the core without content to open the PS2 BIOS / System Menu, or load a disc image (`.iso`, `.chd`, `.cso`, `.gz`, `.bin`, `.mdf`, `.nrg`, `.elf`) with the core.
 5. Optional: copy your standalone `PCSX2.ini` to `<retroarch system dir>/pcsx2/inis/PCSX2.ini` — the core adopts its emulation settings (EmuCore, speed hacks, CPU, GS, game fixes, memory cards, DEV9 network/HDD) as the baseline. Core options still override their respective settings.
 
@@ -139,7 +139,7 @@ the exact steps on all three platforms.
 | Aspect Ratio | Auto / 4:3 / 16:9 | Auto follows widescreen patches |
 | Widescreen Patches | enabled / disabled | built-in 16:9 patches |
 | No-Interlacing Patches | enabled / disabled | built-in progressive patches |
-| Cheats | enabled / disabled | `.pnach` cheats from `system/pcsx2/cheats/`, named after the game's serial and CRC |
+| Cheats | enabled / disabled | `.pnach` cheats from `system/pcsx2/cheats/`, named after the game's serial and CRC; every cheat in them is on |
 | EE Cycle Rate | 50%–300% | speed hack, may break games |
 | EE Cycle Skip | Disabled–Maximum | speed hack, may break games |
 | Multitap | Disabled / Port 1 / Port 2 / Both | up to 8 players, restart recommended |
