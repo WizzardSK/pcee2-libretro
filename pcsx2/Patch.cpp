@@ -771,6 +771,13 @@ void Patch::ReloadPatches(const std::string& serial, u32 crc, bool reload_files,
 {
 	reload_files |= (s_patches_crc != crc);
 	s_patches_crc = crc;
+#ifdef PCSX2_LIBRETRO
+	// The enabled lists are built from the loaded files' patch names (see
+	// ReloadEnabledLists), so new files need new lists. At the disc change
+	// the CRC is still 0 and no game's .pnach is loaded; the game's files
+	// come with the ELF, whose reload left the lists empty (#79).
+	reload_enabled_list |= reload_files;
+#endif
 
 	if (reload_files)
 	{
