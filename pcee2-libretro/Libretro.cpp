@@ -144,11 +144,16 @@ namespace LibretroHost
 		return {};
 	}
 
+	// whether the core options are registered: before that RetroArch has no
+	// value for the option (and logs it as an error), so Saves is taken
+	static bool s_core_options_set = false;
+
 	// the folder the option chooses (first) and the other one (second)
 	static std::pair<std::string, std::string> MemcardsFolders()
 	{
 		retro_variable var = {"pcsx2_memcard_folder", nullptr};
-		const bool system = s_environ_cb && s_environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value &&
+		const bool system = s_core_options_set && s_environ_cb &&
+							s_environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value &&
 							std::strcmp(var.value, "system") == 0;
 		std::string sys = SystemMemcardsDirectory(), saves = SavesMemcardsDirectory();
 		if (saves.empty())
@@ -768,7 +773,14 @@ bool LibretroHost::InitializeConfig()
 	{
 		const std::string memcards = MemcardsDirectory();
 		if (!memcards.empty())
+		{
+			// with no card anywhere yet, the folder is made here: PCSX2
+			// creates the new cards in it but not the folder itself, which
+			// in <saves> does not exist on a fresh setup (#76)
+			if (!FileSystem::EnsureDirectoryExists(memcards.c_str(), true))
+				Console.WarningFmt("Cannot create the memory card folder '{}'.", memcards);
 			si.SetStringValue("Folders", "MemoryCards", memcards.c_str());
+		}
 	}
 
 	// If the user dropped a standalone PCSX2.ini into <system>/pcsx2/inis,
@@ -1020,6 +1032,7 @@ void LibretroHost::RegisterCoreOptions()
 	// legacy "Description; value1|value2" strings for older frontends.
 	bool categories_supported = false;
 	libretro_set_core_options(s_environ_cb, &categories_supported);
+	s_core_options_set = true;
 }
 
 // A crosshair drawn into <system>/pcsx2/crosshair.png: a white cross with a

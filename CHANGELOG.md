@@ -4,6 +4,7 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## December 2026
 
+- New memory cards are created on a fresh setup: with no card in either folder, the memory card folder (`<saves>/pcsx2/memcards`) was never made, so PCSX2 could not create `Mcd001.ps2` in it and every game ran without a card (paperweightorder, #76). The core no longer asks RetroArch for Memory Card Folder before its options are registered, which RetroArch logged as "GET_VARIABLE: pcsx2_memcard_folder - Not implemented".
 - Namco System 246/256: a game's SRAM is kept in the memory card folder, as `<.acgame name>.sram.bin`, instead of beside the game's files (manliodp, #78). An SRAM already beside the game is copied there the first time, so its settings and scores carry over; the one beside the game is no longer written.
 - Namco System 246/256: a game boots on the first start after installing the core, when the memory card folder (`<saves>/pcsx2/memcards`) does not exist yet. Only its last level was created, so with `pcsx2` missing too the dongle could not be copied there and the game stopped with "The dongle image is not in the memory card folder".
 - The DualShock 2's pressure-sensitive buttons (D-pad, face buttons, L1, R1, L2, R2) take how far a button is pressed where RetroArch reads it, as it does for the analog triggers of most pads: Gran Turismo 4's throttle and brake on R2 and L2 are no longer only full or off (carothersmarx, #74). A button RetroArch has no analog value for stays fully pressed or released.
