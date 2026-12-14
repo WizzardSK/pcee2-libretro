@@ -475,7 +475,16 @@ namespace LibretroHost
 	// PullFrames() call, and retro_reset() holds it for the full
 	// VMManager::Reset(), so the two can never overlap regardless of which
 	// thread ends up calling what.
-	static std::mutex s_audio_stream_mutex;
+	//
+	// The stream is also rebuilt while a game runs: SPU2::UpdateSampleRate()
+	// makes a new one when the console's sample rate changes, which a Namco
+	// System 256 game does as it boots (its faster IOP clock takes the rate
+	// from 48000 to 64000 Hz). That happens on the CPU thread while retro_run()
+	// may be pulling from the old stream, so the stream itself takes this lock
+	// to take its place and to leave it (#73: a division by zero here, fitting a
+	// read of the dying stream, whose buffer size is already 0). Recursive, as VMManager::Reset() holds it on the CPU thread while
+	// the stream is rebuilt inside it.
+	static std::recursive_mutex s_audio_stream_mutex;
 
 	class LibretroAudioStream final : public AudioStream
 	{
@@ -484,6 +493,8 @@ namespace LibretroHost
 			: AudioStream(sample_rate, parameters)
 		{
 		}
+
+		~LibretroAudioStream() override;
 
 		void Initialize()
 		{
@@ -502,6 +513,15 @@ namespace LibretroHost
 	// observer only; the stream is owned by SPU2 (s_output_stream)
 	static LibretroAudioStream* s_audio_stream = nullptr;
 	static std::atomic<u64> s_audio_frames_output{0};
+
+	// Before the base class empties the buffer: retro_run() no longer finds
+	// this stream once it is going
+	LibretroAudioStream::~LibretroAudioStream()
+	{
+		std::unique_lock lock(s_audio_stream_mutex);
+		if (s_audio_stream == this)
+			s_audio_stream = nullptr;
+	}
 	// Audio frames owed to the frontend, fractions included: one emulated
 	// frame's worth (sample rate / the VM's frame rate) is added per
 	// OutputAudio() call. retro_run()'s thread only.
@@ -542,6 +562,7 @@ namespace LibretroHost
 	{
 		std::unique_ptr<LibretroAudioStream> stream = std::make_unique<LibretroAudioStream>(sample_rate, parameters);
 		stream->Initialize();
+		std::unique_lock lock(s_audio_stream_mutex);
 		s_audio_stream = stream.get();
 		s_audio_sample_rate.store(sample_rate, std::memory_order_release);
 		return stream;

@@ -13,6 +13,7 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## November 2026
 
+- Fixed a division by zero in the audio output that could crash RetroArch. The core can rebuild its audio stream on the emulator's thread while a game runs (a Namco System 256 game's faster IOP clock takes the sample rate from 48000 to 64000 Hz); RetroArch's thread could still be reading the old stream, whose buffer was already gone, and divided by its size of 0. The stream now takes its place and leaves it under the lock the audio output reads it with (rockohoward, #73).
 - Namco System 246/256 games in a folder reached through a symbolic link (for example `mklink /D` on Windows) boot again. The game's `host:` files are found in the folder the link points to, but the boot ELF was compared with its path through the link, didn't match, and loaded from an empty path: a black screen (#71).
 - Namco System 246/256 light gun games: the I/O board's Push 1, which the service menu takes as Enter to open Coin Options, Game Options and the other submenus, is A on a pad or Aux B on the light gun (gig71, #69).
 - Time Crisis 4 and Cobra The Arcade: the gun's trigger works again. Those games read it as the I/O board's Left and the gun sensor as Right, and the D-pad for the service menu (above) overwrote both every frame; the D-pad now leaves alone the bits a game's gun uses (gig71, #69).
