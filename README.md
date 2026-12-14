@@ -31,7 +31,7 @@ This project is not affiliated with or endorsed by the PCSX2 team.
 | Core options (renderer, resolution, BIOS, fast boot) | ✅ working |
 | PAL (50 Hz) / NTSC av_info | ✅ working |
 | Fast-forward | ✅ working |
-| OpenGL renderer | ✅ working (surfaceless EGL) |
+| OpenGL renderer | ✅ working (surfaceless EGL); falls back to OpenGL ES 3.2 where the frontend has only ES (Android, webOS, Switch 2) |
 | paraLLEl-GS renderer (from LRPS2) | ✅ working, community-tested on Windows: a Vulkan compute renderer of the GS, with super sampling and high-res scanout. Needs a frontend with Vulkan context negotiation v2, as RetroArch has. The lightgun crosshair is not drawn with it |
 | D3D11 / D3D12 renderers | ⚠️ in the Windows build, untested. D3D12 needs `dxcompiler.dll` (from the standalone PCSX2) beside RetroArch's executable; the core loads without it |
 | Metal renderer | ✅ macOS: libretro has no Metal hardware context, so the GS renders on its own Metal device and each frame is copied back to the frontend (the readback path), whatever video driver RetroArch runs. The Vulkan renderer also runs on Metal, through MoltenVK and sharing the frontend's device |
@@ -43,10 +43,14 @@ This project is not affiliated with or endorsed by the PCSX2 team.
 | Namco System 246 / 256 arcade games (`.acgame`) | ✅ from [PCSX2x6](https://github.com/PS2Homebrew-arcade/pcsx2x6): Bloody Roar 3 plays on Linux aarch64. The intro movies stutter (the media is read synchronously). See [Namco System 246 / 256](#namco-system-246--256) |
 | Start Core without content | ✅ opens the PS2 BIOS / System Menu and Memory Card Browser |
 | Content reload / Close Content | ✅ core survives RetroArch's deinit/init cycles |
-| Windows x64 build (MSVC, via CI) | ✅ community-tested (WRC 4, GTA SA, Killzone on Vulkan) |
+| Linux x64 / aarch64 builds (via CI) | ✅ aarch64 runs on a Chromebook (Adreno 618, Vulkan through Turnip) |
+| Windows x64 build (MinGW cross-build, via CI) | ✅ community-tested (WRC 4, GTA SA, Killzone on Vulkan) |
+| macOS arm64 build (via CI) | ⚠️ builds, untested — feedback welcome |
 | macOS x86_64 build (via CI) | ⚠️ compiles + links, untested — feedback welcome |
+| Android arm64-v8a / x86_64 builds (via CI) | ⚠️ build, untested — feedback welcome |
 | webOS aarch64 build (via CI) | ⚠️ builds on the buildbot, never run on a TV — no Vulkan loader there, so it is the GLES path |
 | iOS / tvOS builds (via CI) | ⚠️ build, never run — JIT needs an entitlement a stock install does not grant |
+| Switch 2 build (libounce, via CI) | ⚠️ builds, untested; renders through OpenGL ES |
 
 On the Vulkan renderer the core shares the frontend's `VkDevice` through
 libretro context negotiation and hands over the rendered image directly, with
@@ -59,8 +63,8 @@ which is double-buffered on the GS thread and costs one frame of latency;
 
 Through RetroArch: **Online Updater → Core Downloader → PCEE2**. The libretro
 buildbot builds this branch nightly for Windows x64, Linux x64 and aarch64,
-macOS x64 and arm64, Android arm64-v8a and x86_64, and webOS aarch64, so what
-it hands out is always the current tree. iOS and tvOS build there too, but as
+macOS x64 and arm64, Android arm64-v8a and x86_64, webOS aarch64 and Switch 2
+(libounce), so what it hands out is always the current tree. iOS and tvOS build there too, but as
 jobs that are allowed to fail - see the table above for what that means. There are no releases here on purpose: another place
 to download from is another place to be out of date.
 
