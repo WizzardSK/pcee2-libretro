@@ -7049,8 +7049,8 @@ struct retro_core_options_v2 options_eo = {
 #define PCSX2_USB_MOUSE_INFO_0_ES "Conecta un ratón a un puerto USB que se controlará con el ratón del front-end del puerto de mando correspondiente (Puerto USB 1: jugador 1). Para aquellos juegos que admitan ratones, como Police 24/7. Los puertos que tengan lightgun conectadas conservarán las lightgun. Es necesario reiniciar."
 #define PCSX2_RUMBLE_LABEL_ES "Vibración"
 #define PCSX2_RUMBLE_INFO_0_ES "Transmite las vibraciones de los DualShock 2 al soporte de vibración del front-end."
-#define PCSX2_ANALOG_COMBO_LABEL_ES NULL
-#define PCSX2_ANALOG_COMBO_INFO_0_ES NULL
+#define PCSX2_ANALOG_COMBO_LABEL_ES "Combinación para el botón ANALOG"
+#define PCSX2_ANALOG_COMBO_INFO_0_ES "Al pulsar estos botones a la vez se pulsará el botón ANALOG del DualShock 2, alternando los modos digital y analógico del mando. Para aquellos juegos que inician el mando en digital y esperan a que se pulse el botón ANALOG para activar los sticks (Ridge Racer V). No se transmitirá la pulsación de los botones de esta combinación mientras se pulsen a la vez. Opción desactivada para aquellos juegos que utilizan L3 + R3."
 #define OPTION_VAL_L3_R3_ES NULL
 #define OPTION_VAL_L1_R1_SELECT_ES NULL
 #define OPTION_VAL_L1_R1_START_ES NULL
@@ -7106,15 +7106,15 @@ struct retro_core_options_v2 options_eo = {
 #define PCSX2_REC_VU0_INFO_0_ES "Para diagnósticos. Desactiva solo el recompilador dinámico de la microVU VU0 y deja los demás activados para estudiar cuál de todos los recompiladores está provocando un cuelgue. Es necesario reiniciar."
 #define PCSX2_REC_VU1_LABEL_ES "  - Recompilador de la VU1"
 #define PCSX2_REC_VU1_INFO_0_ES "Para diagnósticos. Desactiva solo el recompilador dinámico de la microVU VU1 y deja los demás activados para estudiar cuál de todos los recompiladores está provocando un cuelgue. Es necesario reiniciar."
-#define PCSX2_MEMCARD_FOLDER_LABEL_ES NULL
-#define PCSX2_MEMCARD_FOLDER_INFO_0_ES NULL
-#define OPTION_VAL_SAVES_ES NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_ES "Carpeta de Memory Cards"
+#define PCSX2_MEMCARD_FOLDER_INFO_0_ES "Indica dónde se almacenarán las Memory Card. Guardados: <saves>/pcsx2/memcards, junto con el resto de archivos guardados de RetroArch. Sistema: <system>/pcsx2/memcards, donde las almacenaban las versiones antiguas del núcleo. Si la carpeta seleccionada no tiene Memory Cards, se copiarán las de la otra carpeta, dejando las de la primera intactas. Los cambios se aplicarán al cargar un contenido."
+#define OPTION_VAL_SAVES_ES "Guardados"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_ES "Activar ranura 1"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_ES "Activa la Memory Card de PS2 de la ranura 1. Los cambios se aplicarán inmediatamente mientras haya un contenido en marcha."
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_ES "Activar ranura 2"
 #define PCSX2_MEMCARD_SLOT2_ENABLE_INFO_0_ES "Activa la Memory Card de PS2 de la ranura 2. Los cambios se aplicarán inmediatamente mientras haya un contenido en marcha."
 #define PCSX2_MEMCARD_SLOT1_FILE_LABEL_ES "Memory Card de la ranura 1"
-#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_ES NULL
+#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_ES "Selecciona una Memory Card ya existente en formato .ps2 de la carpeta de Memory Cards: puede ser un archivo o carpeta de Memory Card creados por la versión independiente de PCSX2. Los cambios se aplicarán inmediatamente mientras haya un contenido en marcha."
 #define PCSX2_MEMCARD_SLOT2_FILE_LABEL_ES "Memory Card de la ranura 2"
 #define PCSX2_GSDUMP_TRIGGER_LABEL_ES "Archivo desencadenador de volcado del GS"
 #define PCSX2_GSDUMP_TRIGGER_INFO_0_ES "Al activar esta opción, un archivo llamado gsdump.trigger guardado en <system>/pcsx2 registrará un volcado del GS con los fotogramas indicados (2 si se deja en blanco) y se eliminará; irá acompañado del volcado y de una imagen PNG del fotograma. Un volcado del GS (.gs) se cargará como si fuese un contenido y reproducirá los mismos fotogramas en cualquier renderizador de cara a informar de fallos de los renderizadores."
@@ -16849,8 +16849,8 @@ struct retro_core_options_v2 options_ru = {
 #define PCSX2_USB_MOUSE_INFO_0_SK "Pripojí USB myš do portu USB, ovládanú myšou frontendu z príslušného portu ovládača (Port USB 1: hráč 1). Pre hry, ktoré ju podporujú, napríklad Police 24/7. Port so svetelnou pištoľou si pištoľ ponechá. Vyžaduje reštart."
 #define PCSX2_RUMBLE_LABEL_SK "Vibrácie"
 #define PCSX2_RUMBLE_INFO_0_SK "Posiela vibrácie DualShock 2 do podpory vibrácií vo frontende."
-#define PCSX2_ANALOG_COMBO_LABEL_SK NULL
-#define PCSX2_ANALOG_COMBO_INFO_0_SK NULL
+#define PCSX2_ANALOG_COMBO_LABEL_SK "Kombinácia tlačidla Analog"
+#define PCSX2_ANALOG_COMBO_INFO_0_SK "Stlačenie týchto tlačidiel naraz stlačí tlačidlo ANALOG ovládača DualShock 2, ktoré prepína ovládač medzi digitálnym a analógovým režimom. Pre hry, ktoré spustia ovládač v digitálnom režime a čakajú na tlačidlo ANALOG, aby zapli páčky (Ridge Racer V). Tlačidlá kombinácie sa hre neposielajú, kým je držaná. Vypnuté pre hry, ktoré samy používajú L3 + R3."
 #define OPTION_VAL_L3_R3_SK NULL
 #define OPTION_VAL_L1_R1_SELECT_SK NULL
 #define OPTION_VAL_L1_R1_START_SK NULL
@@ -16906,15 +16906,15 @@ struct retro_core_options_v2 options_ru = {
 #define PCSX2_REC_VU0_INFO_0_SK "Diagnostika. Vypne len dynamický rekompilátor microVU pre VU0 a ostatné nechá zapnuté, aby sa dalo zistiť, ktorý rekompilátor spôsobuje pád. Vyžaduje reštart."
 #define PCSX2_REC_VU1_LABEL_SK "  - Rekompilátor VU1"
 #define PCSX2_REC_VU1_INFO_0_SK "Diagnostika. Vypne len dynamický rekompilátor microVU pre VU1 a ostatné nechá zapnuté, aby sa dalo zistiť, ktorý rekompilátor spôsobuje pád. Vyžaduje reštart."
-#define PCSX2_MEMCARD_FOLDER_LABEL_SK NULL
-#define PCSX2_MEMCARD_FOLDER_INFO_0_SK NULL
-#define OPTION_VAL_SAVES_SK NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_SK "Priečinok pamäťových kariet"
+#define PCSX2_MEMCARD_FOLDER_INFO_0_SK "Kde sa uchovávajú pamäťové karty. Uloženia: <saves>/pcsx2/memcards, s ostatnými uloženými súbormi RetroArchu. Systém: <system>/pcsx2/memcards, kde ich uchovávali staršie verzie tohto jadra. Ak zvolený priečinok ešte nemá kartu, karty z druhého sa doň skopírujú; druhý priečinok si ponechá svoje. Prejaví sa pri načítaní obsahu."
+#define OPTION_VAL_SAVES_SK "Uloženia"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_SK "Slot 1 zapnutý"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_SK "Zapne pamäťovú kartu PS2 v slote 1. Zmeny sa prejavia hneď, aj keď obsah beží."
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_SK "Slot 2 zapnutý"
 #define PCSX2_MEMCARD_SLOT2_ENABLE_INFO_0_SK "Zapne pamäťovú kartu PS2 v slote 2. Zmeny sa prejavia hneď, aj keď obsah beží."
 #define PCSX2_MEMCARD_SLOT1_FILE_LABEL_SK "Karta v slote 1"
-#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_SK NULL
+#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_SK "Vyberte existujúcu kartu .ps2 z Priečinka pamäťových kariet: súbor karty alebo priečinkovú kartu vytvorenú samostatným PCSX2. Zmeny sa prejavia hneď, aj keď obsah beží."
 #define PCSX2_MEMCARD_SLOT2_FILE_LABEL_SK "Karta v slote 2"
 #define PCSX2_GSDUMP_TRIGGER_LABEL_SK "Spúšťací súbor GS dumpu"
 #define PCSX2_GSDUMP_TRIGGER_INFO_0_SK "Kým je zapnuté, súbor s názvom gsdump.trigger v <system>/pcsx2 zaznamená GS dump toľkých snímok, koľko uvádza (2, ak je prázdny), a odstráni sa; dump a PNG snímky sa uložia vedľa neho. GS dump (.gs) sa načíta ako obsah a prehrá tie isté snímky na ľubovoľnom rendereri, na hlásenie chýb rendereru."
@@ -17829,8 +17829,8 @@ struct retro_core_options_v2 options_sr = {
 #define PCSX2_USB_MOUSE_INFO_0_SV "Anslut en USB-mus till en USB-port och styr den med klientdelens mus för motsvarande handkontrollsport (USB-port 1: spelare 1). För spel som använder en sådan, exempelvis Police 24/7. En port med ljuspistol behåller pistolen. Kräver omstart."
 #define PCSX2_RUMBLE_LABEL_SV "Vibration"
 #define PCSX2_RUMBLE_INFO_0_SV "Vidarebefordra vibration från DualShock 2 till klientdelens vibrationsstöd."
-#define PCSX2_ANALOG_COMBO_LABEL_SV NULL
-#define PCSX2_ANALOG_COMBO_INFO_0_SV NULL
+#define PCSX2_ANALOG_COMBO_LABEL_SV "Kombination av analogknappar"
+#define PCSX2_ANALOG_COMBO_INFO_0_SV "När du trycker på de här knapparna samtidigt trycks DualShock 2-handkontrollens ANALOG-knapp in och växlar mellan digitalt och analogt läge. Användbart för spel som startar handkontrollen i digitalt läge och väntar på att ANALOG-knappen ska aktivera spakarna (Ridge Racer V). Knapparna i kombinationen skickas inte till spelet medan den hålls intryckt. Inaktivera för spel som använder L3 + R3 själva."
 #define OPTION_VAL_L3_R3_SV NULL
 #define OPTION_VAL_L1_R1_SELECT_SV NULL
 #define OPTION_VAL_L1_R1_START_SV NULL
@@ -17886,15 +17886,15 @@ struct retro_core_options_v2 options_sr = {
 #define PCSX2_REC_VU0_INFO_0_SV "Diagnostik. Inaktivera endast VU0 microVU-dynarec och lämna de andra på för att dela upp vilken rekompilator som orsakar en krasch. Kräver omstart."
 #define PCSX2_REC_VU1_LABEL_SV "  - VU1-omkompilerare"
 #define PCSX2_REC_VU1_INFO_0_SV "Diagnostik. Inaktivera endast VU1 microVU-dynarec och lämna de andra på för att dela upp vilken rekompilator som orsakar en krasch. Kräver omstart."
-#define PCSX2_MEMCARD_FOLDER_LABEL_SV NULL
-#define PCSX2_MEMCARD_FOLDER_INFO_0_SV NULL
-#define OPTION_VAL_SAVES_SV NULL
+#define PCSX2_MEMCARD_FOLDER_LABEL_SV "Minneskortsmappar"
+#define PCSX2_MEMCARD_FOLDER_INFO_0_SV "Här lagras minneskorten. Sparningar: <saves>/pcsx2/memcards, tillsammans med RetroArchs övriga sparfiler. System: <system>/pcsx2/memcards, där tidigare versioner av kärnan lagrade dem. Om den valda mappen ännu inte innehåller något kort kopieras korten från den andra mappen dit; den andra mappen behåller sina egna kort. Ändringen börjar gälla när innehåll läses in."
+#define OPTION_VAL_SAVES_SV "Sparningar"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_SV "Plats 1 aktiverad"
 #define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_SV "Aktivera PS2-minneskortet i plats 1. Ändringar tillämpas direkt när innehåll körs."
 #define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_SV "Plats 2 aktiverad"
 #define PCSX2_MEMCARD_SLOT2_ENABLE_INFO_0_SV "Aktivera PS2-minneskortet i plats 2. Ändringar tillämpas direkt medan innehåll körs."
 #define PCSX2_MEMCARD_SLOT1_FILE_LABEL_SV "Kort i plats 1"
-#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_SV NULL
+#define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_SV "Välj ett befintligt .ps2-kort i minneskortsmapparna: en kortfil eller ett mappkort som skapats av den fristående versionen av PCSX2. Ändringar börjar gälla direkt medan innehåll körs."
 #define PCSX2_MEMCARD_SLOT2_FILE_LABEL_SV "Kort i plats 2"
 #define PCSX2_GSDUMP_TRIGGER_LABEL_SV "Utlösarfil för GS-dump"
 #define PCSX2_GSDUMP_TRIGGER_INFO_0_SV "När funktionen är aktiverad registrerar filen gsdump.trigger i <system>/pcsx2 en GS-dump av bildrutorna den får (2 om filen är tom) och tas sedan bort. Dumpen och en PNG-bild av bildrutan sparas bredvid filen. En GS-dump (.gs) läses in som innehåll och spelar upp samma bildrutor i valfri renderare för att rapportera renderingsfel."
@@ -20622,7 +20622,7 @@ struct retro_core_options_v2 options_val = {
 #define CATEGORY_SYSTEM_LABEL_VN "Hệ thống"
 #define CATEGORY_SYSTEM_INFO_0_VN "BIOS và cách khởi động."
 #define CATEGORY_MEMORY_CARDS_LABEL_VN "Thẻ nhớ"
-#define CATEGORY_MEMORY_CARDS_INFO_0_VN "Thiết lập khe thẻ nhớ PS2."
+#define CATEGORY_MEMORY_CARDS_INFO_0_VN "Thiết lập Vị trí thẻ nhớ PS2."
 #define CATEGORY_GRAPHICS_LABEL_VN "Đồ họa"
 #define CATEGORY_GRAPHICS_INFO_0_VN "Trình Dựng hình, độ phân giải và chất lượng hình ảnh."
 #define CATEGORY_PATCHES_LABEL_VN "Bản vá"
@@ -20640,7 +20640,7 @@ struct retro_core_options_v2 options_val = {
 #define PCSX2_OSD_MESSAGES_LABEL_VN "Thông báo trên màn hình"
 #define PCSX2_OSD_MESSAGES_INFO_0_VN "Các thông báo của trình giả lập hiển thị chồng lên hình ảnh (trạng thái lưu, thẻ nhớ, cảnh báo). Tắt sẽ không hiển thị bất kỳ thông báo nào; các thông báo vẫn được ghi vào nhật ký."
 #define PCSX2_RENDERER_LABEL_VN "Trình dựng hình"
-#define PCSX2_RENDERER_INFO_0_VN "Giao diện lập trình Dựng hình phần cứng hoặc bộ Dựng hình phần mềm. Chuyển sang hoặc rời khỏi chế độ Phần mềm có hiệu lực ngay lập tức; chuyển đổi giữa các giao diện lập trình phần cứng sẽ có hiệu lực khi khởi động lại nội dung. paraLLEl-GS cần trình điều khiển video Vulkan của RetroArch, có hiệu lực khi khởi động lại nội dung và không hiển thị tâm ngắm súng quang."
+#define PCSX2_RENDERER_INFO_0_VN "Giao diện lập trình Dựng hình phần cứng hoặc bộ Dựng hình phần mềm. Chuyển sang hoặc rời khỏi chế độ Phần mềm có hiệu lực ngay lập tức; chuyển đổi giữa các giao diện lập trình phần cứng sẽ có hiệu lực khi khởi động lại nội dung. paraLLEl-GS cần Driver video Vulkan của RetroArch, có hiệu lực khi khởi động lại nội dung và không hiển thị tâm ngắm súng quang."
 #define OPTION_VAL_VULKAN_VN "Vulkan (Phần cứng)"
 #define OPTION_VAL_PARALLEL_GS_VN NULL
 #define OPTION_VAL_OPENGL_VN "OpenGL (Phần cứng)"
@@ -20732,7 +20732,7 @@ struct retro_core_options_v2 options_val = {
 #define OPTION_VAL_150_VN "150 mili giây"
 #define OPTION_VAL_200_VN "200 mili giây"
 #define PCSX2_FRAME_LIMITER_LABEL_VN "Giới hạn tốc độ khung hình"
-#define PCSX2_FRAME_LIMITER_INFO_0_VN "Điều gì giữ trình giả lập chạy ở tốc độ tối đa. Giao diện chính để RetroArch tự điều chỉnh tốc độ, bằng cách buộc trình giả lập chờ âm thanh mà nó chuyển giao. Nội bộ sử dụng bộ giới hạn tốc độ riêng của PCSX2 - dành cho thiết bị mà việc chờ này không bao giờ xảy ra vì trình điều khiển âm thanh làm thiếu dữ liệu thay vì chặn, khiến sự dao động tốc độ của trình giả lập được đưa lên màn hình dưới dạng nhịp khung hình không đều."
+#define PCSX2_FRAME_LIMITER_INFO_0_VN "Điều gì giữ trình giả lập chạy ở tốc độ tối đa. Giao diện chính để RetroArch tự điều chỉnh tốc độ, bằng cách buộc trình giả lập chờ âm thanh mà nó chuyển giao. Nội bộ sử dụng bộ giới hạn tốc độ riêng của PCSX2 - dành cho thiết bị mà việc chờ này không bao giờ xảy ra vì Driver âm thanh làm thiếu dữ liệu thay vì chặn, khiến sự dao động tốc độ của trình giả lập được đưa lên màn hình dưới dạng nhịp khung hình không đều."
 #define OPTION_VAL_FRONTEND_VN "Giao diện chính (RetroArch)"
 #define OPTION_VAL_INTERNAL_VN "Nội bộ (PCSX2)"
 #define PCSX2_FRAME_HANDOVER_LABEL_VN "Chuyển giao khung hình"
@@ -20829,13 +20829,13 @@ struct retro_core_options_v2 options_val = {
 #define PCSX2_MEMCARD_FOLDER_LABEL_VN "Thư mục thẻ nhớ"
 #define PCSX2_MEMCARD_FOLDER_INFO_0_VN "Nơi lưu trữ các thẻ nhớ. Thư mục dữ liệu lưu: <saves>/pcsx2/memcards, cùng với các tập tin lưu khác của RetroArch. Thư mục hệ thống: <system>/pcsx2/memcards, nơi các phiên bản trước đây của trình giả lập này lưu trữ thẻ nhớ. Nếu thư mục được chọn chưa có thẻ nhớ nào, các thẻ nhớ từ thư mục còn lại sẽ được sao chép vào đó; thư mục còn lại vẫn giữ nguyên dữ liệu riêng. Thiết lập có hiệu lực khi nội dung được tải."
 #define OPTION_VAL_SAVES_VN "Đã lưu"
-#define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_VN "Khe cắm 1 được bật"
-#define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_VN "Bật thẻ nhớ PS2 ở Khe cắm 1. Thay đổi có hiệu lực ngay lập tức khi nội dung đang chạy."
-#define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_VN "Khe cắm 2 được bật"
-#define PCSX2_MEMCARD_SLOT2_ENABLE_INFO_0_VN "Bật thẻ nhớ PS2 ở Khe cắm 2. Thay đổi có hiệu lực ngay lập tức khi nội dung đang chạy."
-#define PCSX2_MEMCARD_SLOT1_FILE_LABEL_VN "Thẻ nhớ Khe cắm 1"
+#define PCSX2_MEMCARD_SLOT1_ENABLE_LABEL_VN "Vị trí cắm 1 được bật"
+#define PCSX2_MEMCARD_SLOT1_ENABLE_INFO_0_VN "Bật thẻ nhớ PS2 ở Vị trí cắm 1. Thay đổi có hiệu lực ngay lập tức khi nội dung đang chạy."
+#define PCSX2_MEMCARD_SLOT2_ENABLE_LABEL_VN "Vị trí cắm 2 được bật"
+#define PCSX2_MEMCARD_SLOT2_ENABLE_INFO_0_VN "Bật thẻ nhớ PS2 ở Vị trí cắm 2. Thay đổi có hiệu lực ngay lập tức khi nội dung đang chạy."
+#define PCSX2_MEMCARD_SLOT1_FILE_LABEL_VN "Thẻ nhớ Vị trí cắm 1"
 #define PCSX2_MEMCARD_SLOT1_FILE_INFO_0_VN "Chọn một thẻ nhớ .ps2 có sẵn trong thư mục thẻ nhớ: một tập tin thẻ nhớ hoặc một thẻ nhớ dạng thư mục được tạo bằng phiên bản PCSX2 độc lập. Thay đổi có hiệu lực ngay lập tức khi nội dung đang chạy."
-#define PCSX2_MEMCARD_SLOT2_FILE_LABEL_VN "Thẻ nhớ Khe cắm 2"
+#define PCSX2_MEMCARD_SLOT2_FILE_LABEL_VN "Thẻ nhớ Vị trí cắm 2"
 #define PCSX2_GSDUMP_TRIGGER_LABEL_VN "Tệp kích hoạt ghi dữ liệu GS"
 #define PCSX2_GSDUMP_TRIGGER_INFO_0_VN "Khi tính năng này được bật, một tệp có tên là gsdump.trigger nằm trong thư mục <system>/pcsx2 sẽ ghi lại dữ liệu GS của các khung hình được xử lý (mặc định là 2 khung hình nếu không chỉ định cụ thể), sau đó tệp này sẽ tự động bị xóa; dữ liệu GS cùng với một tệp ảnh PNG của khung hình đó sẽ được lưu tại cùng vị trí. Dữ liệu GS (.gs) có thể được tải vào chương trình để phát lại các khung hình tương tự trên bất kỳ bộ Dựng hình nào, giúp ích cho việc báo cáo các lỗi liên quan đến bộ Dựng hình đó."
 
