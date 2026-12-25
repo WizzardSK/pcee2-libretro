@@ -2614,7 +2614,7 @@ struct retro_core_options_v2 options_ca = {
 #define PCSX2_CAS_SHARPNESS_LABEL_CHS "CAS 锐化强度"
 #define PCSX2_ASPECT_RATIO_LABEL_CHS "宽高比"
 #define PCSX2_ASPECT_RATIO_INFO_0_CHS "开启宽屏补丁时“自动”模式将汇报为 16:9，否则汇报为 4:3。"
-#define OPTION_VAL_AUTO_PCSX2_ASPECT_RATIO_CHS "自动"
+#define OPTION_VAL_AUTO_PCSX2_ASPECT_RATIO_CHS NULL
 #define OPTION_VAL_4_3_CHS NULL
 #define OPTION_VAL_16_9_CHS NULL
 #define PCSX2_MULTITAP_LABEL_CHS "多人分接器 (Multitap)"
