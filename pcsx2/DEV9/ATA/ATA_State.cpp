@@ -115,6 +115,8 @@ int ATA::Open(const std::string& hddPath)
 
 void ATA::InitSparseSupport(const std::string& hddPath)
 {
+	hddSparseBlock.reset();
+	hddSparseBlockValid = false;
 #ifdef _WIN32
 	hddSparse = false;
 
@@ -240,7 +242,12 @@ void ATA::InitSparseSupport(const std::string& hddPath)
 			Console.Error("DEV9: ATA: Failed to get sparse block size (fstat returned != 0)");
 	}
 	else
-		Console.Error("DEV9: ATA: Failed to open file for sparse");
+	{
+		// A libretro VFS-backed FILE* may not have a native descriptor.
+		// Normal stdio reads/writes are still valid, but hole punching is not.
+		Console.WriteLn("DEV9: ATA: Sparse file support unavailable for this stream, using normal writes");
+		return;
+	}
 #endif
 	hddSparseBlock = std::make_unique<u8[]>(hddSparseBlockSize);
 	hddSparseBlockValid = false;

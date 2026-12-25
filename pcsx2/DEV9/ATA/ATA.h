@@ -28,7 +28,7 @@ private:
 	u64 hddImageSize;
 
 	bool hddSparse = false;
-	u64 hddSparseBlockSize;
+	u64 hddSparseBlockSize = 0;
 	u64 HddSparseStart;
 	std::unique_ptr<u8[]> hddSparseBlock;
 	bool hddSparseBlockValid = false;
