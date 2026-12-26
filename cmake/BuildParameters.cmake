@@ -190,9 +190,10 @@ elseif("${PCSX2_TARGET_PROCESSOR}" STREQUAL "arm64" OR "${PCSX2_TARGET_PROCESSOR
 	# It could be a virtual machine with 4K pages, or 16K with Asahi.
 	if(LINUX)
 		if(CMAKE_CROSSCOMPILING)
-			# Cannot execute target binaries during a cross compile.
-			set(HOST_PAGE_SIZE 4096)
-			set(HOST_CACHE_LINE_SIZE 64)
+			# Cannot execute target binaries during a cross compile, so use
+			# defaults that can be overridden with -DHOST_PAGE_SIZE=...
+			set(HOST_PAGE_SIZE 4096 CACHE STRING "Host page size")
+			set(HOST_CACHE_LINE_SIZE 64 CACHE STRING "Host cache line size")
 		else()
 			detect_page_size()
 			detect_cache_line_size()
