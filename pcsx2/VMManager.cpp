@@ -802,7 +802,7 @@ void VMManager::ApplyGameFixes()
 	if (s_acgame.empty() && !EmuConfig.GS.ManualUserHacks &&
 		EmuConfig.GS.UseHardwareRenderer() && EmuConfig.GS.Renderer != GSRendererType::ParallelGS &&
 		EmuConfig.GS.UserHacks_CPUSpriteRenderBW == 0 && EmuConfig.GS.UserHacks_CPUSpriteRenderLevel == 0 &&
-		Host::GetSettingsInterface()->GetBoolValue("Libretro", "CPUSpriteRender", false))
+		Host::Internal::GetBaseSettingsLayer()->GetBoolValue("Libretro", "CPUSpriteRender", false))
 	{
 		if (game)
 		{
