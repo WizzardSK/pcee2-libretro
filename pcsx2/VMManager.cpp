@@ -785,15 +785,38 @@ void VMManager::ApplyGameFixes()
 	}
 
 	const GameDatabaseSchema::GameEntry* game = GameDatabase::findGame(s_disc_serial);
-	if (!game)
-		return;
+	if (game)
+	{
+		game->applyGameFixes(EmuConfig, EmuConfig.EnableGameFixes);
+		game->applyGSHardwareFixes(EmuConfig.GS);
 
-	game->applyGameFixes(EmuConfig, EmuConfig.EnableGameFixes);
-	game->applyGSHardwareFixes(EmuConfig.GS);
+		// Re-remove upscaling fixes, make sure they don't apply at native res.
+		// We do this in LoadCoreSettings(), but game fixes get applied afterwards because of the unsafe warning.
+		EmuConfig.GS.MaskUpscalingHacks();
+	}
 
-	// Re-remove upscaling fixes, make sure they don't apply at native res.
-	// We do this in LoadCoreSettings(), but game fixes get applied afterwards because of the unsafe warning.
-	EmuConfig.GS.MaskUpscalingHacks();
+#ifdef PCSX2_LIBRETRO
+	// Apply only this preset after normal fixes, without enabling all manual
+	// hardware hacks or overriding a title's explicit CPU sprite fix (even 0).
+	// Both callers hold the settings lock and reload a fresh EmuConfig.
+	if (s_acgame.empty() && !EmuConfig.GS.ManualUserHacks &&
+		EmuConfig.GS.UseHardwareRenderer() && EmuConfig.GS.Renderer != GSRendererType::ParallelGS &&
+		EmuConfig.GS.UserHacks_CPUSpriteRenderBW == 0 && EmuConfig.GS.UserHacks_CPUSpriteRenderLevel == 0 &&
+		Host::GetSettingsInterface()->GetBoolValue("Libretro", "CPUSpriteRender", false))
+	{
+		if (game)
+		{
+			for (const auto& [id, value] : game->gsHWFixes)
+			{
+				if (id == GameDatabaseSchema::GSHWFixId::CPUSpriteRenderBW ||
+					id == GameDatabaseSchema::GSHWFixId::CPUSpriteRenderLevel)
+					return;
+			}
+		}
+		EmuConfig.GS.UserHacks_CPUSpriteRenderBW = 2;
+		EmuConfig.GS.UserHacks_CPUSpriteRenderLevel = 1;
+	}
+#endif
 }
 
 void VMManager::ApplySettings()

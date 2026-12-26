@@ -1160,6 +1160,14 @@ void LibretroHost::ReadCoreOptions(bool startup)
 		return fallback;
 	};
 
+	// Latch the preset for this content. Do not change the manual hardware-fix
+	// switch or any INI values: automatic GameDB fixes must stay active.
+	if (startup)
+	{
+		s_settings_interface.SetBoolValue("Libretro", "CPUSpriteRender",
+			std::strcmp(get_option("pcsx2_cpu_sprite_render", "disabled"), "enabled") == 0);
+	}
+
 	s_gsdump_trigger = std::strcmp(get_option("pcsx2_gsdump_trigger", "disabled"), "enabled") == 0;
 	s_opt_lightgun_crosshair = get_option("pcsx2_lightgun_crosshair", "disabled");
 
