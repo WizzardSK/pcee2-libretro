@@ -27,6 +27,7 @@ namespace
 	const char* scale;
 	unsigned width, height, frames;
 	bool shared;
+	bool sample_frames;
 
 	void Check(bool condition, const char* message)
 	{
@@ -141,6 +142,23 @@ namespace
 		width = w;
 		height = h;
 		++frames;
+		// In capture mode, compare these samples across runs from the
+		// same state. A final image alone can miss a repeated frame.
+		if (sample_frames && w >= 64 && h >= 64)
+		{
+			unsigned char tile[64 * 64 * 4];
+			glBindFramebuffer(GL_READ_FRAMEBUFFER, target);
+			glReadPixels(w / 2 - 32, h / 2 - 32, 64, 64, GL_RGBA, GL_UNSIGNED_BYTE, tile);
+			Check(glGetError() == GL_NO_ERROR, "Frame sample failed");
+			uint64_t hash = 14695981039346656037ULL;
+			for (unsigned y = 0; y < 64; y++)
+			{
+				const auto* row = tile + (shared ? 63 - y : y) * 64 * 4;
+				for (unsigned x = 0; x < 64 * 4; x++)
+					hash = (hash ^ row[x]) * 1099511628211ULL;
+			}
+			std::fprintf(stderr, "frame %u %016llx\n", frames, static_cast<unsigned long long>(hash));
+		}
 	}
 
 	void Capture(const char* path)
@@ -203,6 +221,7 @@ int main(int argc, char** argv)
 		retro_run();
 	glFinish();
 	frames = 0;
+	sample_frames = capture;
 	const auto start = std::chrono::steady_clock::now();
 	for (unsigned i = 0; i < count; ++i)
 	{

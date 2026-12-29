@@ -4,6 +4,8 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## December 2026
 
+- The experimental Metal renderer for OpenGL alternates between two shared textures. It presents the current frame on each call and checks that OpenGL has finished reading the other texture before Metal reuses it.
+
 - macOS has an experimental Metal renderer option that shares an IOSurface with an OpenGL core frontend. It avoids per-frame CPU readback and keeps the existing Metal option available.
 
 - New memory cards are created on a fresh setup: with no card in either folder, the memory card folder (`<saves>/pcsx2/memcards`) was never made, so PCSX2 could not create `Mcd001.ps2` in it and every game ran without a card (paperweightorder, #76). The core no longer asks RetroArch for Memory Card Folder before its options are registered, which RetroArch logged as "GET_VARIABLE: pcsx2_memcard_folder - Not implemented".
