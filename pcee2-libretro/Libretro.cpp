@@ -373,10 +373,16 @@ namespace LibretroHost
 	static bool s_hw_frame_seen = false;
 
 	// deferred work queue for Host::RunOnCPUThread
+	struct CPUWork
+	{
+		std::function<void()> function;
+		bool* done; // For a blocking call, protected by s_cpu_work_mutex until completion or cancellation.
+	};
 	static std::mutex s_cpu_work_mutex;
-	static std::deque<std::function<void()>> s_cpu_work;
+	static std::condition_variable s_cpu_work_completed;
+	static std::deque<CPUWork> s_cpu_work;
 	static std::atomic_bool s_cpu_work_pending{false};
-	static std::thread::id s_cpu_thread_id;
+	static thread_local bool s_is_cpu_thread = false;
 
 	static constexpr u32 DEFAULT_WIDTH = 640;
 	static constexpr u32 DEFAULT_HEIGHT = 480;
@@ -1571,9 +1577,28 @@ void LibretroHost::ReadCoreOptions(bool startup)
 	}
 }
 
+// Only the CPU thread can retire work. Once a callback has started it may
+// still be writing to the caller's buffer, even if the frontend stops the VM.
+static void CancelPendingCPUWork()
+{
+	std::deque<CPUWork> cancelled;
+	{
+		std::unique_lock lock(s_cpu_work_mutex);
+		s_running.store(false, std::memory_order_release);
+		cancelled.swap(s_cpu_work);
+		s_cpu_work_pending.store(false, std::memory_order_release);
+		for (CPUWork& work : cancelled)
+		{
+			if (work.done)
+				*work.done = true;
+		}
+	}
+	s_cpu_work_completed.notify_all();
+}
+
 void LibretroHost::CPUThreadMain()
 {
-	s_cpu_thread_id = std::this_thread::get_id();
+	s_is_cpu_thread = true;
 	// The EE/IOP thread is the emulator's critical path; keep it on the performance cores.
 	Threading::SetCurrentThreadHighPerformance();
 
@@ -1588,7 +1613,11 @@ void LibretroHost::CPUThreadMain()
 			std::unique_lock lock(s_session_mutex);
 			s_session_cv.wait(lock, []() { return s_boot_requested || s_exit_requested; });
 			if (s_exit_requested)
+			{
+				lock.unlock();
+				CancelPendingCPUWork();
 				break;
+			}
 			s_boot_requested = false;
 		}
 
@@ -1654,7 +1683,9 @@ void LibretroHost::CPUThreadMain()
 			}
 		}
 
-		s_running.store(false, std::memory_order_release);
+		// A failed boot never reaches the first vsync that would service
+		// an early save request. No work may cross into the next game.
+		CancelPendingCPUWork();
 
 		// wake up a potentially waiting retro_run()
 		{
@@ -1677,14 +1708,22 @@ void LibretroHost::CPUThreadMain()
 
 void LibretroHost::DrainCPUWork()
 {
-	std::deque<std::function<void()>> work;
+	std::deque<CPUWork> work;
 	{
 		std::unique_lock lock(s_cpu_work_mutex);
 		work.swap(s_cpu_work);
 		s_cpu_work_pending.store(false, std::memory_order_release);
 	}
-	for (auto& fn : work)
-		fn();
+	for (CPUWork& item : work)
+	{
+		item.function();
+		if (item.done)
+		{
+			std::unique_lock lock(s_cpu_work_mutex);
+			*item.done = true;
+			s_cpu_work_completed.notify_all();
+		}
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -4447,40 +4486,24 @@ void Host::OnSaveStateSaved(const std::string_view filename)
 
 void Host::RunOnCPUThread(std::function<void()> function, bool block /* = false */)
 {
-	if (std::this_thread::get_id() == s_cpu_thread_id)
+	if (s_is_cpu_thread)
 	{
 		function();
 		return;
 	}
 
-	if (!block)
-	{
-		{
-			std::unique_lock lock(s_cpu_work_mutex);
-			s_cpu_work.push_back(std::move(function));
-			s_cpu_work_pending.store(true, std::memory_order_release);
-		}
-		s_frame_cv.notify_all(); // wake the CPU thread if it's parked
-		return;
-	}
-
-	// blocking variant: wait for the CPU thread to drain the queue
-	std::mutex done_mutex;
-	std::condition_variable done_cv;
 	bool done = false;
-	{
-		std::unique_lock lock(s_cpu_work_mutex);
-		s_cpu_work.push_back([&]() {
-			function();
-			std::unique_lock dlock(done_mutex);
-			done = true;
-			done_cv.notify_all();
-		});
-		s_cpu_work_pending.store(true, std::memory_order_release);
-	}
+	std::unique_lock lock(s_cpu_work_mutex);
+	// Check under the same lock as cancellation so a failed session
+	// cannot leave a late request waiting on an empty CPU thread.
+	if (!s_running.load(std::memory_order_acquire))
+		return;
+
+	s_cpu_work.push_back({std::move(function), block ? &done : nullptr});
+	s_cpu_work_pending.store(true, std::memory_order_release);
 	s_frame_cv.notify_all();
-	std::unique_lock dlock(done_mutex);
-	done_cv.wait(dlock, [&]() { return done; });
+	if (block)
+		s_cpu_work_completed.wait(lock, [&done]() { return done; });
 }
 
 void Host::RunOnGSThread(std::function<void()> function)
