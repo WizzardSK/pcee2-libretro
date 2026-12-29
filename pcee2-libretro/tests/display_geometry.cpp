@@ -9,6 +9,7 @@
 #include <cstring>
 
 static unsigned maximum_scale;
+static bool offered[7];
 
 static bool Environment(unsigned command, void* data)
 {
@@ -35,6 +36,8 @@ static bool Environment(unsigned command, void* data)
 			if (!entry.value)
 				break;
 			const unsigned scale = std::strtoul(entry.value, nullptr, 10);
+			if (scale <= 6)
+				offered[scale] = true;
 			if (scale > maximum_scale)
 				maximum_scale = scale;
 		}
@@ -50,7 +53,15 @@ int main()
 	const retro_game_geometry& g = info.geometry;
 	std::printf("Default %ux%u, maximum %ux%u, highest scale %ux\n",
 		g.base_width, g.base_height, g.max_width, g.max_height, maximum_scale);
-	if (maximum_scale < 4 || g.base_width != 640 || g.base_height != 480)
+	for (unsigned scale = 1; scale <= 6; scale++)
+	{
+		if (!offered[scale])
+		{
+			std::fprintf(stderr, "Missing %ux internal resolution\n", scale);
+			return EXIT_FAILURE;
+		}
+	}
+	if (g.base_width != 640 || g.base_height != 480)
 		return EXIT_FAILURE;
 	if (g.max_width < 640 * maximum_scale || g.max_height < 512 * maximum_scale)
 	{
