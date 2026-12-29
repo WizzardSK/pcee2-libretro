@@ -16,6 +16,11 @@
 #include <sys/mman.h>
 #ifdef __APPLE__
 #include <libkern/OSCacheControl.h>
+#include <TargetConditionals.h>
+#if TARGET_OS_OSX
+#include <mach/mach.h>
+#include <mach/mach_vm.h>
+#endif
 #endif
 #include <unistd.h>
 #ifndef __APPLE__
@@ -81,7 +86,20 @@ std::string HostSys::GetFileMappingName(const char* prefix)
 
 void* HostSys::CreateSharedMemory(const char* name, size_t size)
 {
-#if defined(__ANDROID__)
+#if defined(__APPLE__) && TARGET_OS_OSX
+	// The sandbox denies global POSIX shared memory names. Only this task
+	// needs the object, including its offset aliases for fastmem.
+	mach_port_t entry = MACH_PORT_NULL;
+	memory_object_size_t length = size;
+	const kern_return_t result = mach_make_memory_entry_64(mach_task_self(), &length, 0,
+		MAP_MEM_NAMED_CREATE | VM_PROT_READ | VM_PROT_WRITE, &entry, MACH_PORT_NULL);
+	if (result != KERN_SUCCESS)
+	{
+		std::fprintf(stderr, "Cannot create memory entry for %s: %s\n", name, mach_error_string(result));
+		return nullptr;
+	}
+	return reinterpret_cast<void*>(static_cast<uintptr_t>(entry));
+#elif defined(__ANDROID__)
 	// Bionic has no shm_open; anonymous shared memory comes from ashmem here.
 	// ASharedMemory_create is the supported way in, but it is API 26 and the
 	// core builds against 24, so it is reached through dlsym and the raw
@@ -136,7 +154,11 @@ void* HostSys::CreateSharedMemory(const char* name, size_t size)
 
 void HostSys::DestroySharedMemory(void* ptr)
 {
+#if defined(__APPLE__) && TARGET_OS_OSX
+	mach_port_deallocate(mach_task_self(), static_cast<mach_port_t>(reinterpret_cast<uintptr_t>(ptr)));
+#else
 	close(static_cast<int>(reinterpret_cast<intptr_t>(ptr)));
+#endif
 }
 
 #ifndef __APPLE__
@@ -233,11 +255,20 @@ u8* SharedMemoryMappingArea::Map(void* file_handle, size_t file_offset, void* ma
 	const uint lnxmode = LinuxProt(mode);
 	if (file_handle)
 	{
+#if defined(__APPLE__) && TARGET_OS_OSX
+		mach_vm_address_t address = reinterpret_cast<mach_vm_address_t>(map_base);
+		const mach_port_t entry = static_cast<mach_port_t>(reinterpret_cast<uintptr_t>(file_handle));
+		const vm_prot_t protection = (mode.CanRead() ? VM_PROT_READ : 0) | (mode.CanWrite() ? VM_PROT_WRITE : 0);
+		if (mach_vm_map(mach_task_self(), &address, map_size, 0, VM_FLAGS_FIXED | VM_FLAGS_OVERWRITE,
+				entry, file_offset, false, protection, VM_PROT_READ | VM_PROT_WRITE, VM_INHERIT_NONE) != KERN_SUCCESS)
+			return nullptr;
+#else
 		const int fd = static_cast<int>(reinterpret_cast<intptr_t>(file_handle));
 		// MAP_FIXED is okay here, since we've reserved the entire region, and *want* to overwrite the mapping.
 		void* const ptr = mmap(map_base, map_size, lnxmode, MAP_SHARED | MAP_FIXED, fd, static_cast<off_t>(file_offset));
 		if (ptr == MAP_FAILED)
 			return nullptr;
+#endif
 	}
 	else
 	{

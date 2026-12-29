@@ -53,6 +53,9 @@
 #include "common/Console.h"
 #include "common/FileSystem.h"
 #include "common/HostSys.h"
+#ifdef __APPLE__
+#include <TargetConditionals.h>
+#endif
 #include "common/Path.h"
 #include "common/SmallString.h"
 #include "common/StringUtil.h"
@@ -1254,6 +1257,44 @@ void GSFreeWrappedMemory(void* ptr, size_t size, size_t repeat)
 
 	VirtualFreeEx(GetCurrentProcess(), ptr, 0, MEM_RELEASE);
 	s_fh = NULL;
+}
+
+#elif defined(__APPLE__) && TARGET_OS_OSX
+
+static std::unique_ptr<SharedMemoryMappingArea> s_gs_memory;
+
+void* GSAllocateWrappedMemory(size_t size, size_t repeat)
+{
+	pxAssert(!s_gs_memory);
+	auto area = SharedMemoryMappingArea::Create(size * repeat);
+	if (!area)
+		return nullptr;
+	void* handle = HostSys::CreateSharedMemory("GS.mem", size);
+	if (!handle)
+		return nullptr;
+
+	// Each view retains the same memory object after we release its port.
+	size_t mapped = 0;
+	while (mapped < repeat && area->Map(handle, 0, area->OffsetPointer(size * mapped), size, PageAccess_ReadWrite()))
+		mapped++;
+	HostSys::DestroySharedMemory(handle);
+	if (mapped != repeat)
+	{
+		for (size_t i = 0; i < mapped; i++)
+			area->Unmap(area->OffsetPointer(size * i), size);
+		return nullptr;
+	}
+
+	s_gs_memory = std::move(area);
+	return s_gs_memory->BasePointer();
+}
+
+void GSFreeWrappedMemory(void* ptr, size_t size, size_t repeat)
+{
+	pxAssert(s_gs_memory && s_gs_memory->BasePointer() == ptr);
+	for (size_t i = 0; i < repeat; i++)
+		s_gs_memory->Unmap(static_cast<u8*>(ptr) + size * i, size);
+	s_gs_memory.reset();
 }
 
 #elif defined(__SWITCH2__)
