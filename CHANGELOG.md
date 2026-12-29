@@ -4,6 +4,8 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## December 2026
 
+- You can select 5× and 6× in Internal Resolution. Both GPU presentation and readback support the larger frames, including 512-line PAL output.
+
 - At 4× internal resolution we now pass all 2048 lines of a 512-line PAL frame to the frontend on the readback path, including Metal. Previously we scaled the image down to 1920 lines.
 
 - New memory cards are created on a fresh setup: with no card in either folder, the memory card folder (`<saves>/pcsx2/memcards`) was never made, so PCSX2 could not create `Mcd001.ps2` in it and every game ran without a card (paperweightorder, #76). The core no longer asks RetroArch for Memory Card Folder before its options are registered, which RetroArch logged as "GET_VARIABLE: pcsx2_memcard_folder - Not implemented".
