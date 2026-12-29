@@ -91,6 +91,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", "Metal (Hardware, copied to frontend)"},
+			{"metal-gl", "Metal (OpenGL shared surface, experimental)"},
 #endif
 			{"software", "Software"}, {NULL, NULL}},
 		"vulkan"},

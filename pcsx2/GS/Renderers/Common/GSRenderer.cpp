@@ -11,6 +11,9 @@
 #include "GS/GSUtil.h"
 #include "GSDumpReplayer.h"
 #include "GS/Renderers/Common/GSLibretro.h"
+#if defined(PCSX2_LIBRETRO) && defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
+#include "GS/Renderers/Metal/MetalGL.h"
+#endif
 #include "Host.h"
 #include "PerformanceMetrics.h"
 #include "pcsx2/Config.h"
@@ -522,6 +525,15 @@ static void PerformFramebufferReadback(GSTexture* current, const GSVector4i& src
 
 	GSLibretro::DisplayAspect.store(GetCurrentAspectRatioFloat(false), std::memory_order_release);
 
+	const Filter filter = BilnIf(clamp_scale < 1.0f && GSConfig.LinearPresent != GSPostBilinearMode::Off);
+#if defined(PCSX2_LIBRETRO) && defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
+	if (MetalGL::Active)
+	{
+		MetalGL::Publish(current, src_uv, width, height, filter);
+		return;
+	}
+#endif
+
 	// (re)allocate on size change
 	if (s_fb_readback_rt &&
 		(static_cast<u32>(s_fb_readback_rt->GetWidth()) != width || static_cast<u32>(s_fb_readback_rt->GetHeight()) != height))
@@ -546,8 +558,7 @@ static void PerformFramebufferReadback(GSTexture* current, const GSVector4i& src
 
 	// filtered only when the clamp scales it down
 	const GSVector4 draw_rect(0.0f, 0.0f, static_cast<float>(width), static_cast<float>(height));
-	g_gs_device->StretchRect(current, src_uv, s_fb_readback_rt, draw_rect, ShaderConvert::TRANSPARENCY_FILTER,
-		BilnIf(clamp_scale < 1.0f && GSConfig.LinearPresent != GSPostBilinearMode::Off));
+	g_gs_device->StretchRect(current, src_uv, s_fb_readback_rt, draw_rect, ShaderConvert::TRANSPARENCY_FILTER, filter);
 
 	const GSVector4i rc(0, 0, width, height);
 	s_fb_readback_dl->CopyFromTexture(rc, s_fb_readback_rt, rc, 0);

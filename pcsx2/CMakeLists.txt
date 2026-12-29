@@ -962,6 +962,11 @@ set(pcsx2InputHeaders
 # nothing on those platforms would use it anyway: the core is handed a Vulkan
 # surface by the frontend, through MoltenVK. Left out rather than ported.
 if(APPLE AND NOT APPLE_EMBEDDED)
+	if(ENABLE_LIBRETRO)
+		list(APPEND pcsx2GSSources GS/Renderers/Metal/MetalGL.mm)
+		list(APPEND pcsx2GSHeaders GS/Renderers/Metal/MetalGL.h)
+		target_link_libraries(PCSX2_FLAGS INTERFACE "-framework IOSurface" "-framework OpenGL")
+	endif()
 	list(APPEND pcsx2GSSources
 		GS/Renderers/Metal/GSDeviceMTL.mm
 		GS/Renderers/Metal/GSMTLDeviceInfo.mm
