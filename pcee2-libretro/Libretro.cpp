@@ -382,7 +382,8 @@ namespace LibretroHost
 	static constexpr u32 DEFAULT_HEIGHT = 480;
 	static constexpr u32 MAX_UPSCALE = 4;
 	static constexpr u32 MAX_WIDTH = DEFAULT_WIDTH * MAX_UPSCALE;
-	static constexpr u32 MAX_HEIGHT = DEFAULT_HEIGHT * MAX_UPSCALE;
+	// PAL games can render 512 lines even when we report 480 at startup.
+	static constexpr u32 MAX_HEIGHT = GSLibretro::kMaxCanvasHeight;
 
 	// current output (readback) resolution; follows the upscale option
 	static std::atomic<u32> s_out_width{DEFAULT_WIDTH};
