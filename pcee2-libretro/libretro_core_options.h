@@ -241,6 +241,9 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		{{"0", "0% (Default)"}, {"5", "5%"}, {"10", "10%"}, {"15", "15%"}, {"20", "20%"}, {"30", "30%"},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", "Texture Replacements", NULL,
+		"Load textures from system/pcsx2/textures or a textures folder beside the game. Use SERIAL.zip or SERIAL/replacements. Default follows PCSX2.ini. Restart the content after changing this setting.",
+		NULL, "graphics", {{"auto", "Default"}, {"disabled", "Disabled"}, {"system", "System"}, {"content", "Next to content"}, {NULL, NULL}}, "auto"},
 	// patches
 	{"pcsx2_widescreen_patches", "Widescreen Patches", NULL,
 		"Enable built-in 16:9 widescreen patches where available. Best applied before starting a game.", NULL,

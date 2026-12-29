@@ -5,6 +5,7 @@
 
 #include "GS/Renderers/HW/GSTextureCache.h"
 
+#include <string>
 #include <utility>
 
 namespace GSTextureReplacements
@@ -29,6 +30,9 @@ namespace GSTextureReplacements
 		std::vector<MipData> mips;
 	};
 
+	// Set before the GS starts. An empty path uses the configured texture
+	// folder. Dumps always go to the configured folder.
+	void SetReplacementDirectory(std::string path);
 	void Initialize();
 	void GameChanged();
 	void ReloadReplacementMap();

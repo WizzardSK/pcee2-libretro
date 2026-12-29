@@ -55,6 +55,7 @@
 #include "pcsx2/GS/GS.h"
 #include "pcsx2/GS/GSExtra.h"
 #include "pcsx2/GS/Renderers/Common/GSRenderer.h"
+#include "pcsx2/GS/Renderers/HW/GSTextureReplacements.h"
 #include "pcsx2/Host/AudioStream.h"
 #include "pcsx2/SIO/Pad/PadDualshock2.h"
 #include "pcsx2/SPU2/spu2.h"
@@ -568,7 +569,7 @@ namespace LibretroHost
 		return stream;
 	}
 
-	static bool InitializeConfig();
+	static bool InitializeConfig(const char* content);
 	static void SettingsOverride();
 	static void CPUThreadMain();
 	static void DrainCPUWork();
@@ -702,7 +703,7 @@ static void ShutdownCoreAtExit()
 // Config / boot
 //////////////////////////////////////////////////////////////////////////
 
-bool LibretroHost::InitializeConfig()
+bool LibretroHost::InitializeConfig(const char* content)
 {
 	// Map PCSX2's folder layout into <retro_system_directory>/pcsx2/.
 	// BIOS goes to <system>/pcsx2/bios, resources to <system>/pcsx2/resources.
@@ -837,6 +838,22 @@ bool LibretroHost::InitializeConfig()
 			Console.WriteLnFmt("Adopted {} settings from standalone config '{}'.", merged, ini_path);
 		}
 	}
+
+	// The folder next to the game can be read-only. Only replacement
+	// lookups use it, so dumping a texture still writes to system/pcsx2.
+	std::string replacements;
+	retro_variable pack = {"pcsx2_texture_replacements", nullptr};
+	if (s_environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &pack) && pack.value)
+	{
+		const bool adjacent = std::strcmp(pack.value, "content") == 0;
+		if (content && adjacent)
+			replacements = Path::Combine(Path::GetDirectory(content), "textures");
+		if (adjacent || std::strcmp(pack.value, "system") == 0)
+			si.SetBoolValue("EmuCore/GS", "LoadTextureReplacements", true);
+		else if (std::strcmp(pack.value, "disabled") == 0)
+			si.SetBoolValue("EmuCore/GS", "LoadTextureReplacements", false);
+	}
+	GSTextureReplacements::SetReplacementDirectory(std::move(replacements));
 
 	VMManager::Internal::LoadStartupSettings();
 
@@ -2554,7 +2571,7 @@ bool retro_load_game(const struct retro_game_info* game)
 			Console.WriteLn("libretro: the frontend does not report audio buffer status");
 	}
 
-	if (!InitializeConfig())
+	if (!InitializeConfig(no_content ? nullptr : game->path))
 		return false;
 
 	// Decide the present path before SettingsOverride (which wires the readback
