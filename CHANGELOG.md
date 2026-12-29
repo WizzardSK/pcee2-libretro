@@ -4,6 +4,8 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## December 2026
 
+- Texture replacement ZIPs keep one file-backed reader per active map. Consecutive texture loads from the same pack reuse its directory, including background loads. Switching archives closes the previous reader.
+
 - New memory cards are created on a fresh setup: with no card in either folder, the memory card folder (`<saves>/pcsx2/memcards`) was never made, so PCSX2 could not create `Mcd001.ps2` in it and every game ran without a card (paperweightorder, #76). The core no longer asks RetroArch for Memory Card Folder before its options are registered, which RetroArch logged as "GET_VARIABLE: pcsx2_memcard_folder - Not implemented".
 - The patches in your own `.pnach` files in `system/pcsx2/patches/` are applied, and with the Cheats option the cheats in `system/pcsx2/cheats/` (Watkinsjo2, #79). Named ones, such as Silent Hill 2's and 3's 60 FPS patches, were skipped: standalone PCSX2 turns each on in a game's properties, which the core has no place for, so only the widescreen and no-interlacing patches ever came on. Now every patch and cheat in those files is on. Of the built-in patches, which hold alternatives that exclude each other, only widescreen and no-interlacing are applied, by their options, as before.
 
