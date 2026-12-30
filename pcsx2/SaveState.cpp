@@ -359,10 +359,57 @@ static int SysState_MTGSFreeze(FreezeAction mode, freezeData* fP)
 	return sstate.retval;
 }
 
+// An entry's bytes when a state is loaded: from the zip (state files) or straight from memory
+// (the raw states libretro's serialize writes, SaveState_SaveRaw)
+class StateEntryReader
+{
+public:
+	virtual ~StateEntryReader() = default;
+	// up to size bytes into dst; the count read
+	virtual s64 Read(void* dst, size_t size) = 0;
+	// the rest of the entry
+	virtual std::optional<std::vector<u8>> ReadAll() = 0;
+};
+
+class ZipStateEntryReader final : public StateEntryReader
+{
+public:
+	explicit ZipStateEntryReader(zip_file_t* zf) : m_zf(zf) {}
+	s64 Read(void* dst, size_t size) override { return zip_fread(m_zf, dst, size); }
+	std::optional<std::vector<u8>> ReadAll() override { return ReadBinaryFileInZip(m_zf); }
+
+private:
+	zip_file_t* m_zf;
+};
+
+class MemoryStateEntryReader final : public StateEntryReader
+{
+public:
+	MemoryStateEntryReader(const u8* data, size_t size) : m_data(data), m_size(size) {}
+	s64 Read(void* dst, size_t size) override
+	{
+		const size_t n = std::min(size, m_size - m_pos);
+		std::memcpy(dst, m_data + m_pos, n);
+		m_pos += n;
+		return static_cast<s64>(n);
+	}
+	std::optional<std::vector<u8>> ReadAll() override
+	{
+		std::vector<u8> v(m_data + m_pos, m_data + m_size);
+		m_pos = m_size;
+		return v;
+	}
+
+private:
+	const u8* m_data;
+	size_t m_size;
+	size_t m_pos = 0;
+};
+
 static constexpr SysState_Component SPU2_{ "SPU2", SPU2freeze };
 static constexpr SysState_Component GS{ "GS", SysState_MTGSFreeze };
 
-static bool SysState_ComponentFreezeIn(zip_file_t* zf, SysState_Component comp)
+static bool SysState_ComponentFreezeIn(StateEntryReader* zf, SysState_Component comp)
 {
 	if (!zf)
 		return true;
@@ -379,7 +426,7 @@ static bool SysState_ComponentFreezeIn(zip_file_t* zf, SysState_Component comp)
 		data = std::make_unique<u8[]>(fP.size);
 		fP.data = data.get();
 
-		if (zip_fread(zf, data.get(), fP.size) != static_cast<zip_int64_t>(fP.size))
+		if (zf->Read(data.get(), fP.size) != static_cast<s64>(fP.size))
 		{
 			Console.Error(fmt::format("* {}: Failed to decompress save data", comp.name));
 			return false;
@@ -423,13 +470,13 @@ static bool SysState_ComponentFreezeOut(SaveStateBase& writer, SysState_Componen
 	return true;
 }
 
-static bool SysState_ComponentFreezeInNew(zip_file_t* zf, const char* name, bool(*do_state_func)(StateWrapper&))
+static bool SysState_ComponentFreezeInNew(StateEntryReader* zf, const char* name, bool(*do_state_func)(StateWrapper&))
 {
 	// TODO: We could decompress on the fly here for a little bit more speed.
 	std::vector<u8> data;
 	if (zf)
 	{
-		std::optional<std::vector<u8>> optdata(ReadBinaryFileInZip(zf));
+		std::optional<std::vector<u8>> optdata(zf->ReadAll());
 		if (optdata.has_value())
 			data = std::move(optdata.value());
 	}
@@ -471,7 +518,7 @@ public:
 	virtual ~BaseSavestateEntry() = default;
 
 	virtual const char* GetFilename() const = 0;
-	virtual bool FreezeIn(zip_file_t* zf) const = 0;
+	virtual bool FreezeIn(StateEntryReader* zf) const = 0;
 	virtual bool FreezeOut(SaveStateBase& writer) const = 0;
 	virtual bool IsRequired() const = 0;
 };
@@ -483,7 +530,7 @@ protected:
 	virtual ~MemorySavestateEntry() = default;
 
 public:
-	virtual bool FreezeIn(zip_file_t* zf) const;
+	virtual bool FreezeIn(StateEntryReader* zf) const;
 	virtual bool FreezeOut(SaveStateBase& writer) const;
 	virtual bool IsRequired() const { return true; }
 
@@ -492,10 +539,10 @@ protected:
 	virtual u32 GetDataSize() const = 0;
 };
 
-bool MemorySavestateEntry::FreezeIn(zip_file_t* zf) const
+bool MemorySavestateEntry::FreezeIn(StateEntryReader* zf) const
 {
 	const u32 expectedSize = GetDataSize();
-	const s64 bytesRead = zip_fread(zf, GetDataPtr(), expectedSize);
+	const s64 bytesRead = zf->Read(GetDataPtr(), expectedSize);
 	if (bytesRead != static_cast<s64>(expectedSize))
 	{
 		Console.WriteLn(Color_Yellow, " '%s' is incomplete (expected 0x%x bytes, loading only 0x%x bytes)",
@@ -529,7 +576,7 @@ public:
 	u8* GetDataPtr() const override { return eeMem->Main; }
 	uint GetDataSize() const override { return Ps2MemSize::ExposedRam; }
 
-	virtual bool FreezeIn(zip_file_t* zf) const override
+	virtual bool FreezeIn(StateEntryReader* zf) const override
 	{
 		return MemorySavestateEntry::FreezeIn(zf);
 	}
@@ -555,7 +602,7 @@ public:
 class ArcadeMemorySavestateEntry : public MemorySavestateEntry
 {
 public:
-	bool FreezeIn(zip_file_t* zf) const override
+	bool FreezeIn(StateEntryReader* zf) const override
 	{
 		if (!zf || !g_ArcadeMode || !GetDataPtr())
 			return true;
@@ -671,7 +718,7 @@ public:
 	~SavestateEntry_SPU2() override = default;
 
 	const char* GetFilename() const override { return "SPU2.bin"; }
-	bool FreezeIn(zip_file_t* zf) const override { return SysState_ComponentFreezeIn(zf, SPU2_); }
+	bool FreezeIn(StateEntryReader* zf) const override { return SysState_ComponentFreezeIn(zf, SPU2_); }
 	bool FreezeOut(SaveStateBase& writer) const override { return SysState_ComponentFreezeOut(writer, SPU2_); }
 	bool IsRequired() const override { return true; }
 };
@@ -682,7 +729,7 @@ public:
 	~SavestateEntry_USB() override = default;
 
 	const char* GetFilename() const override { return "USB.bin"; }
-	bool FreezeIn(zip_file_t* zf) const override { return SysState_ComponentFreezeInNew(zf, "USB", &USB::DoState); }
+	bool FreezeIn(StateEntryReader* zf) const override { return SysState_ComponentFreezeInNew(zf, "USB", &USB::DoState); }
 	bool FreezeOut(SaveStateBase& writer) const override { return SysState_ComponentFreezeOutNew(writer, "USB", 16 * 1024, &USB::DoState); }
 	bool IsRequired() const override { return false; }
 };
@@ -693,7 +740,7 @@ public:
 	~SavestateEntry_PAD() override = default;
 
 	const char* GetFilename() const override { return "PAD.bin"; }
-	bool FreezeIn(zip_file_t* zf) const override { return SysState_ComponentFreezeInNew(zf, "PAD", &Pad::Freeze); }
+	bool FreezeIn(StateEntryReader* zf) const override { return SysState_ComponentFreezeInNew(zf, "PAD", &Pad::Freeze); }
 	bool FreezeOut(SaveStateBase& writer) const override { return SysState_ComponentFreezeOutNew(writer, "PAD", 16 * 1024, &Pad::Freeze); }
 	bool IsRequired() const override { return true; }
 };
@@ -704,7 +751,7 @@ public:
 	~SavestateEntry_GS() = default;
 
 	const char* GetFilename() const { return "GS.bin"; }
-	bool FreezeIn(zip_file_t* zf) const { return SysState_ComponentFreezeIn(zf, GS); }
+	bool FreezeIn(StateEntryReader* zf) const { return SysState_ComponentFreezeIn(zf, GS); }
 	bool FreezeOut(SaveStateBase& writer) const { return SysState_ComponentFreezeOut(writer, GS); }
 	bool IsRequired() const { return true; }
 };
@@ -714,14 +761,14 @@ class SaveStateEntry_Achievements final : public BaseSavestateEntry
 	~SaveStateEntry_Achievements() override = default;
 
 	const char* GetFilename() const override { return "Achievements.bin"; }
-	bool FreezeIn(zip_file_t* zf) const override
+	bool FreezeIn(StateEntryReader* zf) const override
 	{
 		if (!Achievements::IsActive())
 			return true;
 
 		std::optional<std::vector<u8>> data;
 		if (zf)
-			data = ReadBinaryFileInZip(zf);
+			data = zf->ReadAll();
 
 		if (data.has_value())
 			Achievements::LoadState(data.value());
@@ -1362,7 +1409,8 @@ static bool SaveState_UnzipFromZipObject(const std::string& filename, zip_t* zfp
 		}
 
 		auto zff = zip_fopen_index_managed(zfp, entryIndices[i], 0);
-		if (!zff || !SavestateEntries[i]->FreezeIn(zff.get()))
+		ZipStateEntryReader reader(zff.get());
+		if (!zff || !SavestateEntries[i]->FreezeIn(&reader))
 		{
 			Error::SetString(error, fmt::format("Save state corruption in {}.", SavestateEntries[i]->GetFilename()));
 			VMManager::Reset();
@@ -1406,4 +1454,190 @@ void SaveState_ReportSaveErrorOSD(const std::string& message, std::optional<s32>
 
 	Host::AddIconOSDMessage("SaveState", ICON_FA_TRIANGLE_EXCLAMATION,
 		full_message, Host::OSD_WARNING_DURATION);
+}
+
+// --------------------------------------------------------------------------------------
+//  Raw states (libretro's retro_serialize)
+// --------------------------------------------------------------------------------------
+// The same entries as a state file, laid out one after the other with no zip around them:
+// no CRC over the state, no zip directory, one copy into the caller's buffer. Runahead takes a
+// state every frame, so this is the format retro_serialize writes. Layout: RawStateHeader, then
+// per entry a RawStateEntry, its name and its data.
+static constexpr u32 RAW_STATE_MAGIC = 0x57523250; // 'P2RW'
+
+struct RawStateHeader
+{
+	u32 magic;
+	u32 version; // g_SaveVersion
+	u32 count;
+	u32 reserved;
+};
+
+struct RawStateEntry
+{
+	u32 name_len;
+	u32 reserved;
+	u64 size;
+};
+
+// reused between states: allocating and zeroing 64 MB for each one took longer than the copy
+static std::vector<u8> s_raw_state_buffer;
+
+bool SaveState_SaveRaw(u8* dst, size_t capacity, size_t* written, Error* error)
+{
+	if (s_raw_state_buffer.size() < 1024 * 1024 * 64)
+		s_raw_state_buffer.resize(1024 * 1024 * 64);
+
+	memSavingState saveme(s_raw_state_buffer);
+	struct Part { const char* name; size_t index, size; };
+	std::vector<Part> parts;
+	parts.reserve(std::size(SavestateEntries) + 1);
+
+	const size_t internals_start = saveme.GetCurrentPos();
+	if (!saveme.FreezeBios() || !saveme.FreezeInternals(error))
+	{
+		if (error && !error->IsValid())
+			Error::SetString(error, "FreezeInternals() failed");
+		return false;
+	}
+	parts.push_back({EntryFilename_InternalStructures, internals_start, saveme.GetCurrentPos() - internals_start});
+
+	for (const std::unique_ptr<BaseSavestateEntry>& entry : SavestateEntries)
+	{
+		const size_t start = saveme.GetCurrentPos();
+		if (!entry->FreezeOut(saveme))
+		{
+			Error::SetString(error, fmt::format("FreezeOut() failed for {}.", entry->GetFilename()));
+			return false;
+		}
+		parts.push_back({entry->GetFilename(), start, saveme.GetCurrentPos() - start});
+	}
+
+	size_t total = sizeof(RawStateHeader);
+	for (const Part& p : parts)
+		total += sizeof(RawStateEntry) + std::strlen(p.name) + p.size;
+	if (total > capacity)
+	{
+		Error::SetString(error, fmt::format("The state needs {} bytes, {} are given.", total, capacity));
+		return false;
+	}
+
+	const RawStateHeader header = {RAW_STATE_MAGIC, g_SaveVersion, static_cast<u32>(parts.size()), 0};
+	u8* out = dst;
+	std::memcpy(out, &header, sizeof(header));
+	out += sizeof(header);
+	for (const Part& p : parts)
+	{
+		const RawStateEntry e = {static_cast<u32>(std::strlen(p.name)), 0, p.size};
+		std::memcpy(out, &e, sizeof(e));
+		out += sizeof(e);
+		std::memcpy(out, p.name, e.name_len);
+		out += e.name_len;
+		std::memcpy(out, s_raw_state_buffer.data() + p.index, p.size);
+		out += p.size;
+	}
+	*written = total;
+	return true;
+}
+
+bool SaveState_IsRaw(const u8* data, size_t size)
+{
+	u32 magic;
+	if (size < sizeof(RawStateHeader))
+		return false;
+	std::memcpy(&magic, data, sizeof(magic));
+	return magic == RAW_STATE_MAGIC;
+}
+
+bool SaveState_LoadRaw(const u8* data, size_t size, Error* error)
+{
+	RawStateHeader header;
+	if (size < sizeof(header))
+		return false;
+	std::memcpy(&header, data, sizeof(header));
+	if (header.magic != RAW_STATE_MAGIC)
+	{
+		Error::SetString(error, "Not a raw state.");
+		return false;
+	}
+	if (header.version > g_SaveVersion || (header.version >> 16) != (g_SaveVersion >> 16))
+	{
+		Error::SetString(error, fmt::format("The state is of savestate version {:x}, this core reads {:x}.",
+			header.version, g_SaveVersion));
+		return false;
+	}
+
+	// find every part before anything is overwritten: a cut-off state leaves the machine as it is
+	struct Part { const u8* data; size_t size; };
+	std::optional<Part> internals;
+	std::optional<Part> parts[std::size(SavestateEntries)];
+	size_t pos = sizeof(header);
+	for (u32 n = 0; n < header.count; n++)
+	{
+		RawStateEntry e;
+		if (size - pos < sizeof(e))
+			break;
+		std::memcpy(&e, data + pos, sizeof(e));
+		pos += sizeof(e);
+		if (size - pos < e.name_len || size - pos - e.name_len < e.size)
+		{
+			Error::SetString(error, "The state is cut off.");
+			return false;
+		}
+		const std::string_view name(reinterpret_cast<const char*>(data + pos), e.name_len);
+		pos += e.name_len;
+		const Part part = {data + pos, static_cast<size_t>(e.size)};
+		pos += e.size;
+		if (name == EntryFilename_InternalStructures)
+			internals = part;
+		for (u32 i = 0; i < std::size(SavestateEntries); i++)
+			if (name == SavestateEntries[i]->GetFilename())
+				parts[i] = part;
+	}
+	if (!internals.has_value())
+	{
+		Error::SetString(error, "The state has no internal structures.");
+		return false;
+	}
+	for (u32 i = 0; i < std::size(SavestateEntries); i++)
+	{
+		if (!parts[i].has_value() && SavestateEntries[i]->IsRequired())
+		{
+			Error::SetString(error, fmt::format("The state has no {}.", SavestateEntries[i]->GetFilename()));
+			return false;
+		}
+	}
+
+	PreLoadPrep();
+
+	{
+		const std::vector<u8> buffer(internals->data, internals->data + internals->size);
+		memLoadingState state(buffer);
+		if (!state.FreezeBios() || !state.FreezeInternals(error))
+		{
+			if (error && !error->IsValid())
+				Error::SetString(error, "Save state corruption in internal structures.");
+			VMManager::Reset();
+			return false;
+		}
+	}
+
+	for (u32 i = 0; i < std::size(SavestateEntries); ++i)
+	{
+		if (!parts[i].has_value())
+		{
+			SavestateEntries[i]->FreezeIn(nullptr);
+			continue;
+		}
+		MemoryStateEntryReader reader(parts[i]->data, parts[i]->size);
+		if (!SavestateEntries[i]->FreezeIn(&reader))
+		{
+			Error::SetString(error, fmt::format("Save state corruption in {}.", SavestateEntries[i]->GetFilename()));
+			VMManager::Reset();
+			return false;
+		}
+	}
+
+	PostLoadPrep();
+	return true;
 }
