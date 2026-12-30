@@ -36,6 +36,7 @@
 #include "common/FileSystem.h"
 #include "common/Path.h"
 #include "common/ScopedGuard.h"
+#include "common/Timer.h"
 #include "common/StringUtil.h"
 #include "common/ZipHelpers.h"
 
@@ -1549,6 +1550,37 @@ bool SaveState_IsRaw(const u8* data, size_t size)
 	return magic == RAW_STATE_MAGIC;
 }
 
+// where a raw load spends its time: one INFO line per 300 loads (for runahead, #83)
+namespace
+{
+	struct RawLoadProfile
+	{
+		static constexpr u32 SLOTS = 3 + std::size(SavestateEntries);
+		double total[SLOTS] = {};
+		u32 count = 0;
+		Common::Timer::Value last = 0;
+		void Start() { last = Common::Timer::GetCurrentValue(); }
+		void Mark(u32 slot)
+		{
+			const Common::Timer::Value now = Common::Timer::GetCurrentValue();
+			total[slot] += Common::Timer::ConvertValueToMilliseconds(now - last);
+			last = now;
+		}
+		void Done()
+		{
+			if (++count < 300)
+				return;
+			std::string line = fmt::format("raw load ms: prep {:.2f} internals {:.2f}", total[0] / count, total[1] / count);
+			for (u32 i = 0; i < std::size(SavestateEntries); i++)
+				line += fmt::format(" {} {:.2f}", SavestateEntries[i]->GetFilename(), total[2 + i] / count);
+			line += fmt::format(" post {:.2f}", total[SLOTS - 1] / count);
+			INFO_LOG("{}", line);
+			*this = RawLoadProfile();
+		}
+	};
+	RawLoadProfile s_raw_load_profile;
+}
+
 bool SaveState_LoadRaw(const u8* data, size_t size, Error* error)
 {
 	RawStateHeader header;
@@ -1608,7 +1640,10 @@ bool SaveState_LoadRaw(const u8* data, size_t size, Error* error)
 		}
 	}
 
+	RawLoadProfile& prof = s_raw_load_profile;
+	prof.Start();
 	PreLoadPrep();
+	prof.Mark(0);
 
 	{
 		const std::vector<u8> buffer(internals->data, internals->data + internals->size);
@@ -1621,12 +1656,14 @@ bool SaveState_LoadRaw(const u8* data, size_t size, Error* error)
 			return false;
 		}
 	}
+	prof.Mark(1);
 
 	for (u32 i = 0; i < std::size(SavestateEntries); ++i)
 	{
 		if (!parts[i].has_value())
 		{
 			SavestateEntries[i]->FreezeIn(nullptr);
+			prof.Mark(2 + i);
 			continue;
 		}
 		MemoryStateEntryReader reader(parts[i]->data, parts[i]->size);
@@ -1636,8 +1673,11 @@ bool SaveState_LoadRaw(const u8* data, size_t size, Error* error)
 			VMManager::Reset();
 			return false;
 		}
+		prof.Mark(2 + i);
 	}
 
 	PostLoadPrep();
+	prof.Mark(RawLoadProfile::SLOTS - 1);
+	prof.Done();
 	return true;
 }
