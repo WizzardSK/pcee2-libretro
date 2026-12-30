@@ -49,6 +49,7 @@
 using namespace R5900;
 
 static tlbs s_tlb_backup[std::size(tlb)];
+static bool s_keep_code_load; // a runahead load in progress (SaveState_LoadRaw keep_code)
 
 static void PreLoadPrep()
 {
@@ -68,29 +69,48 @@ static void PreLoadPrep()
 
 static void PostLoadPrep()
 {
+	// time per part, logged every 300 loads (#83)
+	static double s_post_ms[4]; static int s_post_n;
+	Common::Timer post_timer;
+	auto post_mark = [&](int k) { s_post_ms[k] += post_timer.GetTimeMillisecondsAndReset(); };
 	resetCache();
+	post_mark(0);
 //	WriteCP0Status(cpuRegs.CP0.n.Status.val);
 	// The old mappings go first, then the restored ones are applied: done
 	// entry by entry, an old entry overlapping the restored layout unmapped
 	// pages an earlier restored entry had just mapped (a state loaded right at
 	// the start, over the BIOS's layout, came up black). Unchanged entries are
 	// applied again too, as an overlapping old one may have removed their pages.
-	for (int i = 0; i < 48; i++)
+	// A runahead state with the TLB the machine already has (nearly always) maps nothing again.
+	if (!s_keep_code_load || std::memcmp(s_tlb_backup, tlb, sizeof(s_tlb_backup)) != 0)
 	{
-		if (std::memcmp(&s_tlb_backup[i], &tlb[i], sizeof(tlbs)) != 0)
-			UnmapTLB(s_tlb_backup[i], i);
+		for (int i = 0; i < 48; i++)
+		{
+			if (std::memcmp(&s_tlb_backup[i], &tlb[i], sizeof(tlbs)) != 0)
+				UnmapTLB(s_tlb_backup[i], i);
+		}
+		for (int i = 0; i < 48; i++)
+			MapTLB(tlb[i], i);
 	}
-	for (int i = 0; i < 48; i++)
-		MapTLB(tlb[i], i);
 
+	post_mark(1);
 	if (EmuConfig.Gamefixes.GoemonTlbHack) GoemonPreloadTlb();
 	CBreakPoints::SetSkipFirst(BREAKPOINT_EE, 0);
 	CBreakPoints::SetSkipFirst(BREAKPOINT_IOP, 0);
 
 	UpdateVSyncRate(true);
+	post_mark(2);
 
 	if (VMManager::Internal::HasBootedELF())
 		R5900SymbolImporter.OnElfLoadedInMemory();
+	post_mark(3);
+	if (++s_post_n == 300)
+	{
+		INFO_LOG("post load ms: cache {:.2f} tlb {:.2f} vsync {:.2f} symbols {:.2f}",
+			s_post_ms[0] / 300, s_post_ms[1] / 300, s_post_ms[2] / 300, s_post_ms[3] / 300);
+		s_post_n = 0;
+		std::fill(std::begin(s_post_ms), std::end(s_post_ms), 0.0);
+	}
 }
 
 // --------------------------------------------------------------------------------------
@@ -1741,7 +1761,9 @@ bool SaveState_LoadRaw(const u8* data, size_t size, Error* error, bool keep_code
 		prof.Mark(2 + i);
 	}
 
+	s_keep_code_load = keep_code;
 	PostLoadPrep();
+	s_keep_code_load = false;
 	prof.Mark(RawLoadProfile::SLOTS - 1);
 	prof.Done();
 	return true;
