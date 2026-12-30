@@ -202,8 +202,10 @@ bool SaveStateBase::FreezeInternals(Error* error)
 	if (THREAD_VU1)
 		Console.Warning("MTVU speedhack is enabled, saved states may not be stable");
 
+	Common::Timer vm_timer;
 	if (!vmFreeze())
 		return false;
+	const double s_int_vm_ms = vm_timer.GetTimeMillisecondsAndReset();
 
 	// Second Block - Various CPU Registers and States
 	// -----------------------------------------------
@@ -235,20 +237,31 @@ bool SaveStateBase::FreezeInternals(Error* error)
 	if (!FreezeTag("EE-Subsystems"))
 		return false;
 
-	bool okay = rcntFreeze();
-	okay = okay && memFreeze(error);
-	okay = okay && gsFreeze();
-	okay = okay && vuMicroFreeze();
-	okay = okay && vuJITFreeze();
-	okay = okay && vif0Freeze();
-	okay = okay && vif1Freeze();
-	okay = okay && sifFreeze();
-	okay = okay && ipuFreeze();
-	okay = okay && ipuDmaFreeze();
-	okay = okay && gifFreeze();
-	okay = okay && gifDmaFreeze();
-	okay = okay && sprFreeze();
-	okay = okay && mtvuFreeze();
+	// time per part of a load, logged every 300 loads (#83)
+	static const char* const s_int_names[] = {"vm", "rcnt", "mem", "gs", "vumicro", "vujit", "vif0", "vif1", "sif",
+		"ipu", "ipudma", "gif", "gifdma", "spr", "mtvu", "iop"};
+	static double s_int_ms[std::size(s_int_names)];
+	static int s_int_n;
+	Common::Timer int_timer;
+	int int_k = 1;
+	auto int_mark = [&]() { if (IsLoading()) s_int_ms[int_k++] += int_timer.GetTimeMillisecondsAndReset(); };
+	if (IsLoading())
+		s_int_ms[0] += s_int_vm_ms;
+
+	bool okay = rcntFreeze(); int_mark();
+	okay = okay && memFreeze(error); int_mark();
+	okay = okay && gsFreeze(); int_mark();
+	okay = okay && vuMicroFreeze(); int_mark();
+	okay = okay && vuJITFreeze(); int_mark();
+	okay = okay && vif0Freeze(); int_mark();
+	okay = okay && vif1Freeze(); int_mark();
+	okay = okay && sifFreeze(); int_mark();
+	okay = okay && ipuFreeze(); int_mark();
+	okay = okay && ipuDmaFreeze(); int_mark();
+	okay = okay && gifFreeze(); int_mark();
+	okay = okay && gifDmaFreeze(); int_mark();
+	okay = okay && sprFreeze(); int_mark();
+	okay = okay && mtvuFreeze(); int_mark();
 	if (!okay)
 		return false;
 
@@ -310,6 +323,19 @@ bool SaveStateBase::FreezeInternals(Error* error)
 
 	okay = okay && handleFreeze(); //file handles
 
+	if (IsLoading())
+	{
+		s_int_ms[int_k] += int_timer.GetTimeMillisecondsAndReset();
+		if (++s_int_n == 300)
+		{
+			std::string line = "internals ms:";
+			for (size_t k = 0; k < std::size(s_int_names); k++)
+				line += fmt::format(" {} {:.2f}", s_int_names[k], s_int_ms[k] / 300);
+			INFO_LOG("{}", line);
+			s_int_n = 0;
+			std::fill(std::begin(s_int_ms), std::end(s_int_ms), 0.0);
+		}
+	}
 	return okay;
 }
 
