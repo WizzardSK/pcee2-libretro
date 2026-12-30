@@ -439,7 +439,7 @@ static bool SysState_ComponentFreezeIn(StateEntryReader* zf, SysState_Component 
 	if (comp.freeze(FreezeAction::Size, &fP) != 0)
 		fP.size = 0;
 
-	Console.WriteLn("  Loading %s", comp.name);
+	DevCon.WriteLn("  Loading %s", comp.name);
 
 	std::unique_ptr<u8[]> data;
 	if (fP.size > 0)
@@ -478,7 +478,7 @@ static bool SysState_ComponentFreezeOut(SaveStateBase& writer, SysState_Componen
 	const int size = fP.size;
 	writer.PrepBlock(size);
 
-	Console.WriteLn("  Saving %s", comp.name);
+	DevCon.WriteLn("  Saving %s", comp.name);
 
 	fP.data = writer.GetBlockPtr();
 	if (comp.freeze(FreezeAction::Save, &fP) != 0)
@@ -542,6 +542,8 @@ public:
 	virtual bool FreezeIn(StateEntryReader* zf) const = 0;
 	virtual bool FreezeOut(SaveStateBase& writer) const = 0;
 	virtual bool IsRequired() const = 0;
+	// a plain block of memory the raw state copies straight from (false: FreezeOut writes it)
+	virtual bool RawSource(const u8** ptr, u32* size) const { return false; }
 };
 
 class MemorySavestateEntry : public BaseSavestateEntry
@@ -554,6 +556,12 @@ public:
 	virtual bool FreezeIn(StateEntryReader* zf) const;
 	virtual bool FreezeOut(SaveStateBase& writer) const;
 	virtual bool IsRequired() const { return true; }
+	bool RawSource(const u8** ptr, u32* size) const override
+	{
+		*ptr = GetDataPtr();
+		*size = GetDataSize();
+		return true;
+	}
 
 protected:
 	virtual u8* GetDataPtr() const = 0;
@@ -634,6 +642,16 @@ public:
 		if (!g_ArcadeMode || !GetDataPtr())
 			return writer.IsOkay();
 		return MemorySavestateEntry::FreezeOut(writer);
+	}
+	bool RawSource(const u8** ptr, u32* size) const override
+	{
+		if (!g_ArcadeMode || !GetDataPtr())
+		{
+			*ptr = nullptr;
+			*size = 0;
+			return true;
+		}
+		return MemorySavestateEntry::RawSource(ptr, size);
 	}
 	bool IsRequired() const override { return false; }
 };
@@ -1510,7 +1528,7 @@ bool SaveState_SaveRaw(u8* dst, size_t capacity, size_t* written, Error* error)
 		s_raw_state_buffer.resize(1024 * 1024 * 64);
 
 	memSavingState saveme(s_raw_state_buffer);
-	struct Part { const char* name; size_t index, size; };
+	struct Part { const char* name; size_t index, size; const u8* direct; };
 	std::vector<Part> parts;
 	parts.reserve(std::size(SavestateEntries) + 1);
 
@@ -1521,17 +1539,25 @@ bool SaveState_SaveRaw(u8* dst, size_t capacity, size_t* written, Error* error)
 			Error::SetString(error, "FreezeInternals() failed");
 		return false;
 	}
-	parts.push_back({EntryFilename_InternalStructures, internals_start, saveme.GetCurrentPos() - internals_start});
+	parts.push_back({EntryFilename_InternalStructures, internals_start, saveme.GetCurrentPos() - internals_start, nullptr});
 
 	for (const std::unique_ptr<BaseSavestateEntry>& entry : SavestateEntries)
 	{
+		// memory blocks go straight into the frontend's buffer below, not through ours first
+		const u8* direct;
+		u32 direct_size;
+		if (entry->RawSource(&direct, &direct_size))
+		{
+			parts.push_back({entry->GetFilename(), 0, direct ? direct_size : 0, direct});
+			continue;
+		}
 		const size_t start = saveme.GetCurrentPos();
 		if (!entry->FreezeOut(saveme))
 		{
 			Error::SetString(error, fmt::format("FreezeOut() failed for {}.", entry->GetFilename()));
 			return false;
 		}
-		parts.push_back({entry->GetFilename(), start, saveme.GetCurrentPos() - start});
+		parts.push_back({entry->GetFilename(), start, saveme.GetCurrentPos() - start, nullptr});
 	}
 
 	size_t total = sizeof(RawStateHeader);
@@ -1554,7 +1580,7 @@ bool SaveState_SaveRaw(u8* dst, size_t capacity, size_t* written, Error* error)
 		out += sizeof(e);
 		std::memcpy(out, p.name, e.name_len);
 		out += e.name_len;
-		std::memcpy(out, s_raw_state_buffer.data() + p.index, p.size);
+		std::memcpy(out, p.direct ? p.direct : s_raw_state_buffer.data() + p.index, p.size);
 		out += p.size;
 	}
 	*written = total;
@@ -1726,6 +1752,8 @@ bool SaveState_LoadRaw(const u8* data, size_t size, Error* error, bool keep_code
 	}
 	prof.Mark(1);
 
+	GSRunaheadLoad = keep_code;
+	struct GSRunaheadReset { ~GSRunaheadReset() { GSRunaheadLoad = false; } } gs_runahead_reset;
 	for (u32 i = 0; i < std::size(SavestateEntries); ++i)
 	{
 		if (!parts[i].has_value())

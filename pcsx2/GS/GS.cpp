@@ -631,6 +631,8 @@ void GSvsync(u32 field, bool registers_written)
 	g_gs_renderer->VSync(field, registers_written, g_gs_renderer->IsIdleFrame());
 }
 
+std::atomic<bool> GSRunaheadLoad{false};
+
 int GSfreeze(FreezeAction mode, freezeData* data)
 {
 #ifdef HAVE_PARALLEL_GS
