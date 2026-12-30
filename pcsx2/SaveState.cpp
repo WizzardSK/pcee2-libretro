@@ -239,7 +239,7 @@ bool SaveStateBase::FreezeInternals(Error* error)
 
 	// time per part of a load, logged every 300 loads (#83)
 	static const char* const s_int_names[] = {"vm", "rcnt", "mem", "gs", "vumicro", "vujit", "vif0", "vif1", "sif",
-		"ipu", "ipudma", "gif", "gifdma", "spr", "mtvu", "iop"};
+		"ipu", "ipudma", "gif", "gifdma", "spr", "mtvu", "psxrcnt", "sio", "cdr", "cdvd", "deci2", "inputrec", "handles"};
 	static double s_int_ms[std::size(s_int_names)];
 	static int s_int_n;
 	Common::Timer int_timer;
@@ -272,7 +272,7 @@ bool SaveStateBase::FreezeInternals(Error* error)
 
 	FreezeMem(iopMem->Sif, sizeof(iopMem->Sif));		// iop's sif memory (not really needed, but oh well)
 
-	okay = okay && psxRcntFreeze();
+	okay = okay && psxRcntFreeze(); int_mark();
 
 	// TODO: move all the others over to StateWrapper too...
 	if (!okay)
@@ -312,14 +312,15 @@ bool SaveStateBase::FreezeInternals(Error* error)
 		}
 	}
 
-	okay = okay && cdrFreeze();
-	okay = okay && cdvdFreeze();
+	int_mark();
+	okay = okay && cdrFreeze(); int_mark();
+	okay = okay && cdvdFreeze(); int_mark();
 
 	// technically this is HLE BIOS territory, but we don't have enough such stuff
 	// to merit an HLE Bios sub-section... yet.
-	okay = okay && deci2Freeze();
+	okay = okay && deci2Freeze(); int_mark();
 
-	okay = okay && InputRecordingFreeze();
+	okay = okay && InputRecordingFreeze(); int_mark();
 
 	okay = okay && handleFreeze(); //file handles
 
