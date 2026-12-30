@@ -1581,7 +1581,46 @@ namespace
 	RawLoadProfile s_raw_load_profile;
 }
 
-bool SaveState_LoadRaw(const u8* data, size_t size, Error* error)
+// Runahead loads keep the compiled code: memory that holds code is written page by page, and only
+// pages whose contents differ are written, their code cleared first.
+static void LoadEeRamKeepingCode(const u8* src, size_t size)
+{
+	size = std::min<size_t>(size, Ps2MemSize::ExposedRam);
+	for (size_t off = 0; off < size; off += __pagesize)
+	{
+		const size_t n = std::min<size_t>(__pagesize, size - off);
+		if (std::memcmp(eeMem->Main + off, src + off, n) == 0)
+			continue;
+		mmap_PrepareRamPageOverwrite(static_cast<uint>(off));
+		std::memcpy(eeMem->Main + off, src + off, n);
+	}
+}
+
+static void LoadIopRamKeepingCode(const u8* src, size_t size)
+{
+	size = std::min<size_t>(size, Ps2MemSize::ExposedIopRam);
+	for (size_t off = 0; off < size; off += __pagesize)
+	{
+		const size_t n = std::min<size_t>(__pagesize, size - off);
+		if (std::memcmp(iopMem->Main + off, src + off, n) == 0)
+			continue;
+		std::memcpy(iopMem->Main + off, src + off, n);
+		psxCpu->Clear(static_cast<u32>(off), static_cast<u32>(n / 4));
+	}
+}
+
+static void LoadVuMicroKeepingCode(int vu, const u8* src, size_t size)
+{
+	u8* micro = vuRegs[vu].Micro;
+	const size_t cap = vu ? VU1_PROGSIZE : VU0_PROGSIZE;
+	size = std::min(size, cap);
+	if (std::memcmp(micro, src, size) == 0)
+		return;
+	std::memcpy(micro, src, size);
+	(vu ? CpuVU1 : CpuVU0)->Clear(0, static_cast<u32>(cap));
+}
+
+bool SaveState_LoadRaw(const u8* data, size_t size, Error* error, bool keep_code)
 {
 	RawStateHeader header;
 	if (size < sizeof(header))
@@ -1642,7 +1681,16 @@ bool SaveState_LoadRaw(const u8* data, size_t size, Error* error)
 
 	RawLoadProfile& prof = s_raw_load_profile;
 	prof.Start();
-	PreLoadPrep();
+	if (keep_code)
+	{
+		// PreLoadPrep without throwing away the compiled code and the page tracking
+		if (THREAD_VU1)
+			vu1Thread.WaitVU();
+		MTGS::WaitGS(false);
+		std::memcpy(s_tlb_backup, tlb, sizeof(s_tlb_backup));
+	}
+	else
+		PreLoadPrep();
 	prof.Mark(0);
 
 	{
@@ -1665,6 +1713,23 @@ bool SaveState_LoadRaw(const u8* data, size_t size, Error* error)
 			SavestateEntries[i]->FreezeIn(nullptr);
 			prof.Mark(2 + i);
 			continue;
+		}
+		if (keep_code)
+		{
+			const std::string_view name = SavestateEntries[i]->GetFilename();
+			const int which = name == "eeMemory.bin" ? 0 : name == "iopMemory.bin" ? 1 :
+							  name == "vu0MicroMem.bin" ? 2 : name == "vu1MicroMem.bin" ? 3 : -1;
+			if (which >= 0)
+			{
+				if (which == 0)
+					LoadEeRamKeepingCode(parts[i]->data, parts[i]->size);
+				else if (which == 1)
+					LoadIopRamKeepingCode(parts[i]->data, parts[i]->size);
+				else
+					LoadVuMicroKeepingCode(which - 2, parts[i]->data, parts[i]->size);
+				prof.Mark(2 + i);
+				continue;
+			}
 		}
 		MemoryStateEntryReader reader(parts[i]->data, parts[i]->size);
 		if (!SavestateEntries[i]->FreezeIn(&reader))

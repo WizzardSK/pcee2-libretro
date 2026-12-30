@@ -1506,6 +1506,17 @@ static __fi void mmap_ClearCpuBlock(uint offset)
 	Cpu->Clear(m_PageProtectInfo[rampage].ReverseRamMap, __pagesize);
 }
 
+// A state load that keeps the compiled code (runahead) is about to overwrite this page of EE RAM
+// with other contents: the blocks compiled from it go, and it comes off write protection, as on
+// a write fault. Pages under manual protection check their blocks themselves.
+void mmap_PrepareRamPageOverwrite(uint offset)
+{
+#ifndef PCSX2_SPLIT_CODE
+	if (m_PageProtectInfo[offset >> __pageshift].Mode == ProtMode_Write)
+		mmap_ClearCpuBlock(offset);
+#endif
+}
+
 PageFaultHandler::HandlerResult PageFaultHandler::HandlePageFault(void* exception_pc, void* fault_address, bool is_write)
 {
 	pxAssert(eeMem);

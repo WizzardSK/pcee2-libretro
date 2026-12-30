@@ -4224,6 +4224,12 @@ bool retro_unserialize(const void* data, size_t size)
 
 	const u8* bytes = static_cast<const u8*>(data);
 	const bool raw = SaveState_IsRaw(bytes, size);
+	// runahead in the same instance: the compiled code stays (PCEE2_KEEP_CODE=0 turns it off)
+	int context = 0;
+	const char* keep_env = std::getenv("PCEE2_KEEP_CODE");
+	const bool keep_code = raw && !(keep_env && keep_env[0] == '0') &&
+		LibretroHost::s_environ_cb && LibretroHost::s_environ_cb(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &context) &&
+		context == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_INSTANCE;
 	// states of earlier builds: a SerializeHeader and an uncompressed zip
 	SerializeHeader header = {};
 	if (!raw)
@@ -4235,13 +4241,13 @@ bool retro_unserialize(const void* data, size_t size)
 
 	bool result = false;
 	Host::RunOnCPUThread(
-		[bytes, size, raw, &header, &result]() {
+		[bytes, size, raw, keep_code, &header, &result]() {
 			if (VMManager::GetState() != VMState::Running && VMManager::GetState() != VMState::Paused)
 				return;
 
 			const Common::Timer::Value start = Common::Timer::GetCurrentValue();
 			Error error;
-			if (raw ? !SaveState_LoadRaw(bytes, size, &error) :
+			if (raw ? !SaveState_LoadRaw(bytes, size, &error, keep_code) :
 					  !SaveState_UnzipFromBuffer(bytes + sizeof(SerializeHeader), header.zip_size, &error))
 			{
 				ERROR_LOG("retro_unserialize: {}", error.GetDescription());
