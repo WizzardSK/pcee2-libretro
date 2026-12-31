@@ -4,6 +4,7 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## December 2026
 
+- Texture Replacements can now read packs from the system directory or from a textures folder next to the game. Default keeps the setting from PCSX2.ini. The new option does not move texture dumps.
 - Windows OpenGL games now set up sharing on the frontend thread before starting the renderer. This avoids asking the driver to share directly from a context that another thread still has current while loading a save state.
 - On Windows, the log now includes the frontend and pbuffer pixel formats and the error for each requested OpenGL version if the graphics thread cannot create a shared context.
 - On Windows, the OpenGL renderer creates its shared context on the same device context as the frontend so drivers that reject sharing across drawables can start the game.

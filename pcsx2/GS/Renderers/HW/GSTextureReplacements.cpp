@@ -130,6 +130,7 @@ namespace GSTextureReplacements
 	static void CancelPendingLoadsAndDumps();
 
 	static std::string s_current_serial;
+	static std::string s_replacement_directory;
 
 	/// Textures that have been dumped, to save stat() calls.
 	static std::unordered_set<TextureName> s_dumped_textures;
@@ -341,6 +342,11 @@ std::string GSTextureReplacements::GetDumpFilename(const TextureName& name, u32 
 	return ret;
 }
 
+void GSTextureReplacements::SetReplacementDirectory(std::string path)
+{
+	s_replacement_directory = std::move(path);
+}
+
 void GSTextureReplacements::Initialize()
 {
 	s_current_serial = VMManager::GetDiscSerial();
@@ -406,21 +412,22 @@ void GSTextureReplacements::ReloadReplacementMap()
 	if (s_current_serial.empty() || !GSConfig.LoadTextureReplacements)
 		return;
 
-	const std::string texture_dir = GetGameTextureDirectory();
+	const std::string& root = s_replacement_directory.empty() ? EmuFolders::Textures : s_replacement_directory;
+	const std::string texture_dir = Path::Combine(root, s_current_serial);
 	const std::string replacement_dir(Path::Combine(texture_dir, TEXTURE_REPLACEMENT_SUBDIRECTORY_NAME));
 	const std::string replacement_zip_name = s_current_serial + ".zip";
-	const std::string replacement_zip = Path::Combine(EmuFolders::Textures, replacement_zip_name);
+	const std::string replacement_zip = Path::Combine(root, replacement_zip_name);
 
 	FileSystem::FindResultsArray files;
 
 	// For some reason texture pack authors think it's a good idea to rename the replacements directory to something with the wrong case...
 	std::string wrong_case_path;
 	const std::string* right_case_path = nullptr;
-	if (GetWrongCasePath(&wrong_case_path, EmuFolders::Textures.c_str(), s_current_serial, &files))
+	if (GetWrongCasePath(&wrong_case_path, root.c_str(), s_current_serial, &files))
 		right_case_path = &texture_dir;
 	else if (GetWrongCasePath(&wrong_case_path, texture_dir.c_str(), TEXTURE_REPLACEMENT_SUBDIRECTORY_NAME, &files))
 		right_case_path = &replacement_dir;
-	else if (GetWrongCasePath(&wrong_case_path, EmuFolders::Textures.c_str(), replacement_zip_name, &files))
+	else if (GetWrongCasePath(&wrong_case_path, root.c_str(), replacement_zip_name, &files))
 		right_case_path = &replacement_zip;
 	if (right_case_path)
 	{
