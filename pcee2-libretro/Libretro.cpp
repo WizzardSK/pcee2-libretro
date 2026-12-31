@@ -280,6 +280,7 @@ namespace LibretroHost
 	static u64 s_taken_seq = 0; // the token the CPU thread is running a frame for
 	static u64 s_done_seq = 0;  // the token whose frame the CPU thread finished last
 	static bool s_session_ended = false; // the CPU thread left the session
+	static std::string s_boot_error; // transferred to retro_run under s_frame_mutex
 
 	// Frames the GS dropped as duplicates (see GSSetDuplicateFrameCallback),
 	// counted on the GS thread so retro_run()'s wait_for_gs loop can stop
@@ -386,9 +387,9 @@ namespace LibretroHost
 
 	static constexpr u32 DEFAULT_WIDTH = 640;
 	static constexpr u32 DEFAULT_HEIGHT = 480;
-	static constexpr u32 MAX_UPSCALE = 4;
-	static constexpr u32 MAX_WIDTH = DEFAULT_WIDTH * MAX_UPSCALE;
-	static constexpr u32 MAX_HEIGHT = DEFAULT_HEIGHT * MAX_UPSCALE;
+	static constexpr u32 MAX_WIDTH = DEFAULT_WIDTH * GSLibretro::kMaxUpscale;
+	// PAL games can render 512 lines even when we report 480 at startup.
+	static constexpr u32 MAX_HEIGHT = GSLibretro::kMaxCanvasHeight;
 
 	// current output (readback) resolution; follows the upscale option
 	static std::atomic<u32> s_out_width{DEFAULT_WIDTH};
@@ -1265,7 +1266,7 @@ void LibretroHost::ReadCoreOptions(bool startup)
 		std::strcmp(get_option("pcsx2_pgs_disable_mipmaps", "disabled"), "enabled") == 0);
 #endif
 
-	const u32 upscale = std::clamp<u32>(StringUtil::FromChars<u32>(get_option("pcsx2_upscale_multiplier", "1")).value_or(1), 1, MAX_UPSCALE);
+	const u32 upscale = std::clamp<u32>(StringUtil::FromChars<u32>(get_option("pcsx2_upscale_multiplier", "1")).value_or(1), 1, GSLibretro::kMaxUpscale);
 	s_settings_interface.SetFloatValue("EmuCore/GS", "upscale_multiplier", static_cast<float>(upscale));
 	s_opt_upscale = upscale;
 	s_out_width.store(DEFAULT_WIDTH * upscale, std::memory_order_release);
@@ -1630,11 +1631,13 @@ void LibretroHost::CPUThreadMain()
 			s_running.load(std::memory_order_acquire))
 			std::this_thread::sleep_for(std::chrono::milliseconds(1));
 
+		std::string boot_error;
 		if (init_ok)
 		{
 			VMManager::ApplySettings();
+			Error error;
 
-			if (VMManager::Initialize(s_boot_params) == VMBootResult::StartupSuccess)
+			if (VMManager::Initialize(s_boot_params, &error) == VMBootResult::StartupSuccess)
 			{
 				VMManager::SetState(VMState::Running);
 				// Nominal means the VM throttles itself to the console's rate;
@@ -1680,7 +1683,14 @@ void LibretroHost::CPUThreadMain()
 			else
 			{
 				Console.Error("VMManager::Initialize() failed.");
+				boot_error = error.GetDescription();
+				if (boot_error.empty())
+					boot_error = "Failed to start the virtual machine.";
 			}
+		}
+		else
+		{
+			boot_error = "Failed to initialize the emulation thread.";
 		}
 
 		// A failed boot never reaches the first vsync that would service
@@ -1690,6 +1700,7 @@ void LibretroHost::CPUThreadMain()
 		// wake up a potentially waiting retro_run()
 		{
 			std::unique_lock lock(s_frame_mutex);
+			s_boot_error = std::move(boot_error);
 			s_session_ended = true;
 		}
 		s_frame_cv.notify_all();
@@ -2096,8 +2107,8 @@ void retro_get_system_av_info(struct retro_system_av_info* info)
 										 s_out_width.load(std::memory_order_acquire);
 	info->geometry.base_height = native ? static_cast<u32>(native & 0xffffffffu) :
 										  s_out_height.load(std::memory_order_acquire);
-	// The HW-render canvas is aspect-expanded and can exceed the plain upscale
-	// rectangle, so advertise the frontend the larger backbuffer bound.
+	// Reserve the full range up front so we can change scale during play
+	// without renegotiating the graphics context.
 	info->geometry.max_width = HWRenderActive() ? GSLibretro::kMaxCanvasWidth : MAX_WIDTH;
 	info->geometry.max_height = HWRenderActive() ? GSLibretro::kMaxCanvasHeight : MAX_HEIGHT;
 	const u32 aspect_bits = s_aspect_bits.load(std::memory_order_acquire);
@@ -2836,6 +2847,7 @@ bool retro_load_game(const struct retro_game_info* game)
 		s_run_seq = 0;
 		s_taken_seq = 0;
 		s_done_seq = 0;
+		s_boot_error.clear();
 		s_session_ended = false;
 		s_frame_width = 0;
 		s_frame_height = 0;
@@ -3797,7 +3809,27 @@ void retro_run(void)
 
 	if (!s_running.load(std::memory_order_acquire))
 	{
-		// VM is gone (failed boot or shutdown); present black
+		// Boot completes asynchronously, after retro_load_game has returned
+		// success. Notify the frontend on its own thread, outside the lock.
+		std::string error;
+		{
+			std::unique_lock lock(s_frame_mutex);
+			error.swap(s_boot_error);
+		}
+		if (!error.empty())
+		{
+			retro_message_ext message = {error.c_str(), 5000, 3, RETRO_LOG_ERROR,
+				RETRO_MESSAGE_TARGET_ALL, RETRO_MESSAGE_TYPE_NOTIFICATION, -1};
+			if (!s_environ_cb(RETRO_ENVIRONMENT_SET_MESSAGE_EXT, &message))
+			{
+				retro_message legacy = {error.c_str(), 300};
+				s_environ_cb(RETRO_ENVIRONMENT_SET_MESSAGE, &legacy);
+			}
+			s_environ_cb(RETRO_ENVIRONMENT_SHUTDOWN, nullptr);
+			return;
+		}
+
+		// No game is running during normal shutdown.
 		static std::vector<u32> black(DEFAULT_WIDTH * DEFAULT_HEIGHT, 0);
 		if (s_video_cb)
 			s_video_cb(black.data(), DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_WIDTH * sizeof(u32));

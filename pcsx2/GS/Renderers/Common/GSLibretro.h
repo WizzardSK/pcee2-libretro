@@ -35,9 +35,9 @@ namespace GSLibretro
 	// from. Zero until the first frame is presented.
 	extern std::atomic<u64> NativeSize;
 
-	// Largest output canvas the core will produce: 4x-upscaled PAL expanded to
-	// 4:3. Advertised to the frontend as retro_game_geometry max_width/height
-	// and enforced when the present path sizes the canvas to the merged frame.
-	static constexpr u32 kMaxCanvasWidth = 2732;
-	static constexpr u32 kMaxCanvasHeight = 2048;
+	// Allow 512 PAL lines per step. Round a 4:3 canvas up to a multiple of
+	// four pixels. At 6x both dimensions still fit a 4096-square texture.
+	static constexpr u32 kMaxUpscale = 6;
+	static constexpr u32 kMaxCanvasHeight = 512 * kMaxUpscale;
+	static constexpr u32 kMaxCanvasWidth = ((kMaxCanvasHeight + 2) / 3) * 4;
 } // namespace GSLibretro
