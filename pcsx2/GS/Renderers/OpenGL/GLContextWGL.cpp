@@ -93,7 +93,7 @@ bool GLContextWGL::Initialize(std::span<const Version> versions_to_try, Error* e
 
 	for (const Version& cv : versions_to_try)
 	{
-		if (CreateVersionContext(cv, nullptr, true, error))
+		if (CreateVersionContext(cv, m_dc, nullptr, true, error))
 		{
 			m_version = cv;
 			return true;
@@ -199,24 +199,51 @@ bool GLContextWGL::SetSwapInterval(s32 interval)
 
 HGLRC GLContextWGL::CaptureCurrentContext()
 {
-	return wglGetCurrentContext();
+	const HGLRC context = wglGetCurrentContext();
+	if (context)
+		Console.WriteLnFmt("WGL: Frontend pixel format {}.", GetPixelFormat(wglGetCurrentDC()));
+	return context;
 }
 
-std::unique_ptr<GLContext> GLContextWGL::CreateShared(const WindowInfo& wi, HGLRC share_context,
+HGLRC GLContextWGL::CreateFrontendShareContext(HDC dc, HGLRC frontend, Error* error)
+{
+	// GLAD's WGL dispatch is initialized later on the GS thread. Resolve
+	// this entry point against the current frontend driver without rebinding it.
+	const auto create = reinterpret_cast<PFNWGLCREATECONTEXTATTRIBSARBPROC>(
+		GetProcAddressCallback("wglCreateContextAttribsARB"));
+	if (!create)
+	{
+		Error::SetStringView(error, "Missing wglCreateContextAttribsARB on the frontend thread");
+		return nullptr;
+	}
+
+	// Match the minimum desktop GL profile requested from the frontend.
+	const int attributes[] = {WGL_CONTEXT_PROFILE_MASK_ARB, WGL_CONTEXT_CORE_PROFILE_BIT_ARB,
+		WGL_CONTEXT_MAJOR_VERSION_ARB, 3, WGL_CONTEXT_MINOR_VERSION_ARB, 3, 0};
+	HGLRC const context = create(dc, frontend, attributes);
+	if (!context)
+		Error::SetWin32(error, "Creating the frontend WGL share context failed: ", GetLastError());
+	return context;
+}
+
+std::unique_ptr<GLContext> GLContextWGL::CreateShared(const WindowInfo& wi, HDC share_dc, HGLRC share_context,
 	std::span<const Version> versions_to_try, Error* error)
 {
 	std::unique_ptr<GLContextWGL> context = std::make_unique<GLContextWGL>(wi);
 
-	// Nothing is presented through this context, so it renders into a pbuffer
-	// rather than a window -- WGL has no surfaceless contexts.
+	// WGL_ARB_create_context can reject sharing across different device
+	// contexts even with identical pixel formats. Create on the frontend's
+	// DC but bind only to the GS thread's own offscreen drawable.
 	if (!context->CreatePBuffer(error))
 		return nullptr;
 
 	// Made current on the calling thread, which is the GS thread that renders
 	// through it -- and the thread GLAD is loaded on, right after this returns.
+	std::string failures;
 	for (const Version& cv : versions_to_try)
 	{
-		if (context->CreateVersionContext(cv, share_context, true, error))
+		Error attempt;
+		if (context->CreateVersionContext(cv, share_dc, share_context, true, &attempt))
 		{
 			// CreateVersionContext only makes a context current when it
 			// replaces one, and this is the first: without this, GLAD was
@@ -232,9 +259,14 @@ std::unique_ptr<GLContext> GLContextWGL::CreateShared(const WindowInfo& wi, HGLR
 			context->m_version = cv;
 			return context;
 		}
+
+		// A rejected high version is normal when a lower one succeeds.
+		// Report the individual attempts only if none of them worked.
+		failures += fmt::format(" [{}.{}: {}]", cv.major_version, cv.minor_version, attempt.GetDescription());
 	}
 
-	Error::SetStringView(error, "Failed to create any shared WGL context version");
+	Error::SetStringFmt(error, "Failed to create a shared WGL context (pbuffer pixel format {}).{}",
+		GetPixelFormat(context->m_dc), failures);
 	return nullptr;
 }
 
@@ -252,7 +284,7 @@ std::unique_ptr<GLContext> GLContextWGL::CreateSharedContext(const WindowInfo& w
 			return nullptr;
 	}
 
-	if (!context->CreateVersionContext(m_version, m_rc, false, error))
+	if (!context->CreateVersionContext(m_version, m_dc, m_rc, false, error))
 		return nullptr;
 
 	context->m_version = m_version;
@@ -488,7 +520,7 @@ bool GLContextWGL::CreateAnyContext(HGLRC share_context, bool make_current, Erro
 	return true;
 }
 
-bool GLContextWGL::CreateVersionContext(const Version& version, HGLRC share_context, bool make_current,
+bool GLContextWGL::CreateVersionContext(const Version& version, HDC create_dc, HGLRC share_context, bool make_current,
 	Error* error)
 {
 	// we need create context attribs
@@ -514,9 +546,17 @@ bool GLContextWGL::CreateVersionContext(const Version& version, HGLRC share_cont
 		0,
 		0};
 
-	HGLRC new_rc = wglCreateContextAttribsARB(m_dc, share_context, attribs);
+	SetLastError(ERROR_SUCCESS);
+	HGLRC new_rc = wglCreateContextAttribsARB(create_dc, share_context, attribs);
 	if (!new_rc)
+	{
+		const DWORD code = GetLastError();
+		if (code != ERROR_SUCCESS)
+			Error::SetWin32(error, "wglCreateContextAttribsARB failed: ", code);
+		else
+			Error::SetStringView(error, "wglCreateContextAttribsARB failed without a driver error code");
 		return false;
+	}
 
 	// destroy and swap contexts
 	if (m_rc)

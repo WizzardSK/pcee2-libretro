@@ -141,7 +141,7 @@ the exact steps on all three platforms.
 | Memory Cards | Slot 1/2 enabled / disabled + discovered `.ps2` cards | applies immediately; scanned from the Memory Card Folder |
 | Renderer | Vulkan / paraLLEl-GS / OpenGL / Software | applies on the fly; between the hardware APIs, and to or from paraLLEl-GS, at the next start of the content |
 | paraLLEl-GS options | Super Sampling, High-Res Scanout, Super-Sampled Textures, Sharp Backbuffer, Force Texture LOD0 | paraLLEl-GS only, apply on the fly |
-| Internal Resolution | 1x–4x | applies on the fly, scales output too |
+| Internal Resolution | 1x–6x | Change during play. The exact frame size depends on the game and video mode. |
 | Blending Accuracy | Minimum–Maximum | default Basic |
 | Texture Filtering | Nearest / Bilinear (PS2/Forced/Forced-no-sprites) | default PS2 |
 | Trilinear Filtering | Auto / Off / PS2 / Forced | |

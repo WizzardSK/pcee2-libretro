@@ -281,6 +281,7 @@ namespace LibretroHost
 	static u64 s_taken_seq = 0; // the token the CPU thread is running a frame for
 	static u64 s_done_seq = 0;  // the token whose frame the CPU thread finished last
 	static bool s_session_ended = false; // the CPU thread left the session
+	static std::string s_boot_error; // transferred to retro_run under s_frame_mutex
 
 	// Frames the GS dropped as duplicates (see GSSetDuplicateFrameCallback),
 	// counted on the GS thread so retro_run()'s wait_for_gs loop can stop
@@ -374,16 +375,22 @@ namespace LibretroHost
 	static bool s_hw_frame_seen = false;
 
 	// deferred work queue for Host::RunOnCPUThread
+	struct CPUWork
+	{
+		std::function<void()> function;
+		bool* done; // For a blocking call, protected by s_cpu_work_mutex until completion or cancellation.
+	};
 	static std::mutex s_cpu_work_mutex;
-	static std::deque<std::function<void()>> s_cpu_work;
+	static std::condition_variable s_cpu_work_completed;
+	static std::deque<CPUWork> s_cpu_work;
 	static std::atomic_bool s_cpu_work_pending{false};
-	static std::thread::id s_cpu_thread_id;
+	static thread_local bool s_is_cpu_thread = false;
 
 	static constexpr u32 DEFAULT_WIDTH = 640;
 	static constexpr u32 DEFAULT_HEIGHT = 480;
-	static constexpr u32 MAX_UPSCALE = 4;
-	static constexpr u32 MAX_WIDTH = DEFAULT_WIDTH * MAX_UPSCALE;
-	static constexpr u32 MAX_HEIGHT = DEFAULT_HEIGHT * MAX_UPSCALE;
+	static constexpr u32 MAX_WIDTH = DEFAULT_WIDTH * GSLibretro::kMaxUpscale;
+	// PAL games can render 512 lines even when we report 480 at startup.
+	static constexpr u32 MAX_HEIGHT = GSLibretro::kMaxCanvasHeight;
 
 	// current output (readback) resolution; follows the upscale option
 	static std::atomic<u32> s_out_width{DEFAULT_WIDTH};
@@ -1276,7 +1283,7 @@ void LibretroHost::ReadCoreOptions(bool startup)
 		std::strcmp(get_option("pcsx2_pgs_disable_mipmaps", "disabled"), "enabled") == 0);
 #endif
 
-	const u32 upscale = std::clamp<u32>(StringUtil::FromChars<u32>(get_option("pcsx2_upscale_multiplier", "1")).value_or(1), 1, MAX_UPSCALE);
+	const u32 upscale = std::clamp<u32>(StringUtil::FromChars<u32>(get_option("pcsx2_upscale_multiplier", "1")).value_or(1), 1, GSLibretro::kMaxUpscale);
 	s_settings_interface.SetFloatValue("EmuCore/GS", "upscale_multiplier", static_cast<float>(upscale));
 	s_opt_upscale = upscale;
 	s_out_width.store(DEFAULT_WIDTH * upscale, std::memory_order_release);
@@ -1588,9 +1595,28 @@ void LibretroHost::ReadCoreOptions(bool startup)
 	}
 }
 
+// Only the CPU thread can retire work. Once a callback has started it may
+// still be writing to the caller's buffer, even if the frontend stops the VM.
+static void CancelPendingCPUWork()
+{
+	std::deque<CPUWork> cancelled;
+	{
+		std::unique_lock lock(s_cpu_work_mutex);
+		s_running.store(false, std::memory_order_release);
+		cancelled.swap(s_cpu_work);
+		s_cpu_work_pending.store(false, std::memory_order_release);
+		for (CPUWork& work : cancelled)
+		{
+			if (work.done)
+				*work.done = true;
+		}
+	}
+	s_cpu_work_completed.notify_all();
+}
+
 void LibretroHost::CPUThreadMain()
 {
-	s_cpu_thread_id = std::this_thread::get_id();
+	s_is_cpu_thread = true;
 	// The EE/IOP thread is the emulator's critical path; keep it on the performance cores.
 	Threading::SetCurrentThreadHighPerformance();
 
@@ -1605,7 +1631,11 @@ void LibretroHost::CPUThreadMain()
 			std::unique_lock lock(s_session_mutex);
 			s_session_cv.wait(lock, []() { return s_boot_requested || s_exit_requested; });
 			if (s_exit_requested)
+			{
+				lock.unlock();
+				CancelPendingCPUWork();
 				break;
+			}
 			s_boot_requested = false;
 		}
 
@@ -1618,11 +1648,13 @@ void LibretroHost::CPUThreadMain()
 			s_running.load(std::memory_order_acquire))
 			std::this_thread::sleep_for(std::chrono::milliseconds(1));
 
+		std::string boot_error;
 		if (init_ok)
 		{
 			VMManager::ApplySettings();
+			Error error;
 
-			if (VMManager::Initialize(s_boot_params) == VMBootResult::StartupSuccess)
+			if (VMManager::Initialize(s_boot_params, &error) == VMBootResult::StartupSuccess)
 			{
 				VMManager::SetState(VMState::Running);
 				// Nominal means the VM throttles itself to the console's rate;
@@ -1668,14 +1700,24 @@ void LibretroHost::CPUThreadMain()
 			else
 			{
 				Console.Error("VMManager::Initialize() failed.");
+				boot_error = error.GetDescription();
+				if (boot_error.empty())
+					boot_error = "Failed to start the virtual machine.";
 			}
 		}
+		else
+		{
+			boot_error = "Failed to initialize the emulation thread.";
+		}
 
-		s_running.store(false, std::memory_order_release);
+		// A failed boot never reaches the first vsync that would service
+		// an early save request. No work may cross into the next game.
+		CancelPendingCPUWork();
 
 		// wake up a potentially waiting retro_run()
 		{
 			std::unique_lock lock(s_frame_mutex);
+			s_boot_error = std::move(boot_error);
 			s_session_ended = true;
 		}
 		s_frame_cv.notify_all();
@@ -1694,14 +1736,22 @@ void LibretroHost::CPUThreadMain()
 
 void LibretroHost::DrainCPUWork()
 {
-	std::deque<std::function<void()>> work;
+	std::deque<CPUWork> work;
 	{
 		std::unique_lock lock(s_cpu_work_mutex);
 		work.swap(s_cpu_work);
 		s_cpu_work_pending.store(false, std::memory_order_release);
 	}
-	for (auto& fn : work)
-		fn();
+	for (CPUWork& item : work)
+	{
+		item.function();
+		if (item.done)
+		{
+			std::unique_lock lock(s_cpu_work_mutex);
+			*item.done = true;
+			s_cpu_work_completed.notify_all();
+		}
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -2074,8 +2124,8 @@ void retro_get_system_av_info(struct retro_system_av_info* info)
 										 s_out_width.load(std::memory_order_acquire);
 	info->geometry.base_height = native ? static_cast<u32>(native & 0xffffffffu) :
 										  s_out_height.load(std::memory_order_acquire);
-	// The HW-render canvas is aspect-expanded and can exceed the plain upscale
-	// rectangle, so advertise the frontend the larger backbuffer bound.
+	// Reserve the full range up front so we can change scale during play
+	// without renegotiating the graphics context.
 	info->geometry.max_width = HWRenderActive() ? GSLibretro::kMaxCanvasWidth : MAX_WIDTH;
 	info->geometry.max_height = HWRenderActive() ? GSLibretro::kMaxCanvasHeight : MAX_HEIGHT;
 	const u32 aspect_bits = s_aspect_bits.load(std::memory_order_acquire);
@@ -2814,6 +2864,7 @@ bool retro_load_game(const struct retro_game_info* game)
 		s_run_seq = 0;
 		s_taken_seq = 0;
 		s_done_seq = 0;
+		s_boot_error.clear();
 		s_session_ended = false;
 		s_frame_width = 0;
 		s_frame_height = 0;
@@ -3775,7 +3826,27 @@ void retro_run(void)
 
 	if (!s_running.load(std::memory_order_acquire))
 	{
-		// VM is gone (failed boot or shutdown); present black
+		// Boot completes asynchronously, after retro_load_game has returned
+		// success. Notify the frontend on its own thread, outside the lock.
+		std::string error;
+		{
+			std::unique_lock lock(s_frame_mutex);
+			error.swap(s_boot_error);
+		}
+		if (!error.empty())
+		{
+			retro_message_ext message = {error.c_str(), 5000, 3, RETRO_LOG_ERROR,
+				RETRO_MESSAGE_TARGET_ALL, RETRO_MESSAGE_TYPE_NOTIFICATION, -1};
+			if (!s_environ_cb(RETRO_ENVIRONMENT_SET_MESSAGE_EXT, &message))
+			{
+				retro_message legacy = {error.c_str(), 300};
+				s_environ_cb(RETRO_ENVIRONMENT_SET_MESSAGE, &legacy);
+			}
+			s_environ_cb(RETRO_ENVIRONMENT_SHUTDOWN, nullptr);
+			return;
+		}
+
+		// No game is running during normal shutdown.
 		static std::vector<u32> black(DEFAULT_WIDTH * DEFAULT_HEIGHT, 0);
 		if (s_video_cb)
 			s_video_cb(black.data(), DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_WIDTH * sizeof(u32));
@@ -4464,40 +4535,24 @@ void Host::OnSaveStateSaved(const std::string_view filename)
 
 void Host::RunOnCPUThread(std::function<void()> function, bool block /* = false */)
 {
-	if (std::this_thread::get_id() == s_cpu_thread_id)
+	if (s_is_cpu_thread)
 	{
 		function();
 		return;
 	}
 
-	if (!block)
-	{
-		{
-			std::unique_lock lock(s_cpu_work_mutex);
-			s_cpu_work.push_back(std::move(function));
-			s_cpu_work_pending.store(true, std::memory_order_release);
-		}
-		s_frame_cv.notify_all(); // wake the CPU thread if it's parked
-		return;
-	}
-
-	// blocking variant: wait for the CPU thread to drain the queue
-	std::mutex done_mutex;
-	std::condition_variable done_cv;
 	bool done = false;
-	{
-		std::unique_lock lock(s_cpu_work_mutex);
-		s_cpu_work.push_back([&]() {
-			function();
-			std::unique_lock dlock(done_mutex);
-			done = true;
-			done_cv.notify_all();
-		});
-		s_cpu_work_pending.store(true, std::memory_order_release);
-	}
+	std::unique_lock lock(s_cpu_work_mutex);
+	// Check under the same lock as cancellation so a failed session
+	// cannot leave a late request waiting on an empty CPU thread.
+	if (!s_running.load(std::memory_order_acquire))
+		return;
+
+	s_cpu_work.push_back({std::move(function), block ? &done : nullptr});
+	s_cpu_work_pending.store(true, std::memory_order_release);
 	s_frame_cv.notify_all();
-	std::unique_lock dlock(done_mutex);
-	done_cv.wait(dlock, [&]() { return done; });
+	if (block)
+		s_cpu_work_completed.wait(lock, [&done]() { return done; });
 }
 
 void Host::RunOnGSThread(std::function<void()> function)
