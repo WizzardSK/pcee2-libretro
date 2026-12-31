@@ -381,9 +381,9 @@ namespace LibretroHost
 
 	static constexpr u32 DEFAULT_WIDTH = 640;
 	static constexpr u32 DEFAULT_HEIGHT = 480;
-	static constexpr u32 MAX_UPSCALE = 4;
-	static constexpr u32 MAX_WIDTH = DEFAULT_WIDTH * MAX_UPSCALE;
-	static constexpr u32 MAX_HEIGHT = DEFAULT_HEIGHT * MAX_UPSCALE;
+	static constexpr u32 MAX_WIDTH = DEFAULT_WIDTH * GSLibretro::kMaxUpscale;
+	// PAL games can render 512 lines even when we report 480 at startup.
+	static constexpr u32 MAX_HEIGHT = GSLibretro::kMaxCanvasHeight;
 
 	// current output (readback) resolution; follows the upscale option
 	static std::atomic<u32> s_out_width{DEFAULT_WIDTH};
@@ -1260,7 +1260,7 @@ void LibretroHost::ReadCoreOptions(bool startup)
 		std::strcmp(get_option("pcsx2_pgs_disable_mipmaps", "disabled"), "enabled") == 0);
 #endif
 
-	const u32 upscale = std::clamp<u32>(StringUtil::FromChars<u32>(get_option("pcsx2_upscale_multiplier", "1")).value_or(1), 1, MAX_UPSCALE);
+	const u32 upscale = std::clamp<u32>(StringUtil::FromChars<u32>(get_option("pcsx2_upscale_multiplier", "1")).value_or(1), 1, GSLibretro::kMaxUpscale);
 	s_settings_interface.SetFloatValue("EmuCore/GS", "upscale_multiplier", static_cast<float>(upscale));
 	s_opt_upscale = upscale;
 	s_out_width.store(DEFAULT_WIDTH * upscale, std::memory_order_release);
@@ -2068,8 +2068,8 @@ void retro_get_system_av_info(struct retro_system_av_info* info)
 										 s_out_width.load(std::memory_order_acquire);
 	info->geometry.base_height = native ? static_cast<u32>(native & 0xffffffffu) :
 										  s_out_height.load(std::memory_order_acquire);
-	// The HW-render canvas is aspect-expanded and can exceed the plain upscale
-	// rectangle, so advertise the frontend the larger backbuffer bound.
+	// Reserve the full range up front so we can change scale during play
+	// without renegotiating the graphics context.
 	info->geometry.max_width = HWRenderActive() ? GSLibretro::kMaxCanvasWidth : MAX_WIDTH;
 	info->geometry.max_height = HWRenderActive() ? GSLibretro::kMaxCanvasHeight : MAX_HEIGHT;
 	const u32 aspect_bits = s_aspect_bits.load(std::memory_order_acquire);
