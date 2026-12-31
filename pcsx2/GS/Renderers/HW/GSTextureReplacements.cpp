@@ -17,6 +17,7 @@
 #include "IconsFontAwesome.h"
 #include "GS/GSExtra.h"
 #include "GS/GSLocalMemory.h"
+#include "GS/Renderers/HW/GSTextureArchive.h"
 #include "GS/Renderers/HW/GSTextureReplacements.h"
 #include "VMManager.h"
 
@@ -116,7 +117,7 @@ namespace GSTextureReplacements
 	template <GSTexture::Format format>
 	std::pair<u8, u8> GetBCAlphaMinMax(ReplacementTexture& rtex);
 	static void SetReplacementTextureAlphaMinMax(ReplacementTexture& rtex);
-	static std::optional<ReplacementTexture> LoadReplacementTexture(const ReplacementFile& file, bool only_base_image);
+	static std::optional<ReplacementTexture> LoadReplacementTexture(GSTextureArchive& archive, const ReplacementFile& file, bool only_base_image);
 	static void QueueAsyncReplacementTextureLoad(const TextureName& name, const ReplacementFile& filename, bool mipmap, bool cache_only);
 	static void PrecacheReplacementTextures();
 	static void ClearReplacementTextures();
@@ -133,6 +134,9 @@ namespace GSTextureReplacements
 	/// Textures that have been dumped, to save stat() calls.
 	static std::unordered_set<TextureName> s_dumped_textures;
 	static std::mutex s_dumped_textures_mutex;
+
+	// Queued loads retain their map's reader until they finish.
+	static std::shared_ptr<GSTextureArchive> s_archive;
 
 	/// Lookup map of texture names to replacements, if they exist.
 	static std::unordered_map<TextureName, ReplacementFile> s_replacement_texture_filenames;
@@ -396,16 +400,7 @@ void GSTextureReplacements::ReloadReplacementMap()
 {
 	SyncWorkerThread();
 
-	// clear out the caches
-	{
-		s_replacement_texture_filenames.clear();
-		s_replacement_textures_without_clut_hash.clear();
-
-		std::unique_lock<std::mutex> lock(s_replacement_texture_cache_mutex);
-		s_replacement_texture_cache.clear();
-		s_pending_async_load_textures.clear();
-		s_async_loaded_textures.clear();
-	}
+	ClearReplacementTextures();
 
 	// can't replace bios textures.
 	if (s_current_serial.empty() || !GSConfig.LoadTextureReplacements)
@@ -447,6 +442,7 @@ void GSTextureReplacements::ReloadReplacementMap()
 	if (files.empty())
 		return;
 
+	auto archive = std::make_shared<GSTextureArchive>();
 	for (FILESYSTEM_FIND_DATA& fd : files)
 	{
 		// file format we can handle?
@@ -455,13 +451,19 @@ void GSTextureReplacements::ReloadReplacementMap()
 		if (StringUtil::compareNoCase(ext, "zip"))
 		{
 			zip_error_t ze = {};
-			auto zf = zip_open_managed(fd.FileName.c_str(), ZIP_RDONLY, &ze);
-			zip_int64_t count = zip_get_num_entries(zf.get(), 0);
+			auto [lock, zf] = archive->Acquire(fd.FileName, &ze);
+			if (!zf)
+			{
+				Console.Warning("Failed to open replacement texture zip file %s: %s", fd.FileName.c_str(), zip_error_strerror(&ze));
+				zip_error_fini(&ze);
+				continue;
+			}
+			zip_int64_t count = zip_get_num_entries(zf, 0);
 			if (count < 0)
 				continue;
 			for (zip_int64_t i = 0; i < count; i++)
 			{
-				const char* entry = zip_get_name(zf.get(), i, 0);
+				const char* entry = zip_get_name(zf, i, 0);
 				std::string_view entry_sv;
 				if (!entry || !GetLoader((entry_sv = entry)))
 					continue;
@@ -481,6 +483,10 @@ void GSTextureReplacements::ReloadReplacementMap()
 
 	if (!s_replacement_texture_filenames.empty())
 	{
+		{
+			std::lock_guard lock(s_replacement_texture_cache_mutex);
+			s_archive = std::move(archive);
+		}
 		if (GSConfig.PrecacheTextureReplacements)
 			PrecacheReplacementTextures();
 
@@ -580,7 +586,7 @@ GSTexture* GSTextureReplacements::LookupReplacementTexture(const GSTextureCache:
 	else
 	{
 		// synchronous load
-		std::optional<ReplacementTexture> replacement(LoadReplacementTexture(fnit->second, !mipmap));
+		std::optional<ReplacementTexture> replacement(LoadReplacementTexture(*s_archive, fnit->second, !mipmap));
 		if (!replacement.has_value())
 			return nullptr;
 
@@ -671,44 +677,50 @@ void GSTextureReplacements::SetReplacementTextureAlphaMinMax(ReplacementTexture&
 	}
 }
 
-std::optional<GSTextureReplacements::ReplacementTexture> GSTextureReplacements::LoadReplacementTexture(const ReplacementFile& file, bool only_base_image)
+std::optional<GSTextureReplacements::ReplacementTexture> GSTextureReplacements::LoadReplacementTexture(GSTextureArchive& archive, const ReplacementFile& file, bool only_base_image)
 {
 	ReplacementTexture rtex;
 
 	if (file.IsArchive())
 	{
 		zip_error_t ze = {};
-		auto zf = zip_open_managed(file.path.c_str(), ZIP_RDONLY, &ze);
+		auto [lock, zf] = archive.Acquire(file.path, &ze);
 		if (!zf)
 		{
 			Console.Warning("Failed to open replacement texture zip file %s: %s", file.path.c_str(), zip_error_strerror(&ze));
+			zip_error_fini(&ze);
 			return std::nullopt;
 		}
 		zip_stat_t stat;
-		if (0 != zip_stat_index(zf.get(), file.archive_idx, 0, &stat))
+		if (0 != zip_stat_index(zf, file.archive_idx, 0, &stat))
 		{
-			Console.Warning("Replacement texture " PRId64 " missing from zip %s: %s", file.archive_idx, file.path.c_str(), zip_strerror(zf.get()));
+			Console.Warning("Replacement texture " PRId64 " missing from zip %s: %s", file.archive_idx, file.path.c_str(), zip_strerror(zf));
 			return std::nullopt;
 		}
 		ReplacementTextureLoader loader = GetLoader(stat.name);
 		if (!loader)
 			return std::nullopt;
 		Common::Buffer buf(stat.size);
-		auto zff = zip_fopen_index_managed(zf.get(), file.archive_idx, 0);
+		auto zff = zip_fopen_index_managed(zf, file.archive_idx, 0);
 		if (!zff || static_cast<u64>(zip_fread(zff.get(), buf.get(), stat.size)) != stat.size)
 		{
-			if (!zff && zip_get_error(zf.get())->zip_err == ZIP_ER_COMPNOTSUPP)
+			if (!zff && zip_get_error(zf)->zip_err == ZIP_ER_COMPNOTSUPP)
 				Host::AddKeyedOSDMessage("ZipCompressionNotSupported",
 					fmt::format(TRANSLATE_FS("TextureReplacement", "Zip file {} contains replacement textures with an unsupported compression type.\n"
 					                                               "Unzip the file to use its replacement textures."), file.path),
 					Host::OSD_WARNING_DURATION);
-			Console.Warning("Failed to load replacement texture %s from zip file %s: %s", stat.name, file.path.c_str(), zip_strerror(zf.get()));
+			Console.Warning("Failed to load replacement texture %s from zip file %s: %s", stat.name, file.path.c_str(), zip_strerror(zf));
 			return std::nullopt;
 		}
+		// Copy the borrowed name before releasing the archive for other loads.
+		const std::string name(stat.name);
+		zff.reset();
+		lock.unlock();
+
 		MemoryFile memfile(buf.get(), stat.size);
-		if (!loader(memfile, stat.name, &rtex, only_base_image))
+		if (!loader(memfile, name.c_str(), &rtex, only_base_image))
 		{
-			Console.Warning("Failed to load replacement texture %s", stat.name);
+			Console.Warning("Failed to load replacement texture %s", name.c_str());
 			return std::nullopt;
 		}
 	}
@@ -750,13 +762,16 @@ void GSTextureReplacements::QueueAsyncReplacementTextureLoad(const TextureName& 
 	}
 
 	s_pending_async_load_textures.emplace(name, cache_only);
-	QueueWorkerThreadItem([name, filename, mipmap]() {
+	QueueWorkerThreadItem([name, filename, mipmap, archive = s_archive]() {
 		// actually load the file, this is what will take the time
-		std::optional<ReplacementTexture> replacement(LoadReplacementTexture(filename, !mipmap));
+		std::optional<ReplacementTexture> replacement(LoadReplacementTexture(*archive, filename, !mipmap));
 
 		// check the pending set, there's a race here if we disable replacements while loading otherwise
 		// also check the full replacement list, if async loading is off, it might already be in there
 		std::unique_lock<std::mutex> lock(s_replacement_texture_cache_mutex);
+		if (archive != s_archive)
+			return; // A reload may have queued the same name for a different pack.
+
 		auto it = s_pending_async_load_textures.find(name);
 		if (it == s_pending_async_load_textures.end() ||
 			s_replacement_texture_cache.find(name) != s_replacement_texture_cache.end())
@@ -806,6 +821,7 @@ void GSTextureReplacements::ClearReplacementTextures()
 	s_replacement_textures_without_clut_hash.clear();
 
 	std::unique_lock<std::mutex> lock(s_replacement_texture_cache_mutex);
+	s_archive.reset();
 	s_replacement_texture_cache.clear();
 	s_pending_async_load_textures.clear();
 	s_async_loaded_textures.clear();
