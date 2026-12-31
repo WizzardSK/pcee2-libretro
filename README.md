@@ -65,6 +65,17 @@ This mode requires a desktop OpenGL 3.2 core context and does not draw the
 software lightgun crosshair. For other video drivers choose the regular
 **Metal** option, which sends the frontend pixels in system memory.
 
+### Texture replacement packs
+
+Select **Texture Replacements** under Graphics and restart the game.
+**System** reads from `system/pcsx2/textures`. **Next to content** reads from
+`textures` in the same folder as the disc image or playlist. In either
+folder put `SERIAL.zip` with its `replacements/` entries, or use
+`SERIAL/replacements/` for loose textures. Replace `SERIAL` with the disc
+serial. The core leaves texture dumps in the system folder. **Default**
+keeps the existing PCSX2.ini settings, including the default of no
+replacements without a configuration file.
+
 ## Download
 
 Through RetroArch: **Online Updater → Core Downloader → PCEE2**. The libretro
@@ -136,7 +147,7 @@ the exact steps on all three platforms.
 | Memory Cards | Slot 1/2 enabled / disabled + discovered `.ps2` cards | applies immediately; scanned from the Memory Card Folder |
 | Renderer | Vulkan / paraLLEl-GS / OpenGL / Metal (macOS) / Software | applies on the fly; between the hardware APIs, and to or from paraLLEl-GS, at the next start of the content |
 | paraLLEl-GS options | Super Sampling, High-Res Scanout, Super-Sampled Textures, Sharp Backbuffer, Force Texture LOD0 | paraLLEl-GS only, apply on the fly |
-| Internal Resolution | 1x–4x | applies on the fly, scales output too |
+| Internal Resolution | 1x–6x | Change during play. The exact frame size depends on the game and video mode. |
 | Blending Accuracy | Minimum–Maximum | default Basic |
 | Texture Filtering | Nearest / Bilinear (PS2/Forced/Forced-no-sprites) | default PS2 |
 | Trilinear Filtering | Auto / Off / PS2 / Forced | |
