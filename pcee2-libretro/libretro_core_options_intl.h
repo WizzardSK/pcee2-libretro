@@ -297,6 +297,7 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_AR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_AR}, {NULL, NULL}},
 		"vulkan"},
@@ -789,6 +790,7 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_AST},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_AST}, {NULL, NULL}},
 		"vulkan"},
@@ -1281,6 +1283,7 @@ struct retro_core_option_v2_definition option_defs_be[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_BE},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_BE}, {NULL, NULL}},
 		"vulkan"},
@@ -1773,6 +1776,7 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_BG},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_BG}, {NULL, NULL}},
 		"vulkan"},
@@ -2265,6 +2269,7 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CA},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CA}, {NULL, NULL}},
 		"vulkan"},
@@ -2757,6 +2762,7 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CHS},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CHS}, {NULL, NULL}},
 		"vulkan"},
@@ -3249,6 +3255,7 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CHT},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CHT}, {NULL, NULL}},
 		"vulkan"},
@@ -3741,6 +3748,7 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CS},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CS}, {NULL, NULL}},
 		"vulkan"},
@@ -4233,6 +4241,7 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CY},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CY}, {NULL, NULL}},
 		"vulkan"},
@@ -4725,6 +4734,7 @@ struct retro_core_option_v2_definition option_defs_da[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_DA},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_DA}, {NULL, NULL}},
 		"vulkan"},
@@ -5217,6 +5227,7 @@ struct retro_core_option_v2_definition option_defs_de[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_DE},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_DE}, {NULL, NULL}},
 		"vulkan"},
@@ -5709,6 +5720,7 @@ struct retro_core_option_v2_definition option_defs_el[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_EL},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_EL}, {NULL, NULL}},
 		"vulkan"},
@@ -6201,6 +6213,7 @@ struct retro_core_option_v2_definition option_defs_en[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_EN},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_EN}, {NULL, NULL}},
 		"vulkan"},
@@ -6693,6 +6706,7 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_EO},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_EO}, {NULL, NULL}},
 		"vulkan"},
@@ -7185,6 +7199,7 @@ struct retro_core_option_v2_definition option_defs_es[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_ES},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_ES}, {NULL, NULL}},
 		"vulkan"},
@@ -7677,6 +7692,7 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_FA},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_FA}, {NULL, NULL}},
 		"vulkan"},
@@ -8169,6 +8185,7 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_FI},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_FI}, {NULL, NULL}},
 		"vulkan"},
@@ -8661,6 +8678,7 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_FR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_FR}, {NULL, NULL}},
 		"vulkan"},
@@ -9153,6 +9171,7 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_GA},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_GA}, {NULL, NULL}},
 		"vulkan"},
@@ -9645,6 +9664,7 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_GL},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_GL}, {NULL, NULL}},
 		"vulkan"},
@@ -10137,6 +10157,7 @@ struct retro_core_option_v2_definition option_defs_he[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_HE},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_HE}, {NULL, NULL}},
 		"vulkan"},
@@ -10629,6 +10650,7 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_HR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_HR}, {NULL, NULL}},
 		"vulkan"},
@@ -11121,6 +11143,7 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_HU},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_HU}, {NULL, NULL}},
 		"vulkan"},
@@ -11613,6 +11636,7 @@ struct retro_core_option_v2_definition option_defs_id[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_ID},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_ID}, {NULL, NULL}},
 		"vulkan"},
@@ -12105,6 +12129,7 @@ struct retro_core_option_v2_definition option_defs_it[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_IT},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_IT}, {NULL, NULL}},
 		"vulkan"},
@@ -12597,6 +12622,7 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_JA},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_JA}, {NULL, NULL}},
 		"vulkan"},
@@ -13089,6 +13115,7 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_KO},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_KO}, {NULL, NULL}},
 		"vulkan"},
@@ -13581,6 +13608,7 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_NL},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_NL}, {NULL, NULL}},
 		"vulkan"},
@@ -14073,6 +14101,7 @@ struct retro_core_option_v2_definition option_defs_no[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_NO},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_NO}, {NULL, NULL}},
 		"vulkan"},
@@ -14565,6 +14594,7 @@ struct retro_core_option_v2_definition option_defs_or[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_OR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_OR}, {NULL, NULL}},
 		"vulkan"},
@@ -15057,6 +15087,7 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_PL},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_PL}, {NULL, NULL}},
 		"vulkan"},
@@ -15549,6 +15580,7 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_PT_BR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_PT_BR}, {NULL, NULL}},
 		"vulkan"},
@@ -16041,6 +16073,7 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_PT_PT},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_PT_PT}, {NULL, NULL}},
 		"vulkan"},
@@ -16533,6 +16566,7 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_RU},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_RU}, {NULL, NULL}},
 		"vulkan"},
@@ -17025,6 +17059,7 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_SK},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_SK}, {NULL, NULL}},
 		"vulkan"},
@@ -17517,6 +17552,7 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_SR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_SR}, {NULL, NULL}},
 		"vulkan"},
@@ -18009,6 +18045,7 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_SV},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_SV}, {NULL, NULL}},
 		"vulkan"},
@@ -18501,6 +18538,7 @@ struct retro_core_option_v2_definition option_defs_th[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_TH},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_TH}, {NULL, NULL}},
 		"vulkan"},
@@ -18993,6 +19031,7 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_TR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_TR}, {NULL, NULL}},
 		"vulkan"},
@@ -19485,6 +19524,7 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_TT},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_TT}, {NULL, NULL}},
 		"vulkan"},
@@ -19977,6 +20017,7 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_UK},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_UK}, {NULL, NULL}},
 		"vulkan"},
@@ -20469,6 +20510,7 @@ struct retro_core_option_v2_definition option_defs_val[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_VAL},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_VAL}, {NULL, NULL}},
 		"vulkan"},
@@ -20961,6 +21003,7 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_VN},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_VN}, {NULL, NULL}},
 		"vulkan"},

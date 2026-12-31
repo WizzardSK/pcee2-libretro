@@ -66,6 +66,9 @@
 #include "pcsx2/ImGui/ImGuiManager.h"
 #include "pcsx2/Input/InputManager.h"
 #include "pcsx2/GS/Renderers/Common/GSLibretro.h"
+#if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
+#include "pcsx2/GS/Renderers/Metal/MetalGL.h"
+#endif
 #ifdef ENABLE_VULKAN
 #include "pcsx2/GS/Renderers/Vulkan/GSDeviceVK.h"
 #include "pcsx2/GS/Renderers/Vulkan/VKLibretro.h"
@@ -326,11 +329,13 @@ namespace LibretroHost
 	// rather than this file's. Chosen at retro_load_game like the API, and
 	// like it, fixed for the session.
 	static bool s_parallel_gs = false;
-	// The Metal renderer has no frontend context to render into - libretro
-	// has none for Metal - so it always runs on the readback path, with the
-	// GS building its own Metal device and the frontend left on whatever
-	// driver it runs (Metal included). Set at retro_load_game.
-	static bool s_metal_readback = false;
+	// Metal owns its device in both modes. The GL context, when requested,
+	// is only a destination for the final image on the frontend thread.
+	static bool s_metal_device = false;
+#if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
+	static retro_hw_render_callback s_metal_gl = {};
+	static bool s_metal_draw_failed = false;
+#endif
 	// Set by the frontend's context_reset once the retro_hw_render_interface is
 	// available; the CPU thread parks on it before booting the VM so GSDeviceVK
 	// adopts the shared instance during negotiation rather than creating its own.
@@ -606,6 +611,36 @@ namespace LibretroHost
 
 using namespace LibretroHost;
 
+#if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
+void MetalGL::Publish(GSTexture* source, const GSVector4& uv, u32 width, u32 height, Filter filter)
+{
+	std::unique_lock lock(s_frame_mutex);
+	s_metal_draw_failed = !Draw(source, uv, width, height, filter);
+	s_frame_width = width;
+	s_frame_height = height;
+	s_frame_serial++;
+}
+
+static bool RequestMetalGL()
+{
+	s_metal_gl = {};
+	s_metal_gl.context_type = RETRO_HW_CONTEXT_OPENGL_CORE;
+	s_metal_gl.version_major = 3;
+	s_metal_gl.version_minor = 2;
+	s_metal_gl.bottom_left_origin = true;
+	s_metal_gl.context_reset = MetalGL::ResetContext;
+	s_metal_gl.context_destroy = MetalGL::DestroyContext;
+	if (!s_environ_cb(RETRO_ENVIRONMENT_SET_HW_RENDER, &s_metal_gl) || !s_metal_gl.get_current_framebuffer)
+	{
+		Console.Error("Metal shared presentation needs an OpenGL core frontend.");
+		return false;
+	}
+	s_metal_draw_failed = false;
+	MetalGL::Active = true;
+	return true;
+}
+#endif
+
 #ifdef HAVE_PARALLEL_GS
 void PGSLibretro::Log(int level, const char* text)
 {
@@ -655,7 +690,7 @@ RenderAPI LibretroGetRenderAPI()
 			break;
 	}
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
-	if (s_metal_readback)
+	if (s_metal_device)
 		return RenderAPI::Metal;
 #endif
 	// No frontend context: this is the readback path, which still opens a
@@ -1215,7 +1250,7 @@ void LibretroHost::ReadCoreOptions(bool startup)
 		renderer_type = GSRendererType::OGL;
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
-	else if (std::strcmp(renderer, "metal") == 0)
+	else if (std::strcmp(renderer, "metal") == 0 || std::strcmp(renderer, "metal-gl") == 0)
 		renderer_type = GSRendererType::Metal;
 #endif
 
@@ -1238,7 +1273,7 @@ void LibretroHost::ReadCoreOptions(bool startup)
 	// switching to or from Metal, like any hardware API, waits for a restart.
 	// Anything else picked mid-session is pulled onto the session's API by
 	// the clamp below or by GS.cpp's LibretroClampRenderer.
-	if (s_metal_readback && renderer_type != GSRendererType::SW)
+	if (s_metal_device && renderer_type != GSRendererType::SW)
 		renderer_type = GSRendererType::Metal;
 #endif
 
@@ -2640,14 +2675,16 @@ bool retro_load_game(const struct retro_game_info* game)
 #endif
 		const char* const renderer =
 			(s_environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value) ? var.value : fallback_renderer;
-		s_metal_readback = false;
+		s_metal_device = false;
 		if (std::getenv("PCEE2_READBACK"))
 			s_hw_render = HWRender::None;
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
-		else if (std::strcmp(renderer, "metal") == 0)
+		else if (std::strcmp(renderer, "metal") == 0 || std::strcmp(renderer, "metal-gl") == 0)
 		{
 			s_hw_render = HWRender::None;
-			s_metal_readback = true;
+			s_metal_device = true;
+			if (std::strcmp(renderer, "metal-gl") == 0 && !RequestMetalGL())
+				return false;
 		}
 #endif
 #ifdef PCSX2_SPLIT_CODE
@@ -2987,6 +3024,10 @@ void retro_unload_game(void)
 		s_hw_render = HWRender::None;
 		s_context_ready.store(false, std::memory_order_release);
 	}
+#if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
+	if (MetalGL::Active)
+		MetalGL::Shutdown();
+#endif
 	GSLibretro::Active = false;
 	s_hw_geom_width = 0;
 	s_hw_geom_height = 0;
@@ -4230,7 +4271,23 @@ void retro_run(void)
 		{
 			s_frame_serial_seen = s_frame_serial;
 			SyncReadbackGeometry(s_frame_width, s_frame_height);
-			s_video_cb(s_frame_pixels.data(), s_frame_width, s_frame_height, s_frame_width * sizeof(u32));
+#if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
+			if (MetalGL::Active)
+			{
+				if (s_metal_draw_failed || !MetalGL::Blit(static_cast<u32>(s_metal_gl.get_current_framebuffer())))
+				{
+					retro_message message = {"Could not present the Metal frame to OpenGL.", 300};
+					Console.Error(message.msg);
+					lock.unlock();
+					s_environ_cb(RETRO_ENVIRONMENT_SET_MESSAGE, &message);
+					s_environ_cb(RETRO_ENVIRONMENT_SHUTDOWN, nullptr);
+					return;
+				}
+				s_video_cb(RETRO_HW_FRAME_BUFFER_VALID, s_frame_width, s_frame_height, 0);
+			}
+			else
+#endif
+				s_video_cb(s_frame_pixels.data(), s_frame_width, s_frame_height, s_frame_width * sizeof(u32));
 		}
 		else if (s_video_cb)
 		{

@@ -1118,7 +1118,7 @@ bool GSDeviceMTL::Create(GSVSyncMode vsync_mode, bool allow_present_throttle)
 	}
 
 	// With no layer, the present pipelines are built for the format a
-	// CAMetalLayer has by default; nothing presents through them.
+	// CAMetalLayer has by default, also used by the libretro IOSurface.
 	MTLPixelFormat layer_px_fmt = m_layer ? [m_layer pixelFormat] : MTLPixelFormatBGRA8Unorm;
 
 	m_features.broken_point_sampler = false;
@@ -1384,6 +1384,11 @@ bool GSDeviceMTL::Create(GSVSyncMode vsync_mode, bool allow_present_throttle)
 	{
 		PresentShader conv = static_cast<PresentShader>(i);
 		NSString* name = [NSString stringWithCString:ShaderEntryPoint(conv) encoding:NSUTF8StringEncoding];
+#ifdef PCSX2_LIBRETRO
+		// The frontend expects opaque pixels, just like the readback pass.
+		if (!m_layer && conv == PresentShader::COPY)
+			name = @"ps_filter_transparency";
+#endif
 		pdesc.colorAttachments[0].pixelFormat = layer_px_fmt;
 		m_present_pipeline[i] = MakePipeline(pdesc, vs_convert, LoadShader(name), [NSString stringWithFormat:@"present_%s", ShaderEntryPoint(conv) + 3]);
 	}
