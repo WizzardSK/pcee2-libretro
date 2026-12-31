@@ -4,6 +4,7 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## December 2026
 
+- If a game fails to start while the frontend is taking a save state, the snapshot request returns failure instead of leaving the frontend stuck on the loading screen.
 - If the virtual machine fails to start after the frontend has accepted a game, the core now reports the startup error and asks the frontend to close the game instead of showing a black screen indefinitely.
 - You can select 5× and 6× in Internal Resolution. Both GPU presentation and readback support the larger frames, including 512-line PAL output.
 
