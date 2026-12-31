@@ -280,6 +280,7 @@ namespace LibretroHost
 	static u64 s_taken_seq = 0; // the token the CPU thread is running a frame for
 	static u64 s_done_seq = 0;  // the token whose frame the CPU thread finished last
 	static bool s_session_ended = false; // the CPU thread left the session
+	static std::string s_boot_error; // transferred to retro_run under s_frame_mutex
 
 	// Frames the GS dropped as duplicates (see GSSetDuplicateFrameCallback),
 	// counted on the GS thread so retro_run()'s wait_for_gs loop can stop
@@ -1601,11 +1602,13 @@ void LibretroHost::CPUThreadMain()
 			s_running.load(std::memory_order_acquire))
 			std::this_thread::sleep_for(std::chrono::milliseconds(1));
 
+		std::string boot_error;
 		if (init_ok)
 		{
 			VMManager::ApplySettings();
+			Error error;
 
-			if (VMManager::Initialize(s_boot_params) == VMBootResult::StartupSuccess)
+			if (VMManager::Initialize(s_boot_params, &error) == VMBootResult::StartupSuccess)
 			{
 				VMManager::SetState(VMState::Running);
 				// Nominal means the VM throttles itself to the console's rate;
@@ -1651,7 +1654,14 @@ void LibretroHost::CPUThreadMain()
 			else
 			{
 				Console.Error("VMManager::Initialize() failed.");
+				boot_error = error.GetDescription();
+				if (boot_error.empty())
+					boot_error = "Failed to start the virtual machine.";
 			}
+		}
+		else
+		{
+			boot_error = "Failed to initialize the emulation thread.";
 		}
 
 		s_running.store(false, std::memory_order_release);
@@ -1659,6 +1669,7 @@ void LibretroHost::CPUThreadMain()
 		// wake up a potentially waiting retro_run()
 		{
 			std::unique_lock lock(s_frame_mutex);
+			s_boot_error = std::move(boot_error);
 			s_session_ended = true;
 		}
 		s_frame_cv.notify_all();
@@ -2797,6 +2808,7 @@ bool retro_load_game(const struct retro_game_info* game)
 		s_run_seq = 0;
 		s_taken_seq = 0;
 		s_done_seq = 0;
+		s_boot_error.clear();
 		s_session_ended = false;
 		s_frame_width = 0;
 		s_frame_height = 0;
@@ -3758,7 +3770,27 @@ void retro_run(void)
 
 	if (!s_running.load(std::memory_order_acquire))
 	{
-		// VM is gone (failed boot or shutdown); present black
+		// Boot completes asynchronously, after retro_load_game has returned
+		// success. Notify the frontend on its own thread, outside the lock.
+		std::string error;
+		{
+			std::unique_lock lock(s_frame_mutex);
+			error.swap(s_boot_error);
+		}
+		if (!error.empty())
+		{
+			retro_message_ext message = {error.c_str(), 5000, 3, RETRO_LOG_ERROR,
+				RETRO_MESSAGE_TARGET_ALL, RETRO_MESSAGE_TYPE_NOTIFICATION, -1};
+			if (!s_environ_cb(RETRO_ENVIRONMENT_SET_MESSAGE_EXT, &message))
+			{
+				retro_message legacy = {error.c_str(), 300};
+				s_environ_cb(RETRO_ENVIRONMENT_SET_MESSAGE, &legacy);
+			}
+			s_environ_cb(RETRO_ENVIRONMENT_SHUTDOWN, nullptr);
+			return;
+		}
+
+		// No game is running during normal shutdown.
 		static std::vector<u32> black(DEFAULT_WIDTH * DEFAULT_HEIGHT, 0);
 		if (s_video_cb)
 			s_video_cb(black.data(), DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_WIDTH * sizeof(u32));

@@ -4,6 +4,7 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## December 2026
 
+- If the virtual machine fails to start after the frontend has accepted a game, the core now reports the startup error and asks the frontend to close the game instead of showing a black screen indefinitely.
 - You can select 5× and 6× in Internal Resolution. Both GPU presentation and readback support the larger frames, including 512-line PAL output.
 
 - At 4× internal resolution we now pass all 2048 lines of a 512-line PAL frame to the frontend on the readback path, including Metal. Previously we scaled the image down to 1920 lines.
