@@ -91,6 +91,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", "Metal (Hardware, copied to frontend)"},
+			{"metal-gl", "Metal (OpenGL shared surface, experimental)"},
 #endif
 			{"software", "Software"}, {NULL, NULL}},
 		"vulkan"},
@@ -124,7 +125,8 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		"Internal rendering resolution multiplier for the hardware renderer. Also scales the output framebuffer. Applies on the fly.",
 		NULL, "graphics",
 		{{"1", "1x Native (640x480)"}, {"2", "2x Native (1280x960)"}, {"3", "3x Native (1920x1440)"},
-			{"4", "4x Native (2560x1920)"}, {NULL, NULL}},
+			{"4", "4x Native (2560x1920)"}, {"5", "5x Native (3200x2400)"}, {"6", "6x Native (3840x2880)"},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", "Hardware Download Mode", NULL,
 		"How GPU->CPU readbacks are handled when a game reads rendered data back (GT3 heat haze, photo modes...). Accurate stalls the whole pipeline on tiler GPUs; Unsynchronized returns stale data without stalling (big speedup, may glitch those effects); Disabled skips them.",
@@ -241,6 +243,9 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		{{"0", "0% (Default)"}, {"5", "5%"}, {"10", "10%"}, {"15", "15%"}, {"20", "20%"}, {"30", "30%"},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", "Texture Replacements", NULL,
+		"Load textures from system/pcsx2/textures or a textures folder beside the game. Use SERIAL.zip or SERIAL/replacements. Default follows PCSX2.ini. Restart the content after changing this setting.",
+		NULL, "graphics", {{"auto", "Default"}, {"disabled", "Disabled"}, {"system", "System"}, {"content", "Next to content"}, {NULL, NULL}}, "auto"},
 	// patches
 	{"pcsx2_widescreen_patches", "Widescreen Patches", NULL,
 		"Enable built-in 16:9 widescreen patches where available. Best applied before starting a game.", NULL,

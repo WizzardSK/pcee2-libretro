@@ -34,7 +34,7 @@ This project is not affiliated with or endorsed by the PCSX2 team.
 | OpenGL renderer | ✅ working (surfaceless EGL); falls back to OpenGL ES 3.2 where the frontend has only ES (Android, webOS, Switch 2) |
 | paraLLEl-GS renderer (from LRPS2) | ✅ working, community-tested on Windows: a Vulkan compute renderer of the GS, with super sampling and high-res scanout. Needs a frontend with Vulkan context negotiation v2, as RetroArch has. The lightgun crosshair is not drawn with it |
 | D3D11 / D3D12 renderers | ⚠️ in the Windows build, untested. D3D12 needs `dxcompiler.dll` (from the standalone PCSX2) beside RetroArch's executable; the core loads without it |
-| Metal renderer | ✅ macOS: libretro has no Metal hardware context, so the GS renders on its own Metal device and each frame is copied back to the frontend (the readback path), whatever video driver RetroArch runs. The Vulkan renderer also runs on Metal, through MoltenVK and sharing the frontend's device |
+| Metal renderer | macOS. Metal copies frames to the frontend. The experimental shared surface mode requires an OpenGL core frontend and skips CPU readback. |
 | RetroAchievements | ✅ via RetroArch (EE RAM exposed; log in to RetroAchievements in RetroArch settings) |
 | Multitap (up to 8 controllers) | ✅ core option |
 | Lightgun (GunCon 2 via USB) | ✅ core option, aimed by frontend lightgun/mouse; no crosshair with paraLLEl-GS |
@@ -54,10 +54,27 @@ This project is not affiliated with or endorsed by the PCSX2 team.
 
 On the Vulkan renderer the core shares the frontend's `VkDevice` through
 libretro context negotiation and hands over the rendered image directly, with
-no GPU readback in the way. Everything else (OpenGL, software, D3D, or a
-frontend that refuses HW render) falls back to the per-frame readback path,
-which is double-buffered on the GS thread and costs one frame of latency;
-`PCEE2_READBACK=1` forces it on Vulkan too, for A/B testing.
+no GPU readback in the way. OpenGL can also copy into the frontend's
+framebuffer on the GPU. Use `PCEE2_READBACK=1` to force readback for testing.
+
+On macOS, select **Metal (OpenGL shared surface, experimental)** and restart
+the content to use the Metal renderer with an OpenGL core frontend.
+The GS renders into an IOSurface. The frontend thread imports that surface
+and blits it to the current libretro framebuffer. The copy stays on the GPU.
+This mode requires a desktop OpenGL 3.2 core context and does not draw the
+software lightgun crosshair. For other video drivers choose the regular
+**Metal** option, which sends the frontend pixels in system memory.
+
+### Texture replacement packs
+
+Select **Texture Replacements** under Graphics and restart the game.
+**System** reads from `system/pcsx2/textures`. **Next to content** reads from
+`textures` in the same folder as the disc image or playlist. In either
+folder put `SERIAL.zip` with its `replacements/` entries, or use
+`SERIAL/replacements/` for loose textures. Replace `SERIAL` with the disc
+serial. The core leaves texture dumps in the system folder. **Default**
+keeps the existing PCSX2.ini settings, including the default of no
+replacements without a configuration file.
 
 ## Download
 
@@ -128,9 +145,9 @@ the exact steps on all three platforms.
 | BIOS | auto / discovered images | restart required |
 | Fast Boot | enabled / disabled | restart required |
 | Memory Cards | Slot 1/2 enabled / disabled + discovered `.ps2` cards | applies immediately; scanned from the Memory Card Folder |
-| Renderer | Vulkan / paraLLEl-GS / OpenGL / Software | applies on the fly; between the hardware APIs, and to or from paraLLEl-GS, at the next start of the content |
+| Renderer | Vulkan / paraLLEl-GS / OpenGL / Metal (macOS) / Software | applies on the fly; between the hardware APIs, and to or from paraLLEl-GS, at the next start of the content |
 | paraLLEl-GS options | Super Sampling, High-Res Scanout, Super-Sampled Textures, Sharp Backbuffer, Force Texture LOD0 | paraLLEl-GS only, apply on the fly |
-| Internal Resolution | 1x–4x | applies on the fly, scales output too |
+| Internal Resolution | 1x–6x | Change during play. The exact frame size depends on the game and video mode. |
 | Blending Accuracy | Minimum–Maximum | default Basic |
 | Texture Filtering | Nearest / Bilinear (PS2/Forced/Forced-no-sprites) | default PS2 |
 | Trilinear Filtering | Auto / Off / PS2 / Forced | |

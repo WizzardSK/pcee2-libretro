@@ -297,6 +297,7 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_AR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_AR}, {NULL, NULL}},
 		"vulkan"},
@@ -330,7 +331,7 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_AR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_AR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_AR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_AR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_AR}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_AR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_AR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_AR,
@@ -445,6 +446,8 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_AR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_AR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -787,6 +790,7 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_AST},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_AST}, {NULL, NULL}},
 		"vulkan"},
@@ -820,7 +824,7 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_AST,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_AST}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_AST}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_AST},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_AST}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_AST}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_AST, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_AST,
@@ -935,6 +939,8 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_AST, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_AST, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -1277,6 +1283,7 @@ struct retro_core_option_v2_definition option_defs_be[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_BE},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_BE}, {NULL, NULL}},
 		"vulkan"},
@@ -1310,7 +1317,7 @@ struct retro_core_option_v2_definition option_defs_be[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_BE,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_BE}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_BE}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_BE},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_BE}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_BE}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_BE, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_BE,
@@ -1425,6 +1432,8 @@ struct retro_core_option_v2_definition option_defs_be[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_BE, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_BE, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -1767,6 +1776,7 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_BG},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_BG}, {NULL, NULL}},
 		"vulkan"},
@@ -1800,7 +1810,7 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_BG,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_BG}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_BG}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_BG},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_BG}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_BG}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_BG, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_BG,
@@ -1915,6 +1925,8 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_BG, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_BG, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -2257,6 +2269,7 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CA},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CA}, {NULL, NULL}},
 		"vulkan"},
@@ -2290,7 +2303,7 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_CA,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_CA}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CA}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CA},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CA}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CA}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_CA, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_CA,
@@ -2405,6 +2418,8 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -2747,6 +2762,7 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CHS},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CHS}, {NULL, NULL}},
 		"vulkan"},
@@ -2780,7 +2796,7 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_CHS,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_CHS}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CHS}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CHS},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CHS}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CHS}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_CHS, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_CHS,
@@ -2895,6 +2911,8 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CHS, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CHS, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -3237,6 +3255,7 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CHT},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CHT}, {NULL, NULL}},
 		"vulkan"},
@@ -3270,7 +3289,7 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_CHT,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_CHT}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CHT}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CHT},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CHT}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CHT}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_CHT, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_CHT,
@@ -3385,6 +3404,8 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CHT, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CHT, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -3727,6 +3748,7 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CS},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CS}, {NULL, NULL}},
 		"vulkan"},
@@ -3760,7 +3782,7 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_CS,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_CS}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CS}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CS},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CS}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CS}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_CS, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_CS,
@@ -3875,6 +3897,8 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CS, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CS, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -4217,6 +4241,7 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CY},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CY}, {NULL, NULL}},
 		"vulkan"},
@@ -4250,7 +4275,7 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_CY,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_CY}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CY}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CY},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CY}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CY}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_CY, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_CY,
@@ -4365,6 +4390,8 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CY, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CY, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -4707,6 +4734,7 @@ struct retro_core_option_v2_definition option_defs_da[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_DA},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_DA}, {NULL, NULL}},
 		"vulkan"},
@@ -4740,7 +4768,7 @@ struct retro_core_option_v2_definition option_defs_da[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_DA,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_DA}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_DA}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_DA},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_DA}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_DA}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_DA, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_DA,
@@ -4855,6 +4883,8 @@ struct retro_core_option_v2_definition option_defs_da[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_DA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_DA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -5197,6 +5227,7 @@ struct retro_core_option_v2_definition option_defs_de[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_DE},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_DE}, {NULL, NULL}},
 		"vulkan"},
@@ -5230,7 +5261,7 @@ struct retro_core_option_v2_definition option_defs_de[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_DE,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_DE}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_DE}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_DE},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_DE}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_DE}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_DE, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_DE,
@@ -5345,6 +5376,8 @@ struct retro_core_option_v2_definition option_defs_de[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_DE, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_DE, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -5687,6 +5720,7 @@ struct retro_core_option_v2_definition option_defs_el[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_EL},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_EL}, {NULL, NULL}},
 		"vulkan"},
@@ -5720,7 +5754,7 @@ struct retro_core_option_v2_definition option_defs_el[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_EL,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_EL}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_EL}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_EL},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EL}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_EL, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_EL,
@@ -5835,6 +5869,8 @@ struct retro_core_option_v2_definition option_defs_el[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_EL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_EL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -6177,6 +6213,7 @@ struct retro_core_option_v2_definition option_defs_en[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_EN},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_EN}, {NULL, NULL}},
 		"vulkan"},
@@ -6210,7 +6247,7 @@ struct retro_core_option_v2_definition option_defs_en[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_EN,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_EN}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_EN}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_EN},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EN}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EN}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_EN, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_EN,
@@ -6325,6 +6362,8 @@ struct retro_core_option_v2_definition option_defs_en[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_EN, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_EN, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -6667,6 +6706,7 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_EO},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_EO}, {NULL, NULL}},
 		"vulkan"},
@@ -6700,7 +6740,7 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_EO,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_EO}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_EO}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_EO},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EO}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EO}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_EO, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_EO,
@@ -6815,6 +6855,8 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_EO, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_EO, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -7157,6 +7199,7 @@ struct retro_core_option_v2_definition option_defs_es[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_ES},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_ES}, {NULL, NULL}},
 		"vulkan"},
@@ -7190,7 +7233,7 @@ struct retro_core_option_v2_definition option_defs_es[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_ES,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_ES}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_ES}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_ES},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_ES}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_ES}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_ES, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_ES,
@@ -7305,6 +7348,8 @@ struct retro_core_option_v2_definition option_defs_es[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_ES, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_ES, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -7647,6 +7692,7 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_FA},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_FA}, {NULL, NULL}},
 		"vulkan"},
@@ -7680,7 +7726,7 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_FA,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_FA}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_FA}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_FA},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FA}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FA}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_FA, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_FA,
@@ -7795,6 +7841,8 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_FA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_FA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -8137,6 +8185,7 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_FI},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_FI}, {NULL, NULL}},
 		"vulkan"},
@@ -8170,7 +8219,7 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_FI,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_FI}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_FI}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_FI},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FI}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FI}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_FI, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_FI,
@@ -8285,6 +8334,8 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_FI, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_FI, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -8627,6 +8678,7 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_FR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_FR}, {NULL, NULL}},
 		"vulkan"},
@@ -8660,7 +8712,7 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_FR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_FR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_FR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_FR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FR}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_FR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_FR,
@@ -8775,6 +8827,8 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_FR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_FR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -9117,6 +9171,7 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_GA},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_GA}, {NULL, NULL}},
 		"vulkan"},
@@ -9150,7 +9205,7 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_GA,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_GA}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_GA}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_GA},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_GA}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_GA}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_GA, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_GA,
@@ -9265,6 +9320,8 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_GA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_GA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -9607,6 +9664,7 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_GL},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_GL}, {NULL, NULL}},
 		"vulkan"},
@@ -9640,7 +9698,7 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_GL,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_GL}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_GL}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_GL},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_GL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_GL}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_GL, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_GL,
@@ -9755,6 +9813,8 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_GL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_GL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -10097,6 +10157,7 @@ struct retro_core_option_v2_definition option_defs_he[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_HE},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_HE}, {NULL, NULL}},
 		"vulkan"},
@@ -10130,7 +10191,7 @@ struct retro_core_option_v2_definition option_defs_he[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_HE,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_HE}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_HE}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_HE},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HE}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HE}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_HE, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_HE,
@@ -10245,6 +10306,8 @@ struct retro_core_option_v2_definition option_defs_he[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_HE, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_HE, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -10587,6 +10650,7 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_HR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_HR}, {NULL, NULL}},
 		"vulkan"},
@@ -10620,7 +10684,7 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_HR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_HR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_HR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_HR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HR}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_HR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_HR,
@@ -10735,6 +10799,8 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_HR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_HR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -11077,6 +11143,7 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_HU},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_HU}, {NULL, NULL}},
 		"vulkan"},
@@ -11110,7 +11177,7 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_HU,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_HU}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_HU}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_HU},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HU}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HU}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_HU, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_HU,
@@ -11225,6 +11292,8 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_HU, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_HU, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -11567,6 +11636,7 @@ struct retro_core_option_v2_definition option_defs_id[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_ID},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_ID}, {NULL, NULL}},
 		"vulkan"},
@@ -11600,7 +11670,7 @@ struct retro_core_option_v2_definition option_defs_id[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_ID,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_ID}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_ID}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_ID},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_ID}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_ID}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_ID, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_ID,
@@ -11715,6 +11785,8 @@ struct retro_core_option_v2_definition option_defs_id[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_ID, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_ID, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -12057,6 +12129,7 @@ struct retro_core_option_v2_definition option_defs_it[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_IT},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_IT}, {NULL, NULL}},
 		"vulkan"},
@@ -12090,7 +12163,7 @@ struct retro_core_option_v2_definition option_defs_it[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_IT,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_IT}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_IT}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_IT},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_IT}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_IT}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_IT, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_IT,
@@ -12205,6 +12278,8 @@ struct retro_core_option_v2_definition option_defs_it[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_IT, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_IT, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -12547,6 +12622,7 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_JA},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_JA}, {NULL, NULL}},
 		"vulkan"},
@@ -12580,7 +12656,7 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_JA,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_JA}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_JA}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_JA},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_JA}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_JA}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_JA, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_JA,
@@ -12695,6 +12771,8 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_JA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_JA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -13037,6 +13115,7 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_KO},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_KO}, {NULL, NULL}},
 		"vulkan"},
@@ -13070,7 +13149,7 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_KO,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_KO}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_KO}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_KO},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_KO}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_KO}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_KO, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_KO,
@@ -13185,6 +13264,8 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_KO, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_KO, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -13527,6 +13608,7 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_NL},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_NL}, {NULL, NULL}},
 		"vulkan"},
@@ -13560,7 +13642,7 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_NL,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_NL}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_NL}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_NL},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_NL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_NL}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_NL, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_NL,
@@ -13675,6 +13757,8 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_NL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_NL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -14017,6 +14101,7 @@ struct retro_core_option_v2_definition option_defs_no[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_NO},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_NO}, {NULL, NULL}},
 		"vulkan"},
@@ -14050,7 +14135,7 @@ struct retro_core_option_v2_definition option_defs_no[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_NO,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_NO}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_NO}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_NO},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_NO}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_NO}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_NO, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_NO,
@@ -14165,6 +14250,8 @@ struct retro_core_option_v2_definition option_defs_no[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_NO, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_NO, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -14507,6 +14594,7 @@ struct retro_core_option_v2_definition option_defs_or[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_OR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_OR}, {NULL, NULL}},
 		"vulkan"},
@@ -14540,7 +14628,7 @@ struct retro_core_option_v2_definition option_defs_or[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_OR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_OR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_OR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_OR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_OR}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_OR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_OR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_OR,
@@ -14655,6 +14743,8 @@ struct retro_core_option_v2_definition option_defs_or[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_OR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_OR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -14997,6 +15087,7 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_PL},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_PL}, {NULL, NULL}},
 		"vulkan"},
@@ -15030,7 +15121,7 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_PL,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_PL}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_PL}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_PL},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PL}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_PL, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_PL,
@@ -15145,6 +15236,8 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_PL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_PL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -15487,6 +15580,7 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_PT_BR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_PT_BR}, {NULL, NULL}},
 		"vulkan"},
@@ -15520,7 +15614,7 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_PT_BR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_PT_BR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_PT_BR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_PT_BR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PT_BR}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PT_BR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_PT_BR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_PT_BR,
@@ -15635,6 +15729,8 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_PT_BR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_PT_BR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -15977,6 +16073,7 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_PT_PT},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_PT_PT}, {NULL, NULL}},
 		"vulkan"},
@@ -16010,7 +16107,7 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_PT_PT,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_PT_PT}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_PT_PT}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_PT_PT},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PT_PT}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PT_PT}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_PT_PT, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_PT_PT,
@@ -16125,6 +16222,8 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_PT_PT, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_PT_PT, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -16467,6 +16566,7 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_RU},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_RU}, {NULL, NULL}},
 		"vulkan"},
@@ -16500,7 +16600,7 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_RU,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_RU}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_RU}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_RU},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_RU}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_RU}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_RU, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_RU,
@@ -16615,6 +16715,8 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_RU, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_RU, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -16957,6 +17059,7 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_SK},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_SK}, {NULL, NULL}},
 		"vulkan"},
@@ -16990,7 +17093,7 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_SK,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_SK}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_SK}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_SK},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SK}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SK}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_SK, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_SK,
@@ -17105,6 +17208,8 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_SK, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_SK, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -17447,6 +17552,7 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_SR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_SR}, {NULL, NULL}},
 		"vulkan"},
@@ -17480,7 +17586,7 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_SR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_SR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_SR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_SR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SR}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_SR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_SR,
@@ -17595,6 +17701,8 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_SR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_SR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -17937,6 +18045,7 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_SV},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_SV}, {NULL, NULL}},
 		"vulkan"},
@@ -17970,7 +18079,7 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_SV,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_SV}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_SV}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_SV},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SV}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SV}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_SV, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_SV,
@@ -18085,6 +18194,8 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_SV, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_SV, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -18427,6 +18538,7 @@ struct retro_core_option_v2_definition option_defs_th[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_TH},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_TH}, {NULL, NULL}},
 		"vulkan"},
@@ -18460,7 +18572,7 @@ struct retro_core_option_v2_definition option_defs_th[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_TH,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_TH}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_TH}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_TH},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TH}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TH}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_TH, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_TH,
@@ -18575,6 +18687,8 @@ struct retro_core_option_v2_definition option_defs_th[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_TH, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_TH, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -18917,6 +19031,7 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_TR},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_TR}, {NULL, NULL}},
 		"vulkan"},
@@ -18950,7 +19065,7 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_TR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_TR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_TR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_TR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TR}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_TR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_TR,
@@ -19065,6 +19180,8 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_TR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_TR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -19407,6 +19524,7 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_TT},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_TT}, {NULL, NULL}},
 		"vulkan"},
@@ -19440,7 +19558,7 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_TT,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_TT}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_TT}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_TT},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TT}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TT}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_TT, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_TT,
@@ -19555,6 +19673,8 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_TT, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_TT, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -19897,6 +20017,7 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_UK},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_UK}, {NULL, NULL}},
 		"vulkan"},
@@ -19930,7 +20051,7 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_UK,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_UK}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_UK}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_UK},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_UK}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_UK}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_UK, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_UK,
@@ -20045,6 +20166,8 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_UK, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_UK, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -20387,6 +20510,7 @@ struct retro_core_option_v2_definition option_defs_val[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_VAL},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_VAL}, {NULL, NULL}},
 		"vulkan"},
@@ -20420,7 +20544,7 @@ struct retro_core_option_v2_definition option_defs_val[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_VAL,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_VAL}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_VAL}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_VAL},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_VAL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_VAL}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_VAL, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_VAL,
@@ -20535,6 +20659,8 @@ struct retro_core_option_v2_definition option_defs_val[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_VAL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_VAL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -20877,6 +21003,7 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_VN},
+			{"metal-gl", NULL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_VN}, {NULL, NULL}},
 		"vulkan"},
@@ -20910,7 +21037,7 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_VN,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_VN}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_VN}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_VN},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_VN}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_VN}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_VN, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_VN,
@@ -21025,6 +21152,8 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_VN, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_VN, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
