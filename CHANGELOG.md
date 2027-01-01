@@ -4,6 +4,7 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## December 2026
 
+- On macOS, the core can allocate emulated RAM and mirrored graphics memory in a frontend running under App Sandbox.
 - The experimental Metal renderer for OpenGL alternates between two shared textures. It presents the current frame on each call and checks that OpenGL has finished reading the other texture before Metal reuses it.
 
 - macOS has an experimental Metal renderer option that shares an IOSurface with an OpenGL core frontend. It avoids per-frame CPU readback and keeps the existing Metal option available.
