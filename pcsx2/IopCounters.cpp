@@ -805,7 +805,15 @@ bool SaveStateBase::psxRcntFreeze()
 		return false;
 
 	if (IsLoading())
+	{
+		// The SPU2's own clock comes later in the state (SPU2.bin). Until then it still holds
+		// the time of the running machine, which is ahead when a state from the past is loaded
+		// (runahead loads one every frame): psxRcntUpdate's SPU2async would then see the clock
+		// run backwards by a frame, take it as "way off" and mix 4800 ticks (~0.1 s) of sound,
+		// ~9 ms of work on every load, all of it overwritten by SPU2.bin a moment later.
+		lClocks = psxRegs.cycle;
 		psxRcntUpdate();
+	}
 
 	return true;
 }

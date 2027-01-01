@@ -64,6 +64,10 @@ extern bool SaveState_UnzipFromDisk(const std::string& filename, Error* error);
 // that keep save states in buffers rather than on disk.
 extern bool SaveState_ZipToBuffer(std::unique_ptr<ArchiveEntryList> srclist, std::vector<u8>* out_buffer, Error* error);
 extern bool SaveState_UnzipFromBuffer(const u8* data, size_t size, Error* error);
+extern bool SaveState_SaveRaw(u8* dst, size_t capacity, size_t* written, Error* error);
+extern bool SaveState_IsRaw(const u8* data, size_t size);
+// keep_code: the compiled code stays, only what the state changed is cleared (runahead)
+extern bool SaveState_LoadRaw(const u8* data, size_t size, Error* error, bool keep_code = false);
 
 // --------------------------------------------------------------------------------------
 //  SaveStateBase class

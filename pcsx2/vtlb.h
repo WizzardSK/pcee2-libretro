@@ -231,6 +231,7 @@ enum vtlb_ProtectionMode
 extern vtlb_ProtectionMode mmap_GetRamPageInfo(u32 paddr);
 extern void mmap_MarkCountedRamPage(u32 paddr);
 extern void mmap_ResetBlockTracking();
+extern void mmap_PrepareRamPageOverwrite(uint offset);
 
 // --------------------------------------------------------------------------------------
 //  Goemon game fix

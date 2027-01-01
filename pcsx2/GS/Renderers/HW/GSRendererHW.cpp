@@ -83,7 +83,13 @@ void GSRendererHW::Reset(bool hardware_reset)
 	if (!hardware_reset)
 		g_texture_cache->ReadbackAll();
 
-	g_texture_cache->RemoveAll(true, true, true);
+	// A runahead state load (libretro, #83) keeps the targets and the hash cache: the frames run
+	// ahead drew them, they are not in local memory, and rebuilding them every frame cost both
+	// time and picture. The sources go, as the restored local memory may differ from them.
+	if (hardware_reset && GSRunaheadLoad)
+		g_texture_cache->RemoveAll(true, false, false);
+	else
+		g_texture_cache->RemoveAll(true, true, true);
 
 	GSRenderer::Reset(hardware_reset);
 }

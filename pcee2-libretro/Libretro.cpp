@@ -37,6 +37,7 @@
 #include "common/Console.h"
 #include "common/CrashHandler.h"
 #include "common/Error.h"
+#include "common/Timer.h"
 #include "common/HostSys.h"
 #include "common/FileSystem.h"
 #include "common/Image.h"
@@ -4318,6 +4319,21 @@ size_t retro_serialize_size(void)
 	return SERIALIZE_BUFFER_SIZE;
 }
 
+// How long states take, for runahead (which takes one every frame): one INFO line per 300
+static void LogStateTime(const char* what, Common::Timer::Value start)
+{
+	static double s_total[2];
+	static u32 s_count[2];
+	const int i = what[0] == 'l';
+	s_total[i] += Common::Timer::ConvertValueToMilliseconds(Common::Timer::GetCurrentValue() - start);
+	if (++s_count[i] == 300)
+	{
+		INFO_LOG("state {}: {:.2f} ms on average", what, s_total[i] / s_count[i]);
+		s_total[i] = 0;
+		s_count[i] = 0;
+	}
+}
+
 bool retro_serialize(void* data, size_t size)
 {
 	if (!s_running.load(std::memory_order_acquire) || size < sizeof(SerializeHeader))
@@ -4329,31 +4345,17 @@ bool retro_serialize(void* data, size_t size)
 			if (VMManager::GetState() != VMState::Running && VMManager::GetState() != VMState::Paused)
 				return;
 
+			// a raw state (no zip, no CRC, one copy) straight into the frontend's buffer
+			const Common::Timer::Value start = Common::Timer::GetCurrentValue();
 			Error error;
-			std::unique_ptr<ArchiveEntryList> entries = SaveState_DownloadState(&error);
-			if (!entries)
+			size_t written = 0;
+			if (!SaveState_SaveRaw(static_cast<u8*>(data), size, &written, &error))
 			{
-				ERROR_LOG("retro_serialize: DownloadState failed: {}", error.GetDescription());
+				ERROR_LOG("retro_serialize: {}", error.GetDescription());
 				return;
 			}
-
-			std::vector<u8> buffer;
-			if (!SaveState_ZipToBuffer(std::move(entries), &buffer, &error))
-			{
-				ERROR_LOG("retro_serialize: ZipToBuffer failed: {}", error.GetDescription());
-				return;
-			}
-
-			if (sizeof(SerializeHeader) + buffer.size() > size)
-			{
-				ERROR_LOG("retro_serialize: state too large ({} bytes)", buffer.size());
-				return;
-			}
-
-			SerializeHeader header = {SERIALIZE_MAGIC, 0, buffer.size()};
-			std::memcpy(data, &header, sizeof(header));
-			std::memcpy(static_cast<u8*>(data) + sizeof(header), buffer.data(), buffer.size());
 			result = true;
+			LogStateTime("save", start);
 		},
 		true);
 
@@ -4365,26 +4367,40 @@ bool retro_unserialize(const void* data, size_t size)
 	if (!s_running.load(std::memory_order_acquire) || size < sizeof(SerializeHeader))
 		return false;
 
-	SerializeHeader header;
-	std::memcpy(&header, data, sizeof(header));
-	if (header.magic != SERIALIZE_MAGIC || sizeof(SerializeHeader) + header.zip_size > size)
-		return false;
+	const u8* bytes = static_cast<const u8*>(data);
+	const bool raw = SaveState_IsRaw(bytes, size);
+	// runahead in the same instance: the compiled code stays (PCEE2_KEEP_CODE=0 turns it off)
+	int context = 0;
+	const char* keep_env = std::getenv("PCEE2_KEEP_CODE");
+	const bool keep_code = raw && !(keep_env && keep_env[0] == '0') &&
+		LibretroHost::s_environ_cb && LibretroHost::s_environ_cb(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &context) &&
+		context == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_INSTANCE;
+	// states of earlier builds: a SerializeHeader and an uncompressed zip
+	SerializeHeader header = {};
+	if (!raw)
+	{
+		std::memcpy(&header, data, sizeof(header));
+		if (header.magic != SERIALIZE_MAGIC || sizeof(SerializeHeader) + header.zip_size > size)
+			return false;
+	}
 
 	bool result = false;
 	Host::RunOnCPUThread(
-		[data, &header, &result]() {
+		[bytes, size, raw, keep_code, &header, &result]() {
 			if (VMManager::GetState() != VMState::Running && VMManager::GetState() != VMState::Paused)
 				return;
 
+			const Common::Timer::Value start = Common::Timer::GetCurrentValue();
 			Error error;
-			if (!SaveState_UnzipFromBuffer(
-					static_cast<const u8*>(data) + sizeof(SerializeHeader), header.zip_size, &error))
+			if (raw ? !SaveState_LoadRaw(bytes, size, &error, keep_code) :
+					  !SaveState_UnzipFromBuffer(bytes + sizeof(SerializeHeader), header.zip_size, &error))
 			{
 				ERROR_LOG("retro_unserialize: {}", error.GetDescription());
 				return;
 			}
 
 			result = true;
+			LogStateTime("load", start);
 		},
 		true);
 

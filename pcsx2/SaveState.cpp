@@ -36,6 +36,7 @@
 #include "common/FileSystem.h"
 #include "common/Path.h"
 #include "common/ScopedGuard.h"
+#include "common/Timer.h"
 #include "common/StringUtil.h"
 #include "common/ZipHelpers.h"
 
@@ -48,6 +49,7 @@
 using namespace R5900;
 
 static tlbs s_tlb_backup[std::size(tlb)];
+static bool s_keep_code_load; // a runahead load in progress (SaveState_LoadRaw keep_code)
 
 static void PreLoadPrep()
 {
@@ -67,29 +69,48 @@ static void PreLoadPrep()
 
 static void PostLoadPrep()
 {
+	// time per part, logged every 300 loads (#83)
+	static double s_post_ms[4]; static int s_post_n;
+	Common::Timer post_timer;
+	auto post_mark = [&](int k) { s_post_ms[k] += post_timer.GetTimeMillisecondsAndReset(); };
 	resetCache();
+	post_mark(0);
 //	WriteCP0Status(cpuRegs.CP0.n.Status.val);
 	// The old mappings go first, then the restored ones are applied: done
 	// entry by entry, an old entry overlapping the restored layout unmapped
 	// pages an earlier restored entry had just mapped (a state loaded right at
 	// the start, over the BIOS's layout, came up black). Unchanged entries are
 	// applied again too, as an overlapping old one may have removed their pages.
-	for (int i = 0; i < 48; i++)
+	// A runahead state with the TLB the machine already has (nearly always) maps nothing again.
+	if (!s_keep_code_load || std::memcmp(s_tlb_backup, tlb, sizeof(s_tlb_backup)) != 0)
 	{
-		if (std::memcmp(&s_tlb_backup[i], &tlb[i], sizeof(tlbs)) != 0)
-			UnmapTLB(s_tlb_backup[i], i);
+		for (int i = 0; i < 48; i++)
+		{
+			if (std::memcmp(&s_tlb_backup[i], &tlb[i], sizeof(tlbs)) != 0)
+				UnmapTLB(s_tlb_backup[i], i);
+		}
+		for (int i = 0; i < 48; i++)
+			MapTLB(tlb[i], i);
 	}
-	for (int i = 0; i < 48; i++)
-		MapTLB(tlb[i], i);
 
+	post_mark(1);
 	if (EmuConfig.Gamefixes.GoemonTlbHack) GoemonPreloadTlb();
 	CBreakPoints::SetSkipFirst(BREAKPOINT_EE, 0);
 	CBreakPoints::SetSkipFirst(BREAKPOINT_IOP, 0);
 
 	UpdateVSyncRate(true);
+	post_mark(2);
 
 	if (VMManager::Internal::HasBootedELF())
 		R5900SymbolImporter.OnElfLoadedInMemory();
+	post_mark(3);
+	if (++s_post_n == 300)
+	{
+		INFO_LOG("post load ms: cache {:.2f} tlb {:.2f} vsync {:.2f} symbols {:.2f}",
+			s_post_ms[0] / 300, s_post_ms[1] / 300, s_post_ms[2] / 300, s_post_ms[3] / 300);
+		s_post_n = 0;
+		std::fill(std::begin(s_post_ms), std::end(s_post_ms), 0.0);
+	}
 }
 
 // --------------------------------------------------------------------------------------
@@ -181,8 +202,10 @@ bool SaveStateBase::FreezeInternals(Error* error)
 	if (THREAD_VU1)
 		Console.Warning("MTVU speedhack is enabled, saved states may not be stable");
 
+	Common::Timer vm_timer;
 	if (!vmFreeze())
 		return false;
+	const double s_int_vm_ms = vm_timer.GetTimeMillisecondsAndReset();
 
 	// Second Block - Various CPU Registers and States
 	// -----------------------------------------------
@@ -214,20 +237,31 @@ bool SaveStateBase::FreezeInternals(Error* error)
 	if (!FreezeTag("EE-Subsystems"))
 		return false;
 
-	bool okay = rcntFreeze();
-	okay = okay && memFreeze(error);
-	okay = okay && gsFreeze();
-	okay = okay && vuMicroFreeze();
-	okay = okay && vuJITFreeze();
-	okay = okay && vif0Freeze();
-	okay = okay && vif1Freeze();
-	okay = okay && sifFreeze();
-	okay = okay && ipuFreeze();
-	okay = okay && ipuDmaFreeze();
-	okay = okay && gifFreeze();
-	okay = okay && gifDmaFreeze();
-	okay = okay && sprFreeze();
-	okay = okay && mtvuFreeze();
+	// time per part of a load, logged every 300 loads (#83)
+	static const char* const s_int_names[] = {"vm", "rcnt", "mem", "gs", "vumicro", "vujit", "vif0", "vif1", "sif",
+		"ipu", "ipudma", "gif", "gifdma", "spr", "mtvu", "psxrcnt", "sio", "cdr", "cdvd", "deci2", "inputrec", "handles"};
+	static double s_int_ms[std::size(s_int_names)];
+	static int s_int_n;
+	Common::Timer int_timer;
+	int int_k = 1;
+	auto int_mark = [&]() { if (IsLoading()) s_int_ms[int_k++] += int_timer.GetTimeMillisecondsAndReset(); };
+	if (IsLoading())
+		s_int_ms[0] += s_int_vm_ms;
+
+	bool okay = rcntFreeze(); int_mark();
+	okay = okay && memFreeze(error); int_mark();
+	okay = okay && gsFreeze(); int_mark();
+	okay = okay && vuMicroFreeze(); int_mark();
+	okay = okay && vuJITFreeze(); int_mark();
+	okay = okay && vif0Freeze(); int_mark();
+	okay = okay && vif1Freeze(); int_mark();
+	okay = okay && sifFreeze(); int_mark();
+	okay = okay && ipuFreeze(); int_mark();
+	okay = okay && ipuDmaFreeze(); int_mark();
+	okay = okay && gifFreeze(); int_mark();
+	okay = okay && gifDmaFreeze(); int_mark();
+	okay = okay && sprFreeze(); int_mark();
+	okay = okay && mtvuFreeze(); int_mark();
 	if (!okay)
 		return false;
 
@@ -238,7 +272,7 @@ bool SaveStateBase::FreezeInternals(Error* error)
 
 	FreezeMem(iopMem->Sif, sizeof(iopMem->Sif));		// iop's sif memory (not really needed, but oh well)
 
-	okay = okay && psxRcntFreeze();
+	okay = okay && psxRcntFreeze(); int_mark();
 
 	// TODO: move all the others over to StateWrapper too...
 	if (!okay)
@@ -278,17 +312,31 @@ bool SaveStateBase::FreezeInternals(Error* error)
 		}
 	}
 
-	okay = okay && cdrFreeze();
-	okay = okay && cdvdFreeze();
+	int_mark();
+	okay = okay && cdrFreeze(); int_mark();
+	okay = okay && cdvdFreeze(); int_mark();
 
 	// technically this is HLE BIOS territory, but we don't have enough such stuff
 	// to merit an HLE Bios sub-section... yet.
-	okay = okay && deci2Freeze();
+	okay = okay && deci2Freeze(); int_mark();
 
-	okay = okay && InputRecordingFreeze();
+	okay = okay && InputRecordingFreeze(); int_mark();
 
 	okay = okay && handleFreeze(); //file handles
 
+	if (IsLoading())
+	{
+		s_int_ms[int_k] += int_timer.GetTimeMillisecondsAndReset();
+		if (++s_int_n == 300)
+		{
+			std::string line = "internals ms:";
+			for (size_t k = 0; k < std::size(s_int_names); k++)
+				line += fmt::format(" {} {:.2f}", s_int_names[k], s_int_ms[k] / 300);
+			INFO_LOG("{}", line);
+			s_int_n = 0;
+			std::fill(std::begin(s_int_ms), std::end(s_int_ms), 0.0);
+		}
+	}
 	return okay;
 }
 
@@ -359,10 +407,57 @@ static int SysState_MTGSFreeze(FreezeAction mode, freezeData* fP)
 	return sstate.retval;
 }
 
+// An entry's bytes when a state is loaded: from the zip (state files) or straight from memory
+// (the raw states libretro's serialize writes, SaveState_SaveRaw)
+class StateEntryReader
+{
+public:
+	virtual ~StateEntryReader() = default;
+	// up to size bytes into dst; the count read
+	virtual s64 Read(void* dst, size_t size) = 0;
+	// the rest of the entry
+	virtual std::optional<std::vector<u8>> ReadAll() = 0;
+};
+
+class ZipStateEntryReader final : public StateEntryReader
+{
+public:
+	explicit ZipStateEntryReader(zip_file_t* zf) : m_zf(zf) {}
+	s64 Read(void* dst, size_t size) override { return zip_fread(m_zf, dst, size); }
+	std::optional<std::vector<u8>> ReadAll() override { return ReadBinaryFileInZip(m_zf); }
+
+private:
+	zip_file_t* m_zf;
+};
+
+class MemoryStateEntryReader final : public StateEntryReader
+{
+public:
+	MemoryStateEntryReader(const u8* data, size_t size) : m_data(data), m_size(size) {}
+	s64 Read(void* dst, size_t size) override
+	{
+		const size_t n = std::min(size, m_size - m_pos);
+		std::memcpy(dst, m_data + m_pos, n);
+		m_pos += n;
+		return static_cast<s64>(n);
+	}
+	std::optional<std::vector<u8>> ReadAll() override
+	{
+		std::vector<u8> v(m_data + m_pos, m_data + m_size);
+		m_pos = m_size;
+		return v;
+	}
+
+private:
+	const u8* m_data;
+	size_t m_size;
+	size_t m_pos = 0;
+};
+
 static constexpr SysState_Component SPU2_{ "SPU2", SPU2freeze };
 static constexpr SysState_Component GS{ "GS", SysState_MTGSFreeze };
 
-static bool SysState_ComponentFreezeIn(zip_file_t* zf, SysState_Component comp)
+static bool SysState_ComponentFreezeIn(StateEntryReader* zf, SysState_Component comp)
 {
 	if (!zf)
 		return true;
@@ -371,7 +466,7 @@ static bool SysState_ComponentFreezeIn(zip_file_t* zf, SysState_Component comp)
 	if (comp.freeze(FreezeAction::Size, &fP) != 0)
 		fP.size = 0;
 
-	Console.WriteLn("  Loading %s", comp.name);
+	DevCon.WriteLn("  Loading %s", comp.name);
 
 	std::unique_ptr<u8[]> data;
 	if (fP.size > 0)
@@ -379,7 +474,7 @@ static bool SysState_ComponentFreezeIn(zip_file_t* zf, SysState_Component comp)
 		data = std::make_unique<u8[]>(fP.size);
 		fP.data = data.get();
 
-		if (zip_fread(zf, data.get(), fP.size) != static_cast<zip_int64_t>(fP.size))
+		if (zf->Read(data.get(), fP.size) != static_cast<s64>(fP.size))
 		{
 			Console.Error(fmt::format("* {}: Failed to decompress save data", comp.name));
 			return false;
@@ -410,7 +505,7 @@ static bool SysState_ComponentFreezeOut(SaveStateBase& writer, SysState_Componen
 	const int size = fP.size;
 	writer.PrepBlock(size);
 
-	Console.WriteLn("  Saving %s", comp.name);
+	DevCon.WriteLn("  Saving %s", comp.name);
 
 	fP.data = writer.GetBlockPtr();
 	if (comp.freeze(FreezeAction::Save, &fP) != 0)
@@ -423,13 +518,13 @@ static bool SysState_ComponentFreezeOut(SaveStateBase& writer, SysState_Componen
 	return true;
 }
 
-static bool SysState_ComponentFreezeInNew(zip_file_t* zf, const char* name, bool(*do_state_func)(StateWrapper&))
+static bool SysState_ComponentFreezeInNew(StateEntryReader* zf, const char* name, bool(*do_state_func)(StateWrapper&))
 {
 	// TODO: We could decompress on the fly here for a little bit more speed.
 	std::vector<u8> data;
 	if (zf)
 	{
-		std::optional<std::vector<u8>> optdata(ReadBinaryFileInZip(zf));
+		std::optional<std::vector<u8>> optdata(zf->ReadAll());
 		if (optdata.has_value())
 			data = std::move(optdata.value());
 	}
@@ -471,9 +566,11 @@ public:
 	virtual ~BaseSavestateEntry() = default;
 
 	virtual const char* GetFilename() const = 0;
-	virtual bool FreezeIn(zip_file_t* zf) const = 0;
+	virtual bool FreezeIn(StateEntryReader* zf) const = 0;
 	virtual bool FreezeOut(SaveStateBase& writer) const = 0;
 	virtual bool IsRequired() const = 0;
+	// a plain block of memory the raw state copies straight from (false: FreezeOut writes it)
+	virtual bool RawSource(const u8** ptr, u32* size) const { return false; }
 };
 
 class MemorySavestateEntry : public BaseSavestateEntry
@@ -483,19 +580,25 @@ protected:
 	virtual ~MemorySavestateEntry() = default;
 
 public:
-	virtual bool FreezeIn(zip_file_t* zf) const;
+	virtual bool FreezeIn(StateEntryReader* zf) const;
 	virtual bool FreezeOut(SaveStateBase& writer) const;
 	virtual bool IsRequired() const { return true; }
+	bool RawSource(const u8** ptr, u32* size) const override
+	{
+		*ptr = GetDataPtr();
+		*size = GetDataSize();
+		return true;
+	}
 
 protected:
 	virtual u8* GetDataPtr() const = 0;
 	virtual u32 GetDataSize() const = 0;
 };
 
-bool MemorySavestateEntry::FreezeIn(zip_file_t* zf) const
+bool MemorySavestateEntry::FreezeIn(StateEntryReader* zf) const
 {
 	const u32 expectedSize = GetDataSize();
-	const s64 bytesRead = zip_fread(zf, GetDataPtr(), expectedSize);
+	const s64 bytesRead = zf->Read(GetDataPtr(), expectedSize);
 	if (bytesRead != static_cast<s64>(expectedSize))
 	{
 		Console.WriteLn(Color_Yellow, " '%s' is incomplete (expected 0x%x bytes, loading only 0x%x bytes)",
@@ -529,7 +632,7 @@ public:
 	u8* GetDataPtr() const override { return eeMem->Main; }
 	uint GetDataSize() const override { return Ps2MemSize::ExposedRam; }
 
-	virtual bool FreezeIn(zip_file_t* zf) const override
+	virtual bool FreezeIn(StateEntryReader* zf) const override
 	{
 		return MemorySavestateEntry::FreezeIn(zf);
 	}
@@ -555,7 +658,7 @@ public:
 class ArcadeMemorySavestateEntry : public MemorySavestateEntry
 {
 public:
-	bool FreezeIn(zip_file_t* zf) const override
+	bool FreezeIn(StateEntryReader* zf) const override
 	{
 		if (!zf || !g_ArcadeMode || !GetDataPtr())
 			return true;
@@ -566,6 +669,16 @@ public:
 		if (!g_ArcadeMode || !GetDataPtr())
 			return writer.IsOkay();
 		return MemorySavestateEntry::FreezeOut(writer);
+	}
+	bool RawSource(const u8** ptr, u32* size) const override
+	{
+		if (!g_ArcadeMode || !GetDataPtr())
+		{
+			*ptr = nullptr;
+			*size = 0;
+			return true;
+		}
+		return MemorySavestateEntry::RawSource(ptr, size);
 	}
 	bool IsRequired() const override { return false; }
 };
@@ -671,7 +784,7 @@ public:
 	~SavestateEntry_SPU2() override = default;
 
 	const char* GetFilename() const override { return "SPU2.bin"; }
-	bool FreezeIn(zip_file_t* zf) const override { return SysState_ComponentFreezeIn(zf, SPU2_); }
+	bool FreezeIn(StateEntryReader* zf) const override { return SysState_ComponentFreezeIn(zf, SPU2_); }
 	bool FreezeOut(SaveStateBase& writer) const override { return SysState_ComponentFreezeOut(writer, SPU2_); }
 	bool IsRequired() const override { return true; }
 };
@@ -682,7 +795,7 @@ public:
 	~SavestateEntry_USB() override = default;
 
 	const char* GetFilename() const override { return "USB.bin"; }
-	bool FreezeIn(zip_file_t* zf) const override { return SysState_ComponentFreezeInNew(zf, "USB", &USB::DoState); }
+	bool FreezeIn(StateEntryReader* zf) const override { return SysState_ComponentFreezeInNew(zf, "USB", &USB::DoState); }
 	bool FreezeOut(SaveStateBase& writer) const override { return SysState_ComponentFreezeOutNew(writer, "USB", 16 * 1024, &USB::DoState); }
 	bool IsRequired() const override { return false; }
 };
@@ -693,7 +806,7 @@ public:
 	~SavestateEntry_PAD() override = default;
 
 	const char* GetFilename() const override { return "PAD.bin"; }
-	bool FreezeIn(zip_file_t* zf) const override { return SysState_ComponentFreezeInNew(zf, "PAD", &Pad::Freeze); }
+	bool FreezeIn(StateEntryReader* zf) const override { return SysState_ComponentFreezeInNew(zf, "PAD", &Pad::Freeze); }
 	bool FreezeOut(SaveStateBase& writer) const override { return SysState_ComponentFreezeOutNew(writer, "PAD", 16 * 1024, &Pad::Freeze); }
 	bool IsRequired() const override { return true; }
 };
@@ -704,7 +817,7 @@ public:
 	~SavestateEntry_GS() = default;
 
 	const char* GetFilename() const { return "GS.bin"; }
-	bool FreezeIn(zip_file_t* zf) const { return SysState_ComponentFreezeIn(zf, GS); }
+	bool FreezeIn(StateEntryReader* zf) const { return SysState_ComponentFreezeIn(zf, GS); }
 	bool FreezeOut(SaveStateBase& writer) const { return SysState_ComponentFreezeOut(writer, GS); }
 	bool IsRequired() const { return true; }
 };
@@ -714,14 +827,14 @@ class SaveStateEntry_Achievements final : public BaseSavestateEntry
 	~SaveStateEntry_Achievements() override = default;
 
 	const char* GetFilename() const override { return "Achievements.bin"; }
-	bool FreezeIn(zip_file_t* zf) const override
+	bool FreezeIn(StateEntryReader* zf) const override
 	{
 		if (!Achievements::IsActive())
 			return true;
 
 		std::optional<std::vector<u8>> data;
 		if (zf)
-			data = ReadBinaryFileInZip(zf);
+			data = zf->ReadAll();
 
 		if (data.has_value())
 			Achievements::LoadState(data.value());
@@ -1362,7 +1475,8 @@ static bool SaveState_UnzipFromZipObject(const std::string& filename, zip_t* zfp
 		}
 
 		auto zff = zip_fopen_index_managed(zfp, entryIndices[i], 0);
-		if (!zff || !SavestateEntries[i]->FreezeIn(zff.get()))
+		ZipStateEntryReader reader(zff.get());
+		if (!zff || !SavestateEntries[i]->FreezeIn(&reader))
 		{
 			Error::SetString(error, fmt::format("Save state corruption in {}.", SavestateEntries[i]->GetFilename()));
 			VMManager::Reset();
@@ -1406,4 +1520,306 @@ void SaveState_ReportSaveErrorOSD(const std::string& message, std::optional<s32>
 
 	Host::AddIconOSDMessage("SaveState", ICON_FA_TRIANGLE_EXCLAMATION,
 		full_message, Host::OSD_WARNING_DURATION);
+}
+
+// --------------------------------------------------------------------------------------
+//  Raw states (libretro's retro_serialize)
+// --------------------------------------------------------------------------------------
+// The same entries as a state file, laid out one after the other with no zip around them:
+// no CRC over the state, no zip directory, one copy into the caller's buffer. Runahead takes a
+// state every frame, so this is the format retro_serialize writes. Layout: RawStateHeader, then
+// per entry a RawStateEntry, its name and its data.
+static constexpr u32 RAW_STATE_MAGIC = 0x57523250; // 'P2RW'
+
+struct RawStateHeader
+{
+	u32 magic;
+	u32 version; // g_SaveVersion
+	u32 count;
+	u32 reserved;
+};
+
+struct RawStateEntry
+{
+	u32 name_len;
+	u32 reserved;
+	u64 size;
+};
+
+// reused between states: allocating and zeroing 64 MB for each one took longer than the copy
+static std::vector<u8> s_raw_state_buffer;
+
+bool SaveState_SaveRaw(u8* dst, size_t capacity, size_t* written, Error* error)
+{
+	if (s_raw_state_buffer.size() < 1024 * 1024 * 64)
+		s_raw_state_buffer.resize(1024 * 1024 * 64);
+
+	memSavingState saveme(s_raw_state_buffer);
+	struct Part { const char* name; size_t index, size; const u8* direct; };
+	std::vector<Part> parts;
+	parts.reserve(std::size(SavestateEntries) + 1);
+
+	const size_t internals_start = saveme.GetCurrentPos();
+	if (!saveme.FreezeBios() || !saveme.FreezeInternals(error))
+	{
+		if (error && !error->IsValid())
+			Error::SetString(error, "FreezeInternals() failed");
+		return false;
+	}
+	parts.push_back({EntryFilename_InternalStructures, internals_start, saveme.GetCurrentPos() - internals_start, nullptr});
+
+	for (const std::unique_ptr<BaseSavestateEntry>& entry : SavestateEntries)
+	{
+		// memory blocks go straight into the frontend's buffer below, not through ours first
+		const u8* direct;
+		u32 direct_size;
+		if (entry->RawSource(&direct, &direct_size))
+		{
+			parts.push_back({entry->GetFilename(), 0, direct ? direct_size : 0, direct});
+			continue;
+		}
+		const size_t start = saveme.GetCurrentPos();
+		if (!entry->FreezeOut(saveme))
+		{
+			Error::SetString(error, fmt::format("FreezeOut() failed for {}.", entry->GetFilename()));
+			return false;
+		}
+		parts.push_back({entry->GetFilename(), start, saveme.GetCurrentPos() - start, nullptr});
+	}
+
+	size_t total = sizeof(RawStateHeader);
+	for (const Part& p : parts)
+		total += sizeof(RawStateEntry) + std::strlen(p.name) + p.size;
+	if (total > capacity)
+	{
+		Error::SetString(error, fmt::format("The state needs {} bytes, {} are given.", total, capacity));
+		return false;
+	}
+
+	const RawStateHeader header = {RAW_STATE_MAGIC, g_SaveVersion, static_cast<u32>(parts.size()), 0};
+	u8* out = dst;
+	std::memcpy(out, &header, sizeof(header));
+	out += sizeof(header);
+	for (const Part& p : parts)
+	{
+		const RawStateEntry e = {static_cast<u32>(std::strlen(p.name)), 0, p.size};
+		std::memcpy(out, &e, sizeof(e));
+		out += sizeof(e);
+		std::memcpy(out, p.name, e.name_len);
+		out += e.name_len;
+		std::memcpy(out, p.direct ? p.direct : s_raw_state_buffer.data() + p.index, p.size);
+		out += p.size;
+	}
+	*written = total;
+	return true;
+}
+
+bool SaveState_IsRaw(const u8* data, size_t size)
+{
+	u32 magic;
+	if (size < sizeof(RawStateHeader))
+		return false;
+	std::memcpy(&magic, data, sizeof(magic));
+	return magic == RAW_STATE_MAGIC;
+}
+
+// where a raw load spends its time: one INFO line per 300 loads (for runahead, #83)
+namespace
+{
+	struct RawLoadProfile
+	{
+		static constexpr u32 SLOTS = 3 + std::size(SavestateEntries);
+		double total[SLOTS] = {};
+		u32 count = 0;
+		Common::Timer::Value last = 0;
+		void Start() { last = Common::Timer::GetCurrentValue(); }
+		void Mark(u32 slot)
+		{
+			const Common::Timer::Value now = Common::Timer::GetCurrentValue();
+			total[slot] += Common::Timer::ConvertValueToMilliseconds(now - last);
+			last = now;
+		}
+		void Done()
+		{
+			if (++count < 300)
+				return;
+			std::string line = fmt::format("raw load ms: prep {:.2f} internals {:.2f}", total[0] / count, total[1] / count);
+			for (u32 i = 0; i < std::size(SavestateEntries); i++)
+				line += fmt::format(" {} {:.2f}", SavestateEntries[i]->GetFilename(), total[2 + i] / count);
+			line += fmt::format(" post {:.2f}", total[SLOTS - 1] / count);
+			INFO_LOG("{}", line);
+			*this = RawLoadProfile();
+		}
+	};
+	RawLoadProfile s_raw_load_profile;
+}
+
+// Runahead loads keep the compiled code: memory that holds code is written page by page, and only
+// pages whose contents differ are written, their code cleared first.
+static void LoadEeRamKeepingCode(const u8* src, size_t size)
+{
+	size = std::min<size_t>(size, Ps2MemSize::ExposedRam);
+	for (size_t off = 0; off < size; off += __pagesize)
+	{
+		const size_t n = std::min<size_t>(__pagesize, size - off);
+		if (std::memcmp(eeMem->Main + off, src + off, n) == 0)
+			continue;
+		mmap_PrepareRamPageOverwrite(static_cast<uint>(off));
+		std::memcpy(eeMem->Main + off, src + off, n);
+	}
+}
+
+static void LoadIopRamKeepingCode(const u8* src, size_t size)
+{
+	size = std::min<size_t>(size, Ps2MemSize::ExposedIopRam);
+	for (size_t off = 0; off < size; off += __pagesize)
+	{
+		const size_t n = std::min<size_t>(__pagesize, size - off);
+		if (std::memcmp(iopMem->Main + off, src + off, n) == 0)
+			continue;
+		std::memcpy(iopMem->Main + off, src + off, n);
+		psxCpu->Clear(static_cast<u32>(off), static_cast<u32>(n / 4));
+	}
+}
+
+static void LoadVuMicroKeepingCode(int vu, const u8* src, size_t size)
+{
+	u8* micro = vuRegs[vu].Micro;
+	const size_t cap = vu ? VU1_PROGSIZE : VU0_PROGSIZE;
+	size = std::min(size, cap);
+	if (std::memcmp(micro, src, size) == 0)
+		return;
+	std::memcpy(micro, src, size);
+	(vu ? CpuVU1 : CpuVU0)->Clear(0, static_cast<u32>(cap));
+}
+
+bool SaveState_LoadRaw(const u8* data, size_t size, Error* error, bool keep_code)
+{
+	RawStateHeader header;
+	if (size < sizeof(header))
+		return false;
+	std::memcpy(&header, data, sizeof(header));
+	if (header.magic != RAW_STATE_MAGIC)
+	{
+		Error::SetString(error, "Not a raw state.");
+		return false;
+	}
+	if (header.version > g_SaveVersion || (header.version >> 16) != (g_SaveVersion >> 16))
+	{
+		Error::SetString(error, fmt::format("The state is of savestate version {:x}, this core reads {:x}.",
+			header.version, g_SaveVersion));
+		return false;
+	}
+
+	// find every part before anything is overwritten: a cut-off state leaves the machine as it is
+	struct Part { const u8* data; size_t size; };
+	std::optional<Part> internals;
+	std::optional<Part> parts[std::size(SavestateEntries)];
+	size_t pos = sizeof(header);
+	for (u32 n = 0; n < header.count; n++)
+	{
+		RawStateEntry e;
+		if (size - pos < sizeof(e))
+			break;
+		std::memcpy(&e, data + pos, sizeof(e));
+		pos += sizeof(e);
+		if (size - pos < e.name_len || size - pos - e.name_len < e.size)
+		{
+			Error::SetString(error, "The state is cut off.");
+			return false;
+		}
+		const std::string_view name(reinterpret_cast<const char*>(data + pos), e.name_len);
+		pos += e.name_len;
+		const Part part = {data + pos, static_cast<size_t>(e.size)};
+		pos += e.size;
+		if (name == EntryFilename_InternalStructures)
+			internals = part;
+		for (u32 i = 0; i < std::size(SavestateEntries); i++)
+			if (name == SavestateEntries[i]->GetFilename())
+				parts[i] = part;
+	}
+	if (!internals.has_value())
+	{
+		Error::SetString(error, "The state has no internal structures.");
+		return false;
+	}
+	for (u32 i = 0; i < std::size(SavestateEntries); i++)
+	{
+		if (!parts[i].has_value() && SavestateEntries[i]->IsRequired())
+		{
+			Error::SetString(error, fmt::format("The state has no {}.", SavestateEntries[i]->GetFilename()));
+			return false;
+		}
+	}
+
+	RawLoadProfile& prof = s_raw_load_profile;
+	prof.Start();
+	if (keep_code)
+	{
+		// PreLoadPrep without throwing away the compiled code and the page tracking
+		if (THREAD_VU1)
+			vu1Thread.WaitVU();
+		MTGS::WaitGS(false);
+		std::memcpy(s_tlb_backup, tlb, sizeof(s_tlb_backup));
+	}
+	else
+		PreLoadPrep();
+	prof.Mark(0);
+
+	{
+		const std::vector<u8> buffer(internals->data, internals->data + internals->size);
+		memLoadingState state(buffer);
+		if (!state.FreezeBios() || !state.FreezeInternals(error))
+		{
+			if (error && !error->IsValid())
+				Error::SetString(error, "Save state corruption in internal structures.");
+			VMManager::Reset();
+			return false;
+		}
+	}
+	prof.Mark(1);
+
+	GSRunaheadLoad = keep_code;
+	struct GSRunaheadReset { ~GSRunaheadReset() { GSRunaheadLoad = false; } } gs_runahead_reset;
+	for (u32 i = 0; i < std::size(SavestateEntries); ++i)
+	{
+		if (!parts[i].has_value())
+		{
+			SavestateEntries[i]->FreezeIn(nullptr);
+			prof.Mark(2 + i);
+			continue;
+		}
+		if (keep_code)
+		{
+			const std::string_view name = SavestateEntries[i]->GetFilename();
+			const int which = name == "eeMemory.bin" ? 0 : name == "iopMemory.bin" ? 1 :
+							  name == "vu0MicroMem.bin" ? 2 : name == "vu1MicroMem.bin" ? 3 : -1;
+			if (which >= 0)
+			{
+				if (which == 0)
+					LoadEeRamKeepingCode(parts[i]->data, parts[i]->size);
+				else if (which == 1)
+					LoadIopRamKeepingCode(parts[i]->data, parts[i]->size);
+				else
+					LoadVuMicroKeepingCode(which - 2, parts[i]->data, parts[i]->size);
+				prof.Mark(2 + i);
+				continue;
+			}
+		}
+		MemoryStateEntryReader reader(parts[i]->data, parts[i]->size);
+		if (!SavestateEntries[i]->FreezeIn(&reader))
+		{
+			Error::SetString(error, fmt::format("Save state corruption in {}.", SavestateEntries[i]->GetFilename()));
+			VMManager::Reset();
+			return false;
+		}
+		prof.Mark(2 + i);
+	}
+
+	s_keep_code_load = keep_code;
+	PostLoadPrep();
+	s_keep_code_load = false;
+	prof.Mark(RawLoadProfile::SLOTS - 1);
+	prof.Done();
+	return true;
 }
