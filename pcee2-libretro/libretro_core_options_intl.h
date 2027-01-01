@@ -65,6 +65,7 @@ extern "C" {
 #define OPTION_VAL_PARALLEL_GS_AR NULL
 #define OPTION_VAL_OPENGL_AR NULL
 #define OPTION_VAL_METAL_AR NULL
+#define OPTION_VAL_METAL_GL_AR NULL
 #define OPTION_VAL_SOFTWARE_AR NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_AR NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_AR NULL
@@ -95,11 +96,15 @@ extern "C" {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_AR NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_AR NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_AR NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_AR NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_AR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_AR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_AR NULL
 #define OPTION_VAL_ACCURATE_AR NULL
 #define OPTION_VAL_UNSYNCHRONIZED_AR NULL
 #define OPTION_VAL_DISABLED_AR NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_AR NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_AR NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_AR NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_AR NULL
 #define OPTION_VAL_MINIMUM_AR NULL
@@ -208,6 +213,10 @@ extern "C" {
 #define OPTION_VAL_15_AR NULL
 #define OPTION_VAL_20_AR NULL
 #define OPTION_VAL_30_AR NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_AR NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_AR NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_AR "الافتراضي"
+#define OPTION_VAL_CONTENT_AR NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_AR NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_AR NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_AR NULL
@@ -297,7 +306,7 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_AR},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_AR},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_AR}, {NULL, NULL}},
 		"vulkan"},
@@ -331,7 +340,8 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_AR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_AR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_AR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_AR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_AR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_AR}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_AR}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_AR},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_AR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_AR,
@@ -339,6 +349,9 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_AR}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_AR},
 			{"disabled", OPTION_VAL_DISABLED_AR}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_AR, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_AR,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_AR, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_AR, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_AR}, {"basic", OPTION_VAL_BASIC_AR}, {"medium", OPTION_VAL_MEDIUM_AR}, {"high", OPTION_VAL_HIGH_AR},
@@ -445,9 +458,10 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_AR}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_AR}, {"10", OPTION_VAL_10_AR}, {"15", OPTION_VAL_15_AR}, {"20", OPTION_VAL_20_AR}, {"30", OPTION_VAL_30_AR},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_AR, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_AR,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_AR}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_AR}, {"content", OPTION_VAL_CONTENT_AR}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_AR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_AR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -558,6 +572,7 @@ struct retro_core_options_v2 options_ar = {
 #define OPTION_VAL_PARALLEL_GS_AST NULL
 #define OPTION_VAL_OPENGL_AST NULL
 #define OPTION_VAL_METAL_AST NULL
+#define OPTION_VAL_METAL_GL_AST NULL
 #define OPTION_VAL_SOFTWARE_AST NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_AST NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_AST NULL
@@ -588,11 +603,15 @@ struct retro_core_options_v2 options_ar = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_AST NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_AST NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_AST NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_AST NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_AST NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_AST NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_AST NULL
 #define OPTION_VAL_ACCURATE_AST NULL
 #define OPTION_VAL_UNSYNCHRONIZED_AST NULL
 #define OPTION_VAL_DISABLED_AST NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_AST NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_AST NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_AST NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_AST NULL
 #define OPTION_VAL_MINIMUM_AST NULL
@@ -701,6 +720,10 @@ struct retro_core_options_v2 options_ar = {
 #define OPTION_VAL_15_AST NULL
 #define OPTION_VAL_20_AST NULL
 #define OPTION_VAL_30_AST NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_AST NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_AST NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_AST NULL
+#define OPTION_VAL_CONTENT_AST NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_AST NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_AST NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_AST NULL
@@ -790,7 +813,7 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_AST},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_AST},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_AST}, {NULL, NULL}},
 		"vulkan"},
@@ -824,7 +847,8 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_AST,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_AST}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_AST}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_AST},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_AST}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_AST}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_AST}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_AST},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_AST, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_AST,
@@ -832,6 +856,9 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_AST}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_AST},
 			{"disabled", OPTION_VAL_DISABLED_AST}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_AST, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_AST,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_AST, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_AST, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_AST}, {"basic", OPTION_VAL_BASIC_AST}, {"medium", OPTION_VAL_MEDIUM_AST}, {"high", OPTION_VAL_HIGH_AST},
@@ -938,9 +965,10 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_AST}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_AST}, {"10", OPTION_VAL_10_AST}, {"15", OPTION_VAL_15_AST}, {"20", OPTION_VAL_20_AST}, {"30", OPTION_VAL_30_AST},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_AST, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_AST,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_AST}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_AST}, {"content", OPTION_VAL_CONTENT_AST}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_AST, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_AST, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -1035,7 +1063,7 @@ struct retro_core_options_v2 options_ast = {
 #define CATEGORY_PATCHES_INFO_0_BE NULL
 #define CATEGORY_PERFORMANCE_LABEL_BE "Прадукцыйнасць"
 #define CATEGORY_PERFORMANCE_INFO_0_BE NULL
-#define CATEGORY_AUDIO_LABEL_BE "Аўдыя"
+#define CATEGORY_AUDIO_LABEL_BE "Аўдыё"
 #define CATEGORY_AUDIO_INFO_0_BE NULL
 #define CATEGORY_DEBUG_LABEL_BE NULL
 #define CATEGORY_DEBUG_INFO_0_BE NULL
@@ -1051,6 +1079,7 @@ struct retro_core_options_v2 options_ast = {
 #define OPTION_VAL_PARALLEL_GS_BE NULL
 #define OPTION_VAL_OPENGL_BE NULL
 #define OPTION_VAL_METAL_BE NULL
+#define OPTION_VAL_METAL_GL_BE NULL
 #define OPTION_VAL_SOFTWARE_BE "Праграмнае забеспячэнне"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_BE NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_BE NULL
@@ -1081,11 +1110,15 @@ struct retro_core_options_v2 options_ast = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_BE NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_BE NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_BE NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_BE NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_BE NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_BE NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_BE NULL
 #define OPTION_VAL_ACCURATE_BE NULL
 #define OPTION_VAL_UNSYNCHRONIZED_BE NULL
 #define OPTION_VAL_DISABLED_BE NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_BE NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_BE NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_BE NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_BE NULL
 #define OPTION_VAL_MINIMUM_BE NULL
@@ -1186,7 +1219,7 @@ struct retro_core_options_v2 options_ast = {
 #define OPTION_VAL_115_BE "115 %"
 #define OPTION_VAL_133_BE NULL
 #define OPTION_VAL_150_PCSX2_AXIS_SCALE_BE "150 %"
-#define PCSX2_AXIS_DEADZONE_LABEL_BE "Мёртвая зона аналагавага ўвода"
+#define PCSX2_AXIS_DEADZONE_LABEL_BE "Мёртвая зона аналягавага ўводу"
 #define PCSX2_AXIS_DEADZONE_INFO_0_BE NULL
 #define OPTION_VAL_0_PCSX2_AXIS_DEADZONE_BE NULL
 #define OPTION_VAL_5_PCSX2_AXIS_DEADZONE_BE NULL
@@ -1194,6 +1227,10 @@ struct retro_core_options_v2 options_ast = {
 #define OPTION_VAL_15_BE "15 %"
 #define OPTION_VAL_20_BE "20 %"
 #define OPTION_VAL_30_BE "30 %"
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_BE NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_BE NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_BE "Прадвызначана"
+#define OPTION_VAL_CONTENT_BE NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_BE NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_BE NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_BE NULL
@@ -1283,7 +1320,7 @@ struct retro_core_option_v2_definition option_defs_be[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_BE},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_BE},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_BE}, {NULL, NULL}},
 		"vulkan"},
@@ -1317,7 +1354,8 @@ struct retro_core_option_v2_definition option_defs_be[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_BE,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_BE}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_BE}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_BE},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_BE}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_BE}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_BE}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_BE},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_BE, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_BE,
@@ -1325,6 +1363,9 @@ struct retro_core_option_v2_definition option_defs_be[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_BE}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_BE},
 			{"disabled", OPTION_VAL_DISABLED_BE}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_BE, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_BE,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_BE, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_BE, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_BE}, {"basic", OPTION_VAL_BASIC_BE}, {"medium", OPTION_VAL_MEDIUM_BE}, {"high", OPTION_VAL_HIGH_BE},
@@ -1431,9 +1472,10 @@ struct retro_core_option_v2_definition option_defs_be[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_BE}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_BE}, {"10", OPTION_VAL_10_BE}, {"15", OPTION_VAL_15_BE}, {"20", OPTION_VAL_20_BE}, {"30", OPTION_VAL_30_BE},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_BE, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_BE,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_BE}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_BE}, {"content", OPTION_VAL_CONTENT_BE}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_BE, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_BE, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -1544,6 +1586,7 @@ struct retro_core_options_v2 options_be = {
 #define OPTION_VAL_PARALLEL_GS_BG NULL
 #define OPTION_VAL_OPENGL_BG NULL
 #define OPTION_VAL_METAL_BG NULL
+#define OPTION_VAL_METAL_GL_BG NULL
 #define OPTION_VAL_SOFTWARE_BG NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_BG NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_BG NULL
@@ -1574,11 +1617,15 @@ struct retro_core_options_v2 options_be = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_BG NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_BG NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_BG NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_BG NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_BG NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_BG NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_BG NULL
 #define OPTION_VAL_ACCURATE_BG NULL
 #define OPTION_VAL_UNSYNCHRONIZED_BG NULL
 #define OPTION_VAL_DISABLED_BG NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_BG NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_BG NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_BG NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_BG NULL
 #define OPTION_VAL_MINIMUM_BG NULL
@@ -1687,6 +1734,10 @@ struct retro_core_options_v2 options_be = {
 #define OPTION_VAL_15_BG NULL
 #define OPTION_VAL_20_BG NULL
 #define OPTION_VAL_30_BG NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_BG NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_BG NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_BG NULL
+#define OPTION_VAL_CONTENT_BG NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_BG NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_BG NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_BG NULL
@@ -1776,7 +1827,7 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_BG},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_BG},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_BG}, {NULL, NULL}},
 		"vulkan"},
@@ -1810,7 +1861,8 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_BG,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_BG}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_BG}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_BG},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_BG}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_BG}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_BG}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_BG},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_BG, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_BG,
@@ -1818,6 +1870,9 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_BG}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_BG},
 			{"disabled", OPTION_VAL_DISABLED_BG}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_BG, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_BG,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_BG, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_BG, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_BG}, {"basic", OPTION_VAL_BASIC_BG}, {"medium", OPTION_VAL_MEDIUM_BG}, {"high", OPTION_VAL_HIGH_BG},
@@ -1924,9 +1979,10 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_BG}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_BG}, {"10", OPTION_VAL_10_BG}, {"15", OPTION_VAL_15_BG}, {"20", OPTION_VAL_20_BG}, {"30", OPTION_VAL_30_BG},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_BG, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_BG,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_BG}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_BG}, {"content", OPTION_VAL_CONTENT_BG}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_BG, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_BG, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -2037,6 +2093,7 @@ struct retro_core_options_v2 options_bg = {
 #define OPTION_VAL_PARALLEL_GS_CA "paraLLEI-GS (Vulkan)"
 #define OPTION_VAL_OPENGL_CA "OpenGL (Maquinari)"
 #define OPTION_VAL_METAL_CA "Metal (Maquinari, copiat al frontend)"
+#define OPTION_VAL_METAL_GL_CA NULL
 #define OPTION_VAL_SOFTWARE_CA "Programari"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_CA "paraLLEI-GS Supermostreig"
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_CA "Només per a paraLLEl-GS. Antialiàsing per supermostreig (super-sampled anti-aliasing): a diferència de l'escalat, el contingut 3D manté la mateixa resolució que el contingut 2D que hi ha a sobre. Una sortida (scanout) d'alta resolució 2x requereix, com a mínim, un mostreig ordenat 4x; una sortida 4x en requereix un de 16x; i l'alçada completa del camp en requereix un de 32x. S'aplica en temps real."
@@ -2067,11 +2124,15 @@ struct retro_core_options_v2 options_bg = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CA "2x Natiu (1280x960)"
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CA "3x Natiu (1920x1440)"
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CA "4x Natiu (2560x1920)"
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_CA NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_CA NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_CA "Mode de descàrrega de maquinari"
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_CA "Com es gestionen les lectures GPU->CPU quan un joc llegeix dades renderitzades (boira de calor de GT3, modes fotogràfics...). Precisió atura tot el pipeline a les GPU de mosaics; No sincronitzada retorna dades obsoletes sense aturar-se (gran acceleració, pot causar errors en aquests efectes); Desactivada les omet."
 #define OPTION_VAL_ACCURATE_CA "Acurat (per defecte)"
 #define OPTION_VAL_UNSYNCHRONIZED_CA "Desincronitzat (Ràpid)"
 #define OPTION_VAL_DISABLED_CA "Desactivat (més ràpid)"
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_CA "Renderització de sprites per CPU (Experimental)"
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_CA "Renderitza sprites i triangles petits i opacs elegibles a la CPU (llindar d'amplada objectiu de 128 píxels). Pot millorar el rendiment, alentir el renderitzat o causar diferències gràfiques. Les correccions manuals de maquinari i les correccions de sprites de la CPU de GameDB tenen prioritat. No l'utilitza el programari, el mode paraLLEl-GS o arcade. Reinicieu el contingut per aplicar-lo."
 #define PCSX2_BLENDING_ACCURACY_LABEL_CA "Precisió de la mescla"
 #define PCSX2_BLENDING_ACCURACY_INFO_0_CA "Valors alts emulen millor els efectes de plegament de PS2 en la targeta gràfica."
 #define OPTION_VAL_MINIMUM_CA "Mínim"
@@ -2180,6 +2241,10 @@ struct retro_core_options_v2 options_bg = {
 #define OPTION_VAL_15_CA NULL
 #define OPTION_VAL_20_CA NULL
 #define OPTION_VAL_30_CA NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_CA NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_CA NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_CA "Per defecte"
+#define OPTION_VAL_CONTENT_CA NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_CA "Correcció de pantalles panoràmiques"
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_CA "Activa els pedaços integrats per a pantalla panoràmica 16:9 quan estiguin disponibles. És millor aplicar-los abans de començar una partida."
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_CA "Correccions desentrellaçades"
@@ -2269,7 +2334,7 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CA},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_CA},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CA}, {NULL, NULL}},
 		"vulkan"},
@@ -2303,7 +2368,8 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_CA,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_CA}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CA}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CA},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CA}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CA}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_CA}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_CA},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_CA, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_CA,
@@ -2311,6 +2377,9 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_CA}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_CA},
 			{"disabled", OPTION_VAL_DISABLED_CA}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_CA, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_CA,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_CA, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_CA, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_CA}, {"basic", OPTION_VAL_BASIC_CA}, {"medium", OPTION_VAL_MEDIUM_CA}, {"high", OPTION_VAL_HIGH_CA},
@@ -2417,9 +2486,10 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_CA}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_CA}, {"10", OPTION_VAL_10_CA}, {"15", OPTION_VAL_15_CA}, {"20", OPTION_VAL_20_CA}, {"30", OPTION_VAL_30_CA},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_CA, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_CA,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_CA}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_CA}, {"content", OPTION_VAL_CONTENT_CA}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -2530,6 +2600,7 @@ struct retro_core_options_v2 options_ca = {
 #define OPTION_VAL_PARALLEL_GS_CHS NULL
 #define OPTION_VAL_OPENGL_CHS NULL
 #define OPTION_VAL_METAL_CHS "Metal (硬件渲染，已同步至前端)"
+#define OPTION_VAL_METAL_GL_CHS NULL
 #define OPTION_VAL_SOFTWARE_CHS "软件"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_CHS "paraLLEl-GS 超采样"
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_CHS "仅限 paraLLEl-GS。超采样抗锯齿：与分辨率放大不同，3D 画面保持与叠加在其之上的 2D 画面相同的分辨率。2 倍高分辨率扫描输出至少需要 4 倍有序采样；4 倍扫描输出需要 16 倍有序采样；完整场高则需要 32 倍有序采样。即时生效。"
@@ -2560,11 +2631,15 @@ struct retro_core_options_v2 options_ca = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CHS "2倍原生 (1280x960)"
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CHS "3倍原生 (1920x1440)"
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CHS "4倍原生 (2560x1920)"
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_CHS NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_CHS NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_CHS "硬件数据回读模式"
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_CHS "处理游戏读取已渲染画面数据（如《GT赛车3》热浪效果、拍照模式等）时的 GPU->CPU 数据回读方式。“精确 (Accurate)”会在贴图渲染型 GPU 上暂停整个渲染管线；“不同步 (Unsynchronized)”不暂停管线直接返回旧数据（大幅提速，但可能使对应特效异常）；“禁用 (Disabled)”则直接跳过回读。"
 #define OPTION_VAL_ACCURATE_CHS "精确（默认）"
 #define OPTION_VAL_UNSYNCHRONIZED_CHS "不同步（快速）"
 #define OPTION_VAL_DISABLED_CHS "禁用（最快）"
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_CHS NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_CHS NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_CHS "混合精度"
 #define PCSX2_BLENDING_ACCURACY_INFO_0_CHS "精度级别越高，能更准确地模拟 PS2 的图像混合特效，但会增加 GPU 消耗。"
 #define OPTION_VAL_MINIMUM_CHS "最低 (Minimum)"
@@ -2673,6 +2748,10 @@ struct retro_core_options_v2 options_ca = {
 #define OPTION_VAL_15_CHS NULL
 #define OPTION_VAL_20_CHS NULL
 #define OPTION_VAL_30_CHS NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_CHS NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_CHS NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_CHS "默认"
+#define OPTION_VAL_CONTENT_CHS NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_CHS "宽屏补丁"
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_CHS "开启内置的 16:9 宽屏补丁（若游戏支持）。最好在启动游戏前开启。"
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_CHS "去隔行补丁"
@@ -2762,7 +2841,7 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CHS},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_CHS},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CHS}, {NULL, NULL}},
 		"vulkan"},
@@ -2796,7 +2875,8 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_CHS,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_CHS}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CHS}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CHS},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CHS}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CHS}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_CHS}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_CHS},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_CHS, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_CHS,
@@ -2804,6 +2884,9 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_CHS}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_CHS},
 			{"disabled", OPTION_VAL_DISABLED_CHS}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_CHS, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_CHS,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_CHS, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_CHS, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_CHS}, {"basic", OPTION_VAL_BASIC_CHS}, {"medium", OPTION_VAL_MEDIUM_CHS}, {"high", OPTION_VAL_HIGH_CHS},
@@ -2910,9 +2993,10 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_CHS}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_CHS}, {"10", OPTION_VAL_10_CHS}, {"15", OPTION_VAL_15_CHS}, {"20", OPTION_VAL_20_CHS}, {"30", OPTION_VAL_30_CHS},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_CHS, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_CHS,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_CHS}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_CHS}, {"content", OPTION_VAL_CONTENT_CHS}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CHS, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CHS, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -3023,6 +3107,7 @@ struct retro_core_options_v2 options_chs = {
 #define OPTION_VAL_PARALLEL_GS_CHT NULL
 #define OPTION_VAL_OPENGL_CHT NULL
 #define OPTION_VAL_METAL_CHT NULL
+#define OPTION_VAL_METAL_GL_CHT NULL
 #define OPTION_VAL_SOFTWARE_CHT "軟體渲染"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_CHT NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_CHT NULL
@@ -3053,16 +3138,20 @@ struct retro_core_options_v2 options_chs = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CHT NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CHT NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CHT NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_CHT NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_CHT NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_CHT NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_CHT NULL
 #define OPTION_VAL_ACCURATE_CHT NULL
 #define OPTION_VAL_UNSYNCHRONIZED_CHT NULL
 #define OPTION_VAL_DISABLED_CHT NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_CHT NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_CHT NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_CHT NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_CHT NULL
 #define OPTION_VAL_MINIMUM_CHT NULL
 #define OPTION_VAL_BASIC_CHT NULL
-#define OPTION_VAL_MEDIUM_CHT "中速"
+#define OPTION_VAL_MEDIUM_CHT "中畫質影片檔 (MKV格式)"
 #define OPTION_VAL_HIGH_CHT "高"
 #define OPTION_VAL_FULL_CHT NULL
 #define OPTION_VAL_MAXIMUM_CHT NULL
@@ -3166,6 +3255,10 @@ struct retro_core_options_v2 options_chs = {
 #define OPTION_VAL_15_CHT NULL
 #define OPTION_VAL_20_CHT NULL
 #define OPTION_VAL_30_CHT NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_CHT NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_CHT NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_CHT "預設"
+#define OPTION_VAL_CONTENT_CHT NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_CHT NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_CHT NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_CHT NULL
@@ -3255,7 +3348,7 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CHT},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_CHT},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CHT}, {NULL, NULL}},
 		"vulkan"},
@@ -3289,7 +3382,8 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_CHT,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_CHT}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CHT}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CHT},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CHT}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CHT}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_CHT}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_CHT},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_CHT, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_CHT,
@@ -3297,6 +3391,9 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_CHT}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_CHT},
 			{"disabled", OPTION_VAL_DISABLED_CHT}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_CHT, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_CHT,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_CHT, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_CHT, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_CHT}, {"basic", OPTION_VAL_BASIC_CHT}, {"medium", OPTION_VAL_MEDIUM_CHT}, {"high", OPTION_VAL_HIGH_CHT},
@@ -3403,9 +3500,10 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_CHT}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_CHT}, {"10", OPTION_VAL_10_CHT}, {"15", OPTION_VAL_15_CHT}, {"20", OPTION_VAL_20_CHT}, {"30", OPTION_VAL_30_CHT},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_CHT, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_CHT,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_CHT}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_CHT}, {"content", OPTION_VAL_CONTENT_CHT}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CHT, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CHT, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -3516,6 +3614,7 @@ struct retro_core_options_v2 options_cht = {
 #define OPTION_VAL_PARALLEL_GS_CS NULL
 #define OPTION_VAL_OPENGL_CS NULL
 #define OPTION_VAL_METAL_CS NULL
+#define OPTION_VAL_METAL_GL_CS NULL
 #define OPTION_VAL_SOFTWARE_CS NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_CS NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_CS NULL
@@ -3546,11 +3645,15 @@ struct retro_core_options_v2 options_cht = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CS NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CS NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CS NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_CS NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_CS NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_CS NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_CS NULL
 #define OPTION_VAL_ACCURATE_CS NULL
 #define OPTION_VAL_UNSYNCHRONIZED_CS NULL
 #define OPTION_VAL_DISABLED_CS NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_CS NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_CS NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_CS NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_CS NULL
 #define OPTION_VAL_MINIMUM_CS NULL
@@ -3659,6 +3762,10 @@ struct retro_core_options_v2 options_cht = {
 #define OPTION_VAL_15_CS NULL
 #define OPTION_VAL_20_CS NULL
 #define OPTION_VAL_30_CS NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_CS NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_CS NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_CS "Výchozí"
+#define OPTION_VAL_CONTENT_CS NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_CS NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_CS NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_CS NULL
@@ -3748,7 +3855,7 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CS},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_CS},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CS}, {NULL, NULL}},
 		"vulkan"},
@@ -3782,7 +3889,8 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_CS,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_CS}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CS}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CS},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CS}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CS}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_CS}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_CS},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_CS, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_CS,
@@ -3790,6 +3898,9 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_CS}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_CS},
 			{"disabled", OPTION_VAL_DISABLED_CS}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_CS, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_CS,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_CS, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_CS, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_CS}, {"basic", OPTION_VAL_BASIC_CS}, {"medium", OPTION_VAL_MEDIUM_CS}, {"high", OPTION_VAL_HIGH_CS},
@@ -3896,9 +4007,10 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_CS}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_CS}, {"10", OPTION_VAL_10_CS}, {"15", OPTION_VAL_15_CS}, {"20", OPTION_VAL_20_CS}, {"30", OPTION_VAL_30_CS},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_CS, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_CS,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_CS}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_CS}, {"content", OPTION_VAL_CONTENT_CS}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CS, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CS, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -4009,6 +4121,7 @@ struct retro_core_options_v2 options_cs = {
 #define OPTION_VAL_PARALLEL_GS_CY NULL
 #define OPTION_VAL_OPENGL_CY NULL
 #define OPTION_VAL_METAL_CY NULL
+#define OPTION_VAL_METAL_GL_CY NULL
 #define OPTION_VAL_SOFTWARE_CY NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_CY NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_CY NULL
@@ -4039,11 +4152,15 @@ struct retro_core_options_v2 options_cs = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CY NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CY NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CY NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_CY NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_CY NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_CY NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_CY NULL
 #define OPTION_VAL_ACCURATE_CY NULL
 #define OPTION_VAL_UNSYNCHRONIZED_CY NULL
 #define OPTION_VAL_DISABLED_CY NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_CY NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_CY NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_CY NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_CY NULL
 #define OPTION_VAL_MINIMUM_CY NULL
@@ -4152,6 +4269,10 @@ struct retro_core_options_v2 options_cs = {
 #define OPTION_VAL_15_CY NULL
 #define OPTION_VAL_20_CY NULL
 #define OPTION_VAL_30_CY NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_CY NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_CY NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_CY NULL
+#define OPTION_VAL_CONTENT_CY NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_CY NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_CY NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_CY NULL
@@ -4241,7 +4362,7 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_CY},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_CY},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_CY}, {NULL, NULL}},
 		"vulkan"},
@@ -4275,7 +4396,8 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_CY,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_CY}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_CY}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_CY},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CY}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_CY}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_CY}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_CY},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_CY, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_CY,
@@ -4283,6 +4405,9 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_CY}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_CY},
 			{"disabled", OPTION_VAL_DISABLED_CY}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_CY, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_CY,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_CY, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_CY, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_CY}, {"basic", OPTION_VAL_BASIC_CY}, {"medium", OPTION_VAL_MEDIUM_CY}, {"high", OPTION_VAL_HIGH_CY},
@@ -4389,9 +4514,10 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_CY}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_CY}, {"10", OPTION_VAL_10_CY}, {"15", OPTION_VAL_15_CY}, {"20", OPTION_VAL_20_CY}, {"30", OPTION_VAL_30_CY},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_CY, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_CY,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_CY}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_CY}, {"content", OPTION_VAL_CONTENT_CY}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CY, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CY, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -4502,6 +4628,7 @@ struct retro_core_options_v2 options_cy = {
 #define OPTION_VAL_PARALLEL_GS_DA NULL
 #define OPTION_VAL_OPENGL_DA NULL
 #define OPTION_VAL_METAL_DA NULL
+#define OPTION_VAL_METAL_GL_DA NULL
 #define OPTION_VAL_SOFTWARE_DA NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_DA NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_DA NULL
@@ -4532,11 +4659,15 @@ struct retro_core_options_v2 options_cy = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_DA NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_DA NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_DA NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_DA NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_DA NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_DA NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_DA NULL
 #define OPTION_VAL_ACCURATE_DA NULL
 #define OPTION_VAL_UNSYNCHRONIZED_DA NULL
 #define OPTION_VAL_DISABLED_DA NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_DA NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_DA NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_DA NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_DA NULL
 #define OPTION_VAL_MINIMUM_DA NULL
@@ -4645,6 +4776,10 @@ struct retro_core_options_v2 options_cy = {
 #define OPTION_VAL_15_DA NULL
 #define OPTION_VAL_20_DA NULL
 #define OPTION_VAL_30_DA NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_DA NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_DA NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_DA NULL
+#define OPTION_VAL_CONTENT_DA NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_DA NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_DA NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_DA NULL
@@ -4734,7 +4869,7 @@ struct retro_core_option_v2_definition option_defs_da[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_DA},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_DA},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_DA}, {NULL, NULL}},
 		"vulkan"},
@@ -4768,7 +4903,8 @@ struct retro_core_option_v2_definition option_defs_da[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_DA,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_DA}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_DA}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_DA},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_DA}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_DA}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_DA}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_DA},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_DA, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_DA,
@@ -4776,6 +4912,9 @@ struct retro_core_option_v2_definition option_defs_da[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_DA}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_DA},
 			{"disabled", OPTION_VAL_DISABLED_DA}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_DA, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_DA,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_DA, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_DA, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_DA}, {"basic", OPTION_VAL_BASIC_DA}, {"medium", OPTION_VAL_MEDIUM_DA}, {"high", OPTION_VAL_HIGH_DA},
@@ -4882,9 +5021,10 @@ struct retro_core_option_v2_definition option_defs_da[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_DA}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_DA}, {"10", OPTION_VAL_10_DA}, {"15", OPTION_VAL_15_DA}, {"20", OPTION_VAL_20_DA}, {"30", OPTION_VAL_30_DA},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_DA, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_DA,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_DA}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_DA}, {"content", OPTION_VAL_CONTENT_DA}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_DA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_DA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -4995,6 +5135,7 @@ struct retro_core_options_v2 options_da = {
 #define OPTION_VAL_PARALLEL_GS_DE NULL
 #define OPTION_VAL_OPENGL_DE NULL
 #define OPTION_VAL_METAL_DE "Metal (Hardware, ins Frontend kopiert)"
+#define OPTION_VAL_METAL_GL_DE NULL
 #define OPTION_VAL_SOFTWARE_DE NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_DE "paraLLEl-GS-Supersampling"
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_DE "Nur paraLLEl-GS. Supersampling-Antialiasing: Anders als beim Hochskalieren behält 3D dieselbe Auflösung wie das darüberliegende 2D. Für einen hochauflösenden 2×-Scanout sind mindestens 4× erforderlich; für einen 4×-Scanout 16×; für die volle Bildfeldhöhe 32×. Wird sofort angewendet."
@@ -5025,11 +5166,15 @@ struct retro_core_options_v2 options_da = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_DE "2× Nativ (1280 × 960)"
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_DE "3× Nativ (1920 × 1440)"
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_DE "4× Nativ (2560 × 1920)"
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_DE NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_DE NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_DE "Hardware-Download-Modus"
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_DE "Legt fest, wie Rückübertragungen von der GPU zur CPU behandelt werden, wenn ein Spiel gerenderte Daten wieder einliest (z. B. bei der Hitzeflimmerdarstellung in GT3 oder in Fotomodi). „Präzise“ hält bei Tiler-GPUs die gesamte Rendering-Pipeline an. „Nicht synchronisiert“ gibt veraltete Daten zurück, ohne die Pipeline anzuhalten, was die Leistung deutlich steigert, bei diesen Effekten jedoch Darstellungsfehler verursachen kann. „Deaktiviert“ überspringt diese Rückübertragungen."
 #define OPTION_VAL_ACCURATE_DE "Präzise (Standard)"
 #define OPTION_VAL_UNSYNCHRONIZED_DE "Nicht synchronisiert (schnell)"
 #define OPTION_VAL_DISABLED_DE "Deaktiviert (Am schnellsten)"
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_DE NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_DE NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_DE "Blending-Genauigkeit"
 #define PCSX2_BLENDING_ACCURACY_INFO_0_DE "Höhere Stufen emulieren mehr Blending-Effekte der PS2 korrekt, belasten dafür aber die GPU stärker."
 #define OPTION_VAL_MINIMUM_DE NULL
@@ -5138,6 +5283,10 @@ struct retro_core_options_v2 options_da = {
 #define OPTION_VAL_15_DE "15 %"
 #define OPTION_VAL_20_DE "20 %"
 #define OPTION_VAL_30_DE "30 %"
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_DE NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_DE NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_DE "Standard"
+#define OPTION_VAL_CONTENT_DE NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_DE "Breitbild-Patches"
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_DE "Aktiviert integrierte 16:9-Breitbild-Patches, sofern verfügbar. Die Einstellung sollte vor dem Spielstart vorgenommen werden."
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_DE "Patches gegen Interlacing"
@@ -5227,7 +5376,7 @@ struct retro_core_option_v2_definition option_defs_de[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_DE},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_DE},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_DE}, {NULL, NULL}},
 		"vulkan"},
@@ -5261,7 +5410,8 @@ struct retro_core_option_v2_definition option_defs_de[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_DE,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_DE}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_DE}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_DE},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_DE}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_DE}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_DE}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_DE},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_DE, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_DE,
@@ -5269,6 +5419,9 @@ struct retro_core_option_v2_definition option_defs_de[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_DE}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_DE},
 			{"disabled", OPTION_VAL_DISABLED_DE}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_DE, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_DE,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_DE, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_DE, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_DE}, {"basic", OPTION_VAL_BASIC_DE}, {"medium", OPTION_VAL_MEDIUM_DE}, {"high", OPTION_VAL_HIGH_DE},
@@ -5375,9 +5528,10 @@ struct retro_core_option_v2_definition option_defs_de[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_DE}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_DE}, {"10", OPTION_VAL_10_DE}, {"15", OPTION_VAL_15_DE}, {"20", OPTION_VAL_20_DE}, {"30", OPTION_VAL_30_DE},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_DE, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_DE,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_DE}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_DE}, {"content", OPTION_VAL_CONTENT_DE}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_DE, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_DE, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -5488,6 +5642,7 @@ struct retro_core_options_v2 options_de = {
 #define OPTION_VAL_PARALLEL_GS_EL NULL
 #define OPTION_VAL_OPENGL_EL NULL
 #define OPTION_VAL_METAL_EL NULL
+#define OPTION_VAL_METAL_GL_EL NULL
 #define OPTION_VAL_SOFTWARE_EL NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_EL NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_EL NULL
@@ -5518,11 +5673,15 @@ struct retro_core_options_v2 options_de = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_EL NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_EL NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EL NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_EL NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_EL NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_EL NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_EL NULL
 #define OPTION_VAL_ACCURATE_EL NULL
 #define OPTION_VAL_UNSYNCHRONIZED_EL NULL
 #define OPTION_VAL_DISABLED_EL NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_EL NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_EL NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_EL NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_EL NULL
 #define OPTION_VAL_MINIMUM_EL NULL
@@ -5631,6 +5790,10 @@ struct retro_core_options_v2 options_de = {
 #define OPTION_VAL_15_EL NULL
 #define OPTION_VAL_20_EL NULL
 #define OPTION_VAL_30_EL NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_EL NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_EL NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_EL "Προκαθορισμένο"
+#define OPTION_VAL_CONTENT_EL NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_EL NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_EL NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_EL NULL
@@ -5720,7 +5883,7 @@ struct retro_core_option_v2_definition option_defs_el[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_EL},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_EL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_EL}, {NULL, NULL}},
 		"vulkan"},
@@ -5754,7 +5917,8 @@ struct retro_core_option_v2_definition option_defs_el[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_EL,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_EL}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_EL}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_EL},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EL}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EL}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_EL}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_EL},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_EL, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_EL,
@@ -5762,6 +5926,9 @@ struct retro_core_option_v2_definition option_defs_el[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_EL}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_EL},
 			{"disabled", OPTION_VAL_DISABLED_EL}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_EL, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_EL,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_EL, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_EL, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_EL}, {"basic", OPTION_VAL_BASIC_EL}, {"medium", OPTION_VAL_MEDIUM_EL}, {"high", OPTION_VAL_HIGH_EL},
@@ -5868,9 +6035,10 @@ struct retro_core_option_v2_definition option_defs_el[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_EL}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_EL}, {"10", OPTION_VAL_10_EL}, {"15", OPTION_VAL_15_EL}, {"20", OPTION_VAL_20_EL}, {"30", OPTION_VAL_30_EL},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_EL, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_EL,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_EL}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_EL}, {"content", OPTION_VAL_CONTENT_EL}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_EL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_EL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -5981,6 +6149,7 @@ struct retro_core_options_v2 options_el = {
 #define OPTION_VAL_PARALLEL_GS_EN NULL
 #define OPTION_VAL_OPENGL_EN NULL
 #define OPTION_VAL_METAL_EN NULL
+#define OPTION_VAL_METAL_GL_EN NULL
 #define OPTION_VAL_SOFTWARE_EN NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_EN NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_EN NULL
@@ -6011,11 +6180,15 @@ struct retro_core_options_v2 options_el = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_EN NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_EN NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EN NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_EN NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_EN NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_EN NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_EN NULL
 #define OPTION_VAL_ACCURATE_EN NULL
 #define OPTION_VAL_UNSYNCHRONIZED_EN NULL
 #define OPTION_VAL_DISABLED_EN NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_EN NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_EN NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_EN NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_EN NULL
 #define OPTION_VAL_MINIMUM_EN NULL
@@ -6124,6 +6297,10 @@ struct retro_core_options_v2 options_el = {
 #define OPTION_VAL_15_EN NULL
 #define OPTION_VAL_20_EN NULL
 #define OPTION_VAL_30_EN NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_EN NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_EN NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_EN NULL
+#define OPTION_VAL_CONTENT_EN NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_EN NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_EN NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_EN NULL
@@ -6213,7 +6390,7 @@ struct retro_core_option_v2_definition option_defs_en[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_EN},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_EN},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_EN}, {NULL, NULL}},
 		"vulkan"},
@@ -6247,7 +6424,8 @@ struct retro_core_option_v2_definition option_defs_en[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_EN,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_EN}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_EN}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_EN},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EN}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EN}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_EN}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_EN},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_EN, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_EN,
@@ -6255,6 +6433,9 @@ struct retro_core_option_v2_definition option_defs_en[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_EN}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_EN},
 			{"disabled", OPTION_VAL_DISABLED_EN}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_EN, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_EN,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_EN, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_EN, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_EN}, {"basic", OPTION_VAL_BASIC_EN}, {"medium", OPTION_VAL_MEDIUM_EN}, {"high", OPTION_VAL_HIGH_EN},
@@ -6361,9 +6542,10 @@ struct retro_core_option_v2_definition option_defs_en[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_EN}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_EN}, {"10", OPTION_VAL_10_EN}, {"15", OPTION_VAL_15_EN}, {"20", OPTION_VAL_20_EN}, {"30", OPTION_VAL_30_EN},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_EN, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_EN,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_EN}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_EN}, {"content", OPTION_VAL_CONTENT_EN}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_EN, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_EN, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -6474,6 +6656,7 @@ struct retro_core_options_v2 options_en = {
 #define OPTION_VAL_PARALLEL_GS_EO NULL
 #define OPTION_VAL_OPENGL_EO NULL
 #define OPTION_VAL_METAL_EO NULL
+#define OPTION_VAL_METAL_GL_EO NULL
 #define OPTION_VAL_SOFTWARE_EO "Programara"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_EO NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_EO NULL
@@ -6504,16 +6687,20 @@ struct retro_core_options_v2 options_en = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_EO NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_EO NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EO NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_EO NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_EO NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_EO NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_EO NULL
 #define OPTION_VAL_ACCURATE_EO NULL
 #define OPTION_VAL_UNSYNCHRONIZED_EO NULL
 #define OPTION_VAL_DISABLED_EO NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_EO NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_EO NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_EO NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_EO NULL
 #define OPTION_VAL_MINIMUM_EO NULL
 #define OPTION_VAL_BASIC_EO NULL
-#define OPTION_VAL_MEDIUM_EO "Mezrapida"
+#define OPTION_VAL_MEDIUM_EO "Mezalta"
 #define OPTION_VAL_HIGH_EO "Alta"
 #define OPTION_VAL_FULL_EO NULL
 #define OPTION_VAL_MAXIMUM_EO NULL
@@ -6617,6 +6804,10 @@ struct retro_core_options_v2 options_en = {
 #define OPTION_VAL_15_EO NULL
 #define OPTION_VAL_20_EO NULL
 #define OPTION_VAL_30_EO NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_EO NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_EO NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_EO "Defaŭlta"
+#define OPTION_VAL_CONTENT_EO NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_EO NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_EO NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_EO NULL
@@ -6706,7 +6897,7 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_EO},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_EO},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_EO}, {NULL, NULL}},
 		"vulkan"},
@@ -6740,7 +6931,8 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_EO,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_EO}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_EO}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_EO},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EO}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_EO}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_EO}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_EO},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_EO, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_EO,
@@ -6748,6 +6940,9 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_EO}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_EO},
 			{"disabled", OPTION_VAL_DISABLED_EO}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_EO, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_EO,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_EO, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_EO, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_EO}, {"basic", OPTION_VAL_BASIC_EO}, {"medium", OPTION_VAL_MEDIUM_EO}, {"high", OPTION_VAL_HIGH_EO},
@@ -6854,9 +7049,10 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_EO}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_EO}, {"10", OPTION_VAL_10_EO}, {"15", OPTION_VAL_15_EO}, {"20", OPTION_VAL_20_EO}, {"30", OPTION_VAL_30_EO},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_EO, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_EO,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_EO}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_EO}, {"content", OPTION_VAL_CONTENT_EO}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_EO, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_EO, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -6967,6 +7163,7 @@ struct retro_core_options_v2 options_eo = {
 #define OPTION_VAL_PARALLEL_GS_ES NULL
 #define OPTION_VAL_OPENGL_ES NULL
 #define OPTION_VAL_METAL_ES "Metal (Hardware, copiado al front-end)"
+#define OPTION_VAL_METAL_GL_ES NULL
 #define OPTION_VAL_SOFTWARE_ES NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_ES "Supermuestreo de paraLLEl-GS"
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_ES "Solo para paraLLEl-GS. Suavizado de bordes por supermuestreo, a diferencia de los reescalados, los gráficos 3D conservarán la misma resolución que los gráficos 2D que haya superpuestos. Para el doble de resolución se necesita mínimo × 4 ordenado, para el cuádruple se necesita × 16 ordenado; para toda la altura del campo se necesita × 32 ordenado. Esta opción se aplicará al instante."
@@ -6997,11 +7194,15 @@ struct retro_core_options_v2 options_eo = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_ES "Nativa × 2 (1280 × 960)"
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_ES "Nativa × 3 (1920 × 1440)"
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_ES "Nativa × 4 (2560 × 1920)"
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_ES NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_ES NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_ES "Modo de descarga de hardware"
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_ES "Indica cómo se gestiona el cotejado de la GPU a la CPU cuando un juego vuelve a leer datos ya renderizados (la neblina por el calor en GT3, los modos Foto...). Preciso retendrá toda la canalización en GPU más antiguas, Asíncrono devolverá datos obsoletos sin retener nada (aumentará mucho la velocidad, esos efectos podrían mostrarse mal). Desactivado omite estos datos."
 #define OPTION_VAL_ACCURATE_ES "Preciso (predeterminado)"
 #define OPTION_VAL_UNSYNCHRONIZED_ES "Asíncrono (rápido)"
 #define OPTION_VAL_DISABLED_ES "Desactivado (lo más rápido)"
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_ES NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_ES NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_ES "Precisión de mezcla"
 #define PCSX2_BLENDING_ACCURACY_INFO_0_ES "Una precisión más elevada emulará con mayor fidelidad los efectos de mezcla de PS2, aumentando el uso de la GPU."
 #define OPTION_VAL_MINIMUM_ES "Valor mínimo"
@@ -7110,6 +7311,10 @@ struct retro_core_options_v2 options_eo = {
 #define OPTION_VAL_15_ES "15 %"
 #define OPTION_VAL_20_ES "20 %"
 #define OPTION_VAL_30_ES "30 %"
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_ES NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_ES NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_ES "Predeterminado"
+#define OPTION_VAL_CONTENT_ES NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_ES "Parches para pantallas panorámicas"
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_ES "Activa los parches integrados para pantallas panorámicas a 16:9 si están disponibles. Es mejor aplicar esta opción antes de ejecutar un juego."
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_ES "Parches para desactivar el entrelazado"
@@ -7199,7 +7404,7 @@ struct retro_core_option_v2_definition option_defs_es[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_ES},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_ES},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_ES}, {NULL, NULL}},
 		"vulkan"},
@@ -7233,7 +7438,8 @@ struct retro_core_option_v2_definition option_defs_es[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_ES,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_ES}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_ES}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_ES},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_ES}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_ES}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_ES}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_ES},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_ES, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_ES,
@@ -7241,6 +7447,9 @@ struct retro_core_option_v2_definition option_defs_es[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_ES}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_ES},
 			{"disabled", OPTION_VAL_DISABLED_ES}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_ES, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_ES,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_ES, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_ES, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_ES}, {"basic", OPTION_VAL_BASIC_ES}, {"medium", OPTION_VAL_MEDIUM_ES}, {"high", OPTION_VAL_HIGH_ES},
@@ -7347,9 +7556,10 @@ struct retro_core_option_v2_definition option_defs_es[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_ES}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_ES}, {"10", OPTION_VAL_10_ES}, {"15", OPTION_VAL_15_ES}, {"20", OPTION_VAL_20_ES}, {"30", OPTION_VAL_30_ES},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_ES, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_ES,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_ES}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_ES}, {"content", OPTION_VAL_CONTENT_ES}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_ES, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_ES, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -7460,6 +7670,7 @@ struct retro_core_options_v2 options_es = {
 #define OPTION_VAL_PARALLEL_GS_FA NULL
 #define OPTION_VAL_OPENGL_FA NULL
 #define OPTION_VAL_METAL_FA NULL
+#define OPTION_VAL_METAL_GL_FA NULL
 #define OPTION_VAL_SOFTWARE_FA NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_FA NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_FA NULL
@@ -7490,11 +7701,15 @@ struct retro_core_options_v2 options_es = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_FA NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_FA NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FA NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_FA NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_FA NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_FA NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_FA NULL
 #define OPTION_VAL_ACCURATE_FA NULL
 #define OPTION_VAL_UNSYNCHRONIZED_FA NULL
 #define OPTION_VAL_DISABLED_FA NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_FA NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_FA NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_FA NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_FA NULL
 #define OPTION_VAL_MINIMUM_FA NULL
@@ -7603,6 +7818,10 @@ struct retro_core_options_v2 options_es = {
 #define OPTION_VAL_15_FA NULL
 #define OPTION_VAL_20_FA NULL
 #define OPTION_VAL_30_FA NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_FA NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_FA NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_FA NULL
+#define OPTION_VAL_CONTENT_FA NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_FA NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_FA NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_FA NULL
@@ -7692,7 +7911,7 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_FA},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_FA},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_FA}, {NULL, NULL}},
 		"vulkan"},
@@ -7726,7 +7945,8 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_FA,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_FA}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_FA}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_FA},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FA}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FA}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_FA}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_FA},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_FA, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_FA,
@@ -7734,6 +7954,9 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_FA}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_FA},
 			{"disabled", OPTION_VAL_DISABLED_FA}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_FA, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_FA,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_FA, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_FA, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_FA}, {"basic", OPTION_VAL_BASIC_FA}, {"medium", OPTION_VAL_MEDIUM_FA}, {"high", OPTION_VAL_HIGH_FA},
@@ -7840,9 +8063,10 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_FA}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_FA}, {"10", OPTION_VAL_10_FA}, {"15", OPTION_VAL_15_FA}, {"20", OPTION_VAL_20_FA}, {"30", OPTION_VAL_30_FA},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_FA, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_FA,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_FA}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_FA}, {"content", OPTION_VAL_CONTENT_FA}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_FA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_FA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -7953,6 +8177,7 @@ struct retro_core_options_v2 options_fa = {
 #define OPTION_VAL_PARALLEL_GS_FI NULL
 #define OPTION_VAL_OPENGL_FI NULL
 #define OPTION_VAL_METAL_FI NULL
+#define OPTION_VAL_METAL_GL_FI NULL
 #define OPTION_VAL_SOFTWARE_FI "Ohjelmisto"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_FI NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_FI NULL
@@ -7983,16 +8208,20 @@ struct retro_core_options_v2 options_fa = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_FI NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_FI NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FI NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_FI NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_FI NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_FI NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_FI NULL
 #define OPTION_VAL_ACCURATE_FI NULL
 #define OPTION_VAL_UNSYNCHRONIZED_FI NULL
 #define OPTION_VAL_DISABLED_FI NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_FI NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_FI NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_FI NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_FI NULL
 #define OPTION_VAL_MINIMUM_FI NULL
 #define OPTION_VAL_BASIC_FI NULL
-#define OPTION_VAL_MEDIUM_FI NULL
+#define OPTION_VAL_MEDIUM_FI "Keskitaso"
 #define OPTION_VAL_HIGH_FI "Korkea"
 #define OPTION_VAL_FULL_FI NULL
 #define OPTION_VAL_MAXIMUM_FI NULL
@@ -8096,6 +8325,10 @@ struct retro_core_options_v2 options_fa = {
 #define OPTION_VAL_15_FI "15 %"
 #define OPTION_VAL_20_FI "20 %"
 #define OPTION_VAL_30_FI "30 %"
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_FI NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_FI NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_FI "Oletus"
+#define OPTION_VAL_CONTENT_FI NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_FI NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_FI NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_FI NULL
@@ -8185,7 +8418,7 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_FI},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_FI},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_FI}, {NULL, NULL}},
 		"vulkan"},
@@ -8219,7 +8452,8 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_FI,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_FI}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_FI}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_FI},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FI}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FI}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_FI}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_FI},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_FI, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_FI,
@@ -8227,6 +8461,9 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_FI}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_FI},
 			{"disabled", OPTION_VAL_DISABLED_FI}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_FI, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_FI,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_FI, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_FI, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_FI}, {"basic", OPTION_VAL_BASIC_FI}, {"medium", OPTION_VAL_MEDIUM_FI}, {"high", OPTION_VAL_HIGH_FI},
@@ -8333,9 +8570,10 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_FI}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_FI}, {"10", OPTION_VAL_10_FI}, {"15", OPTION_VAL_15_FI}, {"20", OPTION_VAL_20_FI}, {"30", OPTION_VAL_30_FI},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_FI, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_FI,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_FI}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_FI}, {"content", OPTION_VAL_CONTENT_FI}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_FI, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_FI, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -8446,6 +8684,7 @@ struct retro_core_options_v2 options_fi = {
 #define OPTION_VAL_PARALLEL_GS_FR NULL
 #define OPTION_VAL_OPENGL_FR "OpenGL (matériel)"
 #define OPTION_VAL_METAL_FR NULL
+#define OPTION_VAL_METAL_GL_FR NULL
 #define OPTION_VAL_SOFTWARE_FR "Logiciel"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_FR NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_FR NULL
@@ -8476,11 +8715,15 @@ struct retro_core_options_v2 options_fi = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_FR NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_FR NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FR NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_FR NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_FR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_FR "Mode de téléchargement matériel"
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_FR "Gestion des transferts de données du processeur graphique vers le processeur lorsqu'un jeu récupère des données rendues (effet de distorsion thermique dans GT3, modes photo…). Le mode Précis bloque tout le pipeline sur les processeurs graphiques à architecture 'tiler' ; le mode Non synchronisé renvoie des données obsolètes sans blocages (gain de vitesse important, mais risque d'anomalies visuelles pour ces effets) ; le mode Désactivé ignore ces opérations."
 #define OPTION_VAL_ACCURATE_FR "Précis (par défaut)"
 #define OPTION_VAL_UNSYNCHRONIZED_FR "Non synchronisé (rapide)"
 #define OPTION_VAL_DISABLED_FR "Désactivé (le plus rapide)"
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_FR NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_FR NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_FR "Précision de la fusion"
 #define PCSX2_BLENDING_ACCURACY_INFO_0_FR "Les niveaux supérieurs reproduisent plus fidèlement les effets de fusion de la PS2, au prix d'une charge accrue pour le processeur graphique."
 #define OPTION_VAL_MINIMUM_FR NULL
@@ -8589,6 +8832,10 @@ struct retro_core_options_v2 options_fi = {
 #define OPTION_VAL_15_FR "15 %"
 #define OPTION_VAL_20_FR "20 %"
 #define OPTION_VAL_30_FR "30 %"
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_FR NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_FR NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_FR "Par défaut"
+#define OPTION_VAL_CONTENT_FR NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_FR "Correctifs pour écran large"
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_FR "Activer les correctifs intégrés pour le format 16:9 (écran large) lorsqu'ils sont disponibles. Il est préférable de les activer avant de lancer une partie."
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_FR "Correctifs de non-entrelacement"
@@ -8678,7 +8925,7 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_FR},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_FR},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_FR}, {NULL, NULL}},
 		"vulkan"},
@@ -8712,7 +8959,8 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_FR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_FR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_FR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_FR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_FR}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_FR}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_FR},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_FR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_FR,
@@ -8720,6 +8968,9 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_FR}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_FR},
 			{"disabled", OPTION_VAL_DISABLED_FR}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_FR, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_FR,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_FR, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_FR, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_FR}, {"basic", OPTION_VAL_BASIC_FR}, {"medium", OPTION_VAL_MEDIUM_FR}, {"high", OPTION_VAL_HIGH_FR},
@@ -8826,9 +9077,10 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_FR}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_FR}, {"10", OPTION_VAL_10_FR}, {"15", OPTION_VAL_15_FR}, {"20", OPTION_VAL_20_FR}, {"30", OPTION_VAL_30_FR},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_FR, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_FR,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_FR}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_FR}, {"content", OPTION_VAL_CONTENT_FR}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_FR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_FR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -8939,6 +9191,7 @@ struct retro_core_options_v2 options_fr = {
 #define OPTION_VAL_PARALLEL_GS_GA NULL
 #define OPTION_VAL_OPENGL_GA "OpenGL (Crua-earraí)"
 #define OPTION_VAL_METAL_GA "Miotal (Crua-earraí, cóipeáilte chuig an gcomhéadan tosaigh)"
+#define OPTION_VAL_METAL_GL_GA NULL
 #define OPTION_VAL_SOFTWARE_GA "Bogearraí"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_GA "Sampláil Fhorshuite paraLLEl-GS"
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_GA "paraLLEl-GS amháin. Frith-ailiasáil trí shárshampláil (super-sampled anti-aliasing): murab ionann agus uas-scálú, coinníonn an ghné 3D an réiteach céanna leis an ngné 2D atá os a cionn. Teastaíonn sampláil ordaithe 4x ar a laghad le haghaidh scanadh ardréitigh 2x; teastaíonn sampláil ordaithe 16x le haghaidh scanadh 4x; agus teastaíonn sampláil ordaithe 32x le haghaidh airde iomlán na páirce. Cuirtear i bhfeidhm é ar an toirt."
@@ -8969,11 +9222,15 @@ struct retro_core_options_v2 options_fr = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_GA "2x Dúchasach (1280x960)"
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_GA "3x Dúchasach (1920x1440)"
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_GA "4x Dúchasach (2560x1920)"
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_GA NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_GA NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_GA "Modh Íoslódála Crua-earraí"
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_GA "Conas a láimhseáiltear aisléamha GPU->CAP nuair a léann cluiche sonraí rindreáilte ar ais (ceo teasa GT3, modhanna grianghraf...). Cuireann cruinn stop leis an bpíblíne iomlán ar GPUanna tílitheora; cuireann neamhshioncrónaithe sonraí seanchaite ar ais gan stopadh (luasghéarú mór, d'fhéadfadh sé go mbeadh fadhb leis na héifeachtaí sin); scipeálann díchumasaithe iad."
 #define OPTION_VAL_ACCURATE_GA "Cruinn (Réamhshocrú)"
 #define OPTION_VAL_UNSYNCHRONIZED_GA "Neamhshioncronaithe (Tapa)"
 #define OPTION_VAL_DISABLED_GA "Díchumasaithe (Is Tapúla)"
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_GA NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_GA NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_GA "Cruinneas Meascacháin"
 #define PCSX2_BLENDING_ACCURACY_INFO_0_GA "Déanann leibhéil níos airde aithris cheart ar níos mó éifeachtaí cumaisc PS2, ar chostas acmhainní GPU."
 #define OPTION_VAL_MINIMUM_GA "Íosmhéid"
@@ -9082,6 +9339,10 @@ struct retro_core_options_v2 options_fr = {
 #define OPTION_VAL_15_GA NULL
 #define OPTION_VAL_20_GA NULL
 #define OPTION_VAL_30_GA NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_GA NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_GA NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_GA "Réamhshocrú"
+#define OPTION_VAL_CONTENT_GA NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_GA "Paistí Scáileáin Leathain"
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_GA "Cuir ar chumas na paistí scáileáin leathain 16:9 ionsuite nuair atá siad ar fáil. Is fearr iad a chur i bhfeidhm sula dtosaítear cluiche."
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_GA "Paistí Neamh-Idirfhuaite"
@@ -9171,7 +9432,7 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_GA},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_GA},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_GA}, {NULL, NULL}},
 		"vulkan"},
@@ -9205,7 +9466,8 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_GA,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_GA}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_GA}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_GA},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_GA}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_GA}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_GA}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_GA},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_GA, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_GA,
@@ -9213,6 +9475,9 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_GA}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_GA},
 			{"disabled", OPTION_VAL_DISABLED_GA}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_GA, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_GA,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_GA, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_GA, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_GA}, {"basic", OPTION_VAL_BASIC_GA}, {"medium", OPTION_VAL_MEDIUM_GA}, {"high", OPTION_VAL_HIGH_GA},
@@ -9319,9 +9584,10 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_GA}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_GA}, {"10", OPTION_VAL_10_GA}, {"15", OPTION_VAL_15_GA}, {"20", OPTION_VAL_20_GA}, {"30", OPTION_VAL_30_GA},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_GA, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_GA,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_GA}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_GA}, {"content", OPTION_VAL_CONTENT_GA}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_GA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_GA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -9432,6 +9698,7 @@ struct retro_core_options_v2 options_ga = {
 #define OPTION_VAL_PARALLEL_GS_GL NULL
 #define OPTION_VAL_OPENGL_GL NULL
 #define OPTION_VAL_METAL_GL NULL
+#define OPTION_VAL_METAL_GL_GL NULL
 #define OPTION_VAL_SOFTWARE_GL NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_GL NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_GL NULL
@@ -9462,11 +9729,15 @@ struct retro_core_options_v2 options_ga = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_GL NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_GL NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_GL NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_GL NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_GL NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_GL NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_GL NULL
 #define OPTION_VAL_ACCURATE_GL NULL
 #define OPTION_VAL_UNSYNCHRONIZED_GL NULL
 #define OPTION_VAL_DISABLED_GL NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_GL NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_GL NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_GL NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_GL NULL
 #define OPTION_VAL_MINIMUM_GL NULL
@@ -9575,6 +9846,10 @@ struct retro_core_options_v2 options_ga = {
 #define OPTION_VAL_15_GL NULL
 #define OPTION_VAL_20_GL NULL
 #define OPTION_VAL_30_GL NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_GL NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_GL NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_GL "Por defecto"
+#define OPTION_VAL_CONTENT_GL NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_GL NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_GL NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_GL NULL
@@ -9664,7 +9939,7 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_GL},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_GL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_GL}, {NULL, NULL}},
 		"vulkan"},
@@ -9698,7 +9973,8 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_GL,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_GL}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_GL}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_GL},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_GL}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_GL}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_GL}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_GL},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_GL, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_GL,
@@ -9706,6 +9982,9 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_GL}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_GL},
 			{"disabled", OPTION_VAL_DISABLED_GL}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_GL, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_GL,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_GL, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_GL, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_GL}, {"basic", OPTION_VAL_BASIC_GL}, {"medium", OPTION_VAL_MEDIUM_GL}, {"high", OPTION_VAL_HIGH_GL},
@@ -9812,9 +10091,10 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_GL}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_GL}, {"10", OPTION_VAL_10_GL}, {"15", OPTION_VAL_15_GL}, {"20", OPTION_VAL_20_GL}, {"30", OPTION_VAL_30_GL},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_GL, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_GL,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_GL}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_GL}, {"content", OPTION_VAL_CONTENT_GL}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_GL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_GL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -9925,6 +10205,7 @@ struct retro_core_options_v2 options_gl = {
 #define OPTION_VAL_PARALLEL_GS_HE NULL
 #define OPTION_VAL_OPENGL_HE NULL
 #define OPTION_VAL_METAL_HE NULL
+#define OPTION_VAL_METAL_GL_HE NULL
 #define OPTION_VAL_SOFTWARE_HE NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_HE NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_HE NULL
@@ -9955,16 +10236,20 @@ struct retro_core_options_v2 options_gl = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_HE NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_HE NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HE NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_HE NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_HE NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_HE NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_HE NULL
 #define OPTION_VAL_ACCURATE_HE NULL
 #define OPTION_VAL_UNSYNCHRONIZED_HE NULL
 #define OPTION_VAL_DISABLED_HE NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_HE NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_HE NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_HE NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_HE NULL
 #define OPTION_VAL_MINIMUM_HE NULL
 #define OPTION_VAL_BASIC_HE NULL
-#define OPTION_VAL_MEDIUM_HE NULL
+#define OPTION_VAL_MEDIUM_HE "בינונית"
 #define OPTION_VAL_HIGH_HE NULL
 #define OPTION_VAL_FULL_HE NULL
 #define OPTION_VAL_MAXIMUM_HE NULL
@@ -10068,6 +10353,10 @@ struct retro_core_options_v2 options_gl = {
 #define OPTION_VAL_15_HE NULL
 #define OPTION_VAL_20_HE NULL
 #define OPTION_VAL_30_HE NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_HE NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_HE NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_HE "ברירת מחדל"
+#define OPTION_VAL_CONTENT_HE NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_HE NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_HE NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_HE NULL
@@ -10157,7 +10446,7 @@ struct retro_core_option_v2_definition option_defs_he[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_HE},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_HE},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_HE}, {NULL, NULL}},
 		"vulkan"},
@@ -10191,7 +10480,8 @@ struct retro_core_option_v2_definition option_defs_he[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_HE,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_HE}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_HE}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_HE},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HE}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HE}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_HE}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_HE},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_HE, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_HE,
@@ -10199,6 +10489,9 @@ struct retro_core_option_v2_definition option_defs_he[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_HE}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_HE},
 			{"disabled", OPTION_VAL_DISABLED_HE}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_HE, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_HE,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_HE, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_HE, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_HE}, {"basic", OPTION_VAL_BASIC_HE}, {"medium", OPTION_VAL_MEDIUM_HE}, {"high", OPTION_VAL_HIGH_HE},
@@ -10305,9 +10598,10 @@ struct retro_core_option_v2_definition option_defs_he[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_HE}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_HE}, {"10", OPTION_VAL_10_HE}, {"15", OPTION_VAL_15_HE}, {"20", OPTION_VAL_20_HE}, {"30", OPTION_VAL_30_HE},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_HE, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_HE,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_HE}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_HE}, {"content", OPTION_VAL_CONTENT_HE}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_HE, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_HE, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -10418,6 +10712,7 @@ struct retro_core_options_v2 options_he = {
 #define OPTION_VAL_PARALLEL_GS_HR NULL
 #define OPTION_VAL_OPENGL_HR NULL
 #define OPTION_VAL_METAL_HR NULL
+#define OPTION_VAL_METAL_GL_HR NULL
 #define OPTION_VAL_SOFTWARE_HR NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_HR NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_HR NULL
@@ -10448,11 +10743,15 @@ struct retro_core_options_v2 options_he = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_HR NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_HR NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HR NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_HR NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_HR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_HR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_HR NULL
 #define OPTION_VAL_ACCURATE_HR NULL
 #define OPTION_VAL_UNSYNCHRONIZED_HR NULL
 #define OPTION_VAL_DISABLED_HR NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_HR NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_HR NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_HR NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_HR NULL
 #define OPTION_VAL_MINIMUM_HR NULL
@@ -10561,6 +10860,10 @@ struct retro_core_options_v2 options_he = {
 #define OPTION_VAL_15_HR NULL
 #define OPTION_VAL_20_HR NULL
 #define OPTION_VAL_30_HR NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_HR NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_HR NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_HR NULL
+#define OPTION_VAL_CONTENT_HR NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_HR NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_HR NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_HR NULL
@@ -10650,7 +10953,7 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_HR},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_HR},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_HR}, {NULL, NULL}},
 		"vulkan"},
@@ -10684,7 +10987,8 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_HR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_HR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_HR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_HR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HR}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_HR}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_HR},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_HR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_HR,
@@ -10692,6 +10996,9 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_HR}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_HR},
 			{"disabled", OPTION_VAL_DISABLED_HR}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_HR, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_HR,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_HR, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_HR, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_HR}, {"basic", OPTION_VAL_BASIC_HR}, {"medium", OPTION_VAL_MEDIUM_HR}, {"high", OPTION_VAL_HIGH_HR},
@@ -10798,9 +11105,10 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_HR}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_HR}, {"10", OPTION_VAL_10_HR}, {"15", OPTION_VAL_15_HR}, {"20", OPTION_VAL_20_HR}, {"30", OPTION_VAL_30_HR},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_HR, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_HR,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_HR}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_HR}, {"content", OPTION_VAL_CONTENT_HR}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_HR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_HR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -10911,6 +11219,7 @@ struct retro_core_options_v2 options_hr = {
 #define OPTION_VAL_PARALLEL_GS_HU NULL
 #define OPTION_VAL_OPENGL_HU NULL
 #define OPTION_VAL_METAL_HU NULL
+#define OPTION_VAL_METAL_GL_HU NULL
 #define OPTION_VAL_SOFTWARE_HU "Szoftveres"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_HU NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_HU NULL
@@ -10941,11 +11250,15 @@ struct retro_core_options_v2 options_hr = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_HU NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_HU NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HU NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_HU NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_HU NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_HU NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_HU NULL
 #define OPTION_VAL_ACCURATE_HU NULL
 #define OPTION_VAL_UNSYNCHRONIZED_HU NULL
 #define OPTION_VAL_DISABLED_HU NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_HU NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_HU NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_HU NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_HU NULL
 #define OPTION_VAL_MINIMUM_HU NULL
@@ -11054,6 +11367,10 @@ struct retro_core_options_v2 options_hr = {
 #define OPTION_VAL_15_HU NULL
 #define OPTION_VAL_20_HU NULL
 #define OPTION_VAL_30_HU NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_HU NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_HU NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_HU "Alapértelmezett"
+#define OPTION_VAL_CONTENT_HU NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_HU NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_HU NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_HU NULL
@@ -11143,7 +11460,7 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_HU},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_HU},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_HU}, {NULL, NULL}},
 		"vulkan"},
@@ -11177,7 +11494,8 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_HU,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_HU}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_HU}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_HU},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HU}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_HU}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_HU}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_HU},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_HU, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_HU,
@@ -11185,6 +11503,9 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_HU}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_HU},
 			{"disabled", OPTION_VAL_DISABLED_HU}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_HU, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_HU,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_HU, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_HU, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_HU}, {"basic", OPTION_VAL_BASIC_HU}, {"medium", OPTION_VAL_MEDIUM_HU}, {"high", OPTION_VAL_HIGH_HU},
@@ -11291,9 +11612,10 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_HU}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_HU}, {"10", OPTION_VAL_10_HU}, {"15", OPTION_VAL_15_HU}, {"20", OPTION_VAL_20_HU}, {"30", OPTION_VAL_30_HU},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_HU, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_HU,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_HU}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_HU}, {"content", OPTION_VAL_CONTENT_HU}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_HU, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_HU, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -11404,6 +11726,7 @@ struct retro_core_options_v2 options_hu = {
 #define OPTION_VAL_PARALLEL_GS_ID NULL
 #define OPTION_VAL_OPENGL_ID NULL
 #define OPTION_VAL_METAL_ID NULL
+#define OPTION_VAL_METAL_GL_ID NULL
 #define OPTION_VAL_SOFTWARE_ID NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_ID NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_ID NULL
@@ -11434,11 +11757,15 @@ struct retro_core_options_v2 options_hu = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_ID NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_ID NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_ID NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_ID NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_ID NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_ID NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_ID NULL
 #define OPTION_VAL_ACCURATE_ID NULL
 #define OPTION_VAL_UNSYNCHRONIZED_ID NULL
 #define OPTION_VAL_DISABLED_ID NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_ID NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_ID NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_ID NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_ID NULL
 #define OPTION_VAL_MINIMUM_ID NULL
@@ -11547,6 +11874,10 @@ struct retro_core_options_v2 options_hu = {
 #define OPTION_VAL_15_ID NULL
 #define OPTION_VAL_20_ID NULL
 #define OPTION_VAL_30_ID NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_ID NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_ID NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_ID NULL
+#define OPTION_VAL_CONTENT_ID NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_ID NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_ID NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_ID NULL
@@ -11636,7 +11967,7 @@ struct retro_core_option_v2_definition option_defs_id[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_ID},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_ID},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_ID}, {NULL, NULL}},
 		"vulkan"},
@@ -11670,7 +12001,8 @@ struct retro_core_option_v2_definition option_defs_id[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_ID,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_ID}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_ID}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_ID},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_ID}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_ID}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_ID}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_ID},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_ID, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_ID,
@@ -11678,6 +12010,9 @@ struct retro_core_option_v2_definition option_defs_id[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_ID}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_ID},
 			{"disabled", OPTION_VAL_DISABLED_ID}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_ID, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_ID,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_ID, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_ID, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_ID}, {"basic", OPTION_VAL_BASIC_ID}, {"medium", OPTION_VAL_MEDIUM_ID}, {"high", OPTION_VAL_HIGH_ID},
@@ -11784,9 +12119,10 @@ struct retro_core_option_v2_definition option_defs_id[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_ID}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_ID}, {"10", OPTION_VAL_10_ID}, {"15", OPTION_VAL_15_ID}, {"20", OPTION_VAL_20_ID}, {"30", OPTION_VAL_30_ID},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_ID, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_ID,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_ID}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_ID}, {"content", OPTION_VAL_CONTENT_ID}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_ID, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_ID, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -11897,6 +12233,7 @@ struct retro_core_options_v2 options_id = {
 #define OPTION_VAL_PARALLEL_GS_IT NULL
 #define OPTION_VAL_OPENGL_IT NULL
 #define OPTION_VAL_METAL_IT NULL
+#define OPTION_VAL_METAL_GL_IT NULL
 #define OPTION_VAL_SOFTWARE_IT NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_IT NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_IT NULL
@@ -11927,11 +12264,15 @@ struct retro_core_options_v2 options_id = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_IT NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_IT NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_IT NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_IT NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_IT NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_IT NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_IT NULL
 #define OPTION_VAL_ACCURATE_IT NULL
 #define OPTION_VAL_UNSYNCHRONIZED_IT NULL
 #define OPTION_VAL_DISABLED_IT NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_IT NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_IT NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_IT NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_IT NULL
 #define OPTION_VAL_MINIMUM_IT NULL
@@ -12040,6 +12381,10 @@ struct retro_core_options_v2 options_id = {
 #define OPTION_VAL_15_IT NULL
 #define OPTION_VAL_20_IT NULL
 #define OPTION_VAL_30_IT NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_IT NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_IT NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_IT "Predefinito"
+#define OPTION_VAL_CONTENT_IT NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_IT NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_IT NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_IT NULL
@@ -12129,7 +12474,7 @@ struct retro_core_option_v2_definition option_defs_it[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_IT},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_IT},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_IT}, {NULL, NULL}},
 		"vulkan"},
@@ -12163,7 +12508,8 @@ struct retro_core_option_v2_definition option_defs_it[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_IT,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_IT}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_IT}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_IT},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_IT}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_IT}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_IT}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_IT},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_IT, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_IT,
@@ -12171,6 +12517,9 @@ struct retro_core_option_v2_definition option_defs_it[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_IT}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_IT},
 			{"disabled", OPTION_VAL_DISABLED_IT}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_IT, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_IT,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_IT, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_IT, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_IT}, {"basic", OPTION_VAL_BASIC_IT}, {"medium", OPTION_VAL_MEDIUM_IT}, {"high", OPTION_VAL_HIGH_IT},
@@ -12277,9 +12626,10 @@ struct retro_core_option_v2_definition option_defs_it[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_IT}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_IT}, {"10", OPTION_VAL_10_IT}, {"15", OPTION_VAL_15_IT}, {"20", OPTION_VAL_20_IT}, {"30", OPTION_VAL_30_IT},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_IT, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_IT,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_IT}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_IT}, {"content", OPTION_VAL_CONTENT_IT}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_IT, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_IT, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -12390,6 +12740,7 @@ struct retro_core_options_v2 options_it = {
 #define OPTION_VAL_PARALLEL_GS_JA NULL
 #define OPTION_VAL_OPENGL_JA NULL
 #define OPTION_VAL_METAL_JA NULL
+#define OPTION_VAL_METAL_GL_JA NULL
 #define OPTION_VAL_SOFTWARE_JA "ソフトウェア"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_JA NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_JA NULL
@@ -12420,11 +12771,15 @@ struct retro_core_options_v2 options_it = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_JA NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_JA NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_JA NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_JA NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_JA NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_JA NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_JA NULL
 #define OPTION_VAL_ACCURATE_JA NULL
 #define OPTION_VAL_UNSYNCHRONIZED_JA NULL
 #define OPTION_VAL_DISABLED_JA NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_JA NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_JA NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_JA NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_JA NULL
 #define OPTION_VAL_MINIMUM_JA NULL
@@ -12533,6 +12888,10 @@ struct retro_core_options_v2 options_it = {
 #define OPTION_VAL_15_JA NULL
 #define OPTION_VAL_20_JA NULL
 #define OPTION_VAL_30_JA NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_JA NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_JA NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_JA "デフォルト"
+#define OPTION_VAL_CONTENT_JA NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_JA NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_JA NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_JA NULL
@@ -12622,7 +12981,7 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_JA},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_JA},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_JA}, {NULL, NULL}},
 		"vulkan"},
@@ -12656,7 +13015,8 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_JA,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_JA}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_JA}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_JA},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_JA}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_JA}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_JA}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_JA},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_JA, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_JA,
@@ -12664,6 +13024,9 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_JA}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_JA},
 			{"disabled", OPTION_VAL_DISABLED_JA}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_JA, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_JA,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_JA, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_JA, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_JA}, {"basic", OPTION_VAL_BASIC_JA}, {"medium", OPTION_VAL_MEDIUM_JA}, {"high", OPTION_VAL_HIGH_JA},
@@ -12770,9 +13133,10 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_JA}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_JA}, {"10", OPTION_VAL_10_JA}, {"15", OPTION_VAL_15_JA}, {"20", OPTION_VAL_20_JA}, {"30", OPTION_VAL_30_JA},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_JA, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_JA,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_JA}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_JA}, {"content", OPTION_VAL_CONTENT_JA}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_JA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_JA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -12883,6 +13247,7 @@ struct retro_core_options_v2 options_ja = {
 #define OPTION_VAL_PARALLEL_GS_KO NULL
 #define OPTION_VAL_OPENGL_KO NULL
 #define OPTION_VAL_METAL_KO NULL
+#define OPTION_VAL_METAL_GL_KO NULL
 #define OPTION_VAL_SOFTWARE_KO "소프트웨어"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_KO NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_KO NULL
@@ -12913,11 +13278,15 @@ struct retro_core_options_v2 options_ja = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_KO NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_KO NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_KO NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_KO NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_KO NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_KO NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_KO NULL
 #define OPTION_VAL_ACCURATE_KO NULL
 #define OPTION_VAL_UNSYNCHRONIZED_KO NULL
 #define OPTION_VAL_DISABLED_KO NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_KO NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_KO NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_KO NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_KO NULL
 #define OPTION_VAL_MINIMUM_KO NULL
@@ -13026,6 +13395,10 @@ struct retro_core_options_v2 options_ja = {
 #define OPTION_VAL_15_KO NULL
 #define OPTION_VAL_20_KO NULL
 #define OPTION_VAL_30_KO NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_KO NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_KO NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_KO "기본"
+#define OPTION_VAL_CONTENT_KO NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_KO NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_KO NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_KO NULL
@@ -13115,7 +13488,7 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_KO},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_KO},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_KO}, {NULL, NULL}},
 		"vulkan"},
@@ -13149,7 +13522,8 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_KO,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_KO}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_KO}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_KO},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_KO}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_KO}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_KO}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_KO},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_KO, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_KO,
@@ -13157,6 +13531,9 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_KO}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_KO},
 			{"disabled", OPTION_VAL_DISABLED_KO}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_KO, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_KO,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_KO, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_KO, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_KO}, {"basic", OPTION_VAL_BASIC_KO}, {"medium", OPTION_VAL_MEDIUM_KO}, {"high", OPTION_VAL_HIGH_KO},
@@ -13263,9 +13640,10 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_KO}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_KO}, {"10", OPTION_VAL_10_KO}, {"15", OPTION_VAL_15_KO}, {"20", OPTION_VAL_20_KO}, {"30", OPTION_VAL_30_KO},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_KO, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_KO,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_KO}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_KO}, {"content", OPTION_VAL_CONTENT_KO}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_KO, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_KO, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -13376,6 +13754,7 @@ struct retro_core_options_v2 options_ko = {
 #define OPTION_VAL_PARALLEL_GS_NL NULL
 #define OPTION_VAL_OPENGL_NL NULL
 #define OPTION_VAL_METAL_NL NULL
+#define OPTION_VAL_METAL_GL_NL NULL
 #define OPTION_VAL_SOFTWARE_NL NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_NL NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_NL NULL
@@ -13406,11 +13785,15 @@ struct retro_core_options_v2 options_ko = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_NL NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_NL NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_NL NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_NL NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_NL NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_NL NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_NL NULL
 #define OPTION_VAL_ACCURATE_NL NULL
 #define OPTION_VAL_UNSYNCHRONIZED_NL NULL
 #define OPTION_VAL_DISABLED_NL NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_NL NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_NL NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_NL NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_NL NULL
 #define OPTION_VAL_MINIMUM_NL NULL
@@ -13519,6 +13902,10 @@ struct retro_core_options_v2 options_ko = {
 #define OPTION_VAL_15_NL NULL
 #define OPTION_VAL_20_NL NULL
 #define OPTION_VAL_30_NL NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_NL NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_NL NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_NL "Standaard"
+#define OPTION_VAL_CONTENT_NL NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_NL NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_NL NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_NL NULL
@@ -13608,7 +13995,7 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_NL},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_NL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_NL}, {NULL, NULL}},
 		"vulkan"},
@@ -13642,7 +14029,8 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_NL,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_NL}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_NL}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_NL},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_NL}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_NL}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_NL}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_NL},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_NL, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_NL,
@@ -13650,6 +14038,9 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_NL}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_NL},
 			{"disabled", OPTION_VAL_DISABLED_NL}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_NL, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_NL,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_NL, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_NL, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_NL}, {"basic", OPTION_VAL_BASIC_NL}, {"medium", OPTION_VAL_MEDIUM_NL}, {"high", OPTION_VAL_HIGH_NL},
@@ -13756,9 +14147,10 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_NL}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_NL}, {"10", OPTION_VAL_10_NL}, {"15", OPTION_VAL_15_NL}, {"20", OPTION_VAL_20_NL}, {"30", OPTION_VAL_30_NL},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_NL, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_NL,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_NL}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_NL}, {"content", OPTION_VAL_CONTENT_NL}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_NL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_NL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -13869,6 +14261,7 @@ struct retro_core_options_v2 options_nl = {
 #define OPTION_VAL_PARALLEL_GS_NO NULL
 #define OPTION_VAL_OPENGL_NO NULL
 #define OPTION_VAL_METAL_NO NULL
+#define OPTION_VAL_METAL_GL_NO NULL
 #define OPTION_VAL_SOFTWARE_NO NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_NO NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_NO NULL
@@ -13899,16 +14292,20 @@ struct retro_core_options_v2 options_nl = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_NO NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_NO NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_NO NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_NO NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_NO NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_NO NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_NO NULL
 #define OPTION_VAL_ACCURATE_NO NULL
 #define OPTION_VAL_UNSYNCHRONIZED_NO NULL
 #define OPTION_VAL_DISABLED_NO NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_NO NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_NO NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_NO NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_NO NULL
 #define OPTION_VAL_MINIMUM_NO NULL
 #define OPTION_VAL_BASIC_NO NULL
-#define OPTION_VAL_MEDIUM_NO NULL
+#define OPTION_VAL_MEDIUM_NO "Middels"
 #define OPTION_VAL_HIGH_NO NULL
 #define OPTION_VAL_FULL_NO NULL
 #define OPTION_VAL_MAXIMUM_NO NULL
@@ -14012,6 +14409,10 @@ struct retro_core_options_v2 options_nl = {
 #define OPTION_VAL_15_NO NULL
 #define OPTION_VAL_20_NO NULL
 #define OPTION_VAL_30_NO NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_NO NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_NO NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_NO NULL
+#define OPTION_VAL_CONTENT_NO NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_NO NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_NO NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_NO NULL
@@ -14101,7 +14502,7 @@ struct retro_core_option_v2_definition option_defs_no[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_NO},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_NO},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_NO}, {NULL, NULL}},
 		"vulkan"},
@@ -14135,7 +14536,8 @@ struct retro_core_option_v2_definition option_defs_no[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_NO,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_NO}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_NO}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_NO},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_NO}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_NO}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_NO}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_NO},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_NO, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_NO,
@@ -14143,6 +14545,9 @@ struct retro_core_option_v2_definition option_defs_no[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_NO}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_NO},
 			{"disabled", OPTION_VAL_DISABLED_NO}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_NO, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_NO,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_NO, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_NO, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_NO}, {"basic", OPTION_VAL_BASIC_NO}, {"medium", OPTION_VAL_MEDIUM_NO}, {"high", OPTION_VAL_HIGH_NO},
@@ -14249,9 +14654,10 @@ struct retro_core_option_v2_definition option_defs_no[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_NO}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_NO}, {"10", OPTION_VAL_10_NO}, {"15", OPTION_VAL_15_NO}, {"20", OPTION_VAL_20_NO}, {"30", OPTION_VAL_30_NO},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_NO, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_NO,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_NO}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_NO}, {"content", OPTION_VAL_CONTENT_NO}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_NO, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_NO, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -14362,6 +14768,7 @@ struct retro_core_options_v2 options_no = {
 #define OPTION_VAL_PARALLEL_GS_OR NULL
 #define OPTION_VAL_OPENGL_OR NULL
 #define OPTION_VAL_METAL_OR NULL
+#define OPTION_VAL_METAL_GL_OR NULL
 #define OPTION_VAL_SOFTWARE_OR NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_OR NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_OR NULL
@@ -14392,11 +14799,15 @@ struct retro_core_options_v2 options_no = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_OR NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_OR NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_OR NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_OR NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_OR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_OR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_OR NULL
 #define OPTION_VAL_ACCURATE_OR NULL
 #define OPTION_VAL_UNSYNCHRONIZED_OR NULL
 #define OPTION_VAL_DISABLED_OR NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_OR NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_OR NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_OR NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_OR NULL
 #define OPTION_VAL_MINIMUM_OR NULL
@@ -14505,6 +14916,10 @@ struct retro_core_options_v2 options_no = {
 #define OPTION_VAL_15_OR NULL
 #define OPTION_VAL_20_OR NULL
 #define OPTION_VAL_30_OR NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_OR NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_OR NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_OR NULL
+#define OPTION_VAL_CONTENT_OR NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_OR NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_OR NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_OR NULL
@@ -14594,7 +15009,7 @@ struct retro_core_option_v2_definition option_defs_or[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_OR},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_OR},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_OR}, {NULL, NULL}},
 		"vulkan"},
@@ -14628,7 +15043,8 @@ struct retro_core_option_v2_definition option_defs_or[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_OR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_OR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_OR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_OR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_OR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_OR}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_OR}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_OR},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_OR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_OR,
@@ -14636,6 +15052,9 @@ struct retro_core_option_v2_definition option_defs_or[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_OR}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_OR},
 			{"disabled", OPTION_VAL_DISABLED_OR}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_OR, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_OR,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_OR, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_OR, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_OR}, {"basic", OPTION_VAL_BASIC_OR}, {"medium", OPTION_VAL_MEDIUM_OR}, {"high", OPTION_VAL_HIGH_OR},
@@ -14742,9 +15161,10 @@ struct retro_core_option_v2_definition option_defs_or[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_OR}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_OR}, {"10", OPTION_VAL_10_OR}, {"15", OPTION_VAL_15_OR}, {"20", OPTION_VAL_20_OR}, {"30", OPTION_VAL_30_OR},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_OR, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_OR,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_OR}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_OR}, {"content", OPTION_VAL_CONTENT_OR}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_OR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_OR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -14855,6 +15275,7 @@ struct retro_core_options_v2 options_or = {
 #define OPTION_VAL_PARALLEL_GS_PL NULL
 #define OPTION_VAL_OPENGL_PL NULL
 #define OPTION_VAL_METAL_PL NULL
+#define OPTION_VAL_METAL_GL_PL NULL
 #define OPTION_VAL_SOFTWARE_PL "Programowy"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_PL NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_PL NULL
@@ -14885,11 +15306,15 @@ struct retro_core_options_v2 options_or = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_PL NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_PL NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PL NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_PL NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_PL NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_PL NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_PL NULL
 #define OPTION_VAL_ACCURATE_PL NULL
 #define OPTION_VAL_UNSYNCHRONIZED_PL NULL
 #define OPTION_VAL_DISABLED_PL NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_PL NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_PL NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_PL NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_PL NULL
 #define OPTION_VAL_MINIMUM_PL NULL
@@ -14998,6 +15423,10 @@ struct retro_core_options_v2 options_or = {
 #define OPTION_VAL_15_PL NULL
 #define OPTION_VAL_20_PL NULL
 #define OPTION_VAL_30_PL "30 %"
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_PL NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_PL NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_PL "Domyślny"
+#define OPTION_VAL_CONTENT_PL NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_PL NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_PL NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_PL NULL
@@ -15087,7 +15516,7 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_PL},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_PL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_PL}, {NULL, NULL}},
 		"vulkan"},
@@ -15121,7 +15550,8 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_PL,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_PL}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_PL}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_PL},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PL}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PL}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_PL}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_PL},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_PL, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_PL,
@@ -15129,6 +15559,9 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_PL}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_PL},
 			{"disabled", OPTION_VAL_DISABLED_PL}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_PL, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_PL,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_PL, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_PL, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_PL}, {"basic", OPTION_VAL_BASIC_PL}, {"medium", OPTION_VAL_MEDIUM_PL}, {"high", OPTION_VAL_HIGH_PL},
@@ -15235,9 +15668,10 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_PL}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_PL}, {"10", OPTION_VAL_10_PL}, {"15", OPTION_VAL_15_PL}, {"20", OPTION_VAL_20_PL}, {"30", OPTION_VAL_30_PL},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_PL, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_PL,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_PL}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_PL}, {"content", OPTION_VAL_CONTENT_PL}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_PL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_PL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -15348,6 +15782,7 @@ struct retro_core_options_v2 options_pl = {
 #define OPTION_VAL_PARALLEL_GS_PT_BR NULL
 #define OPTION_VAL_OPENGL_PT_BR NULL
 #define OPTION_VAL_METAL_PT_BR NULL
+#define OPTION_VAL_METAL_GL_PT_BR NULL
 #define OPTION_VAL_SOFTWARE_PT_BR NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_PT_BR NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_PT_BR NULL
@@ -15378,11 +15813,15 @@ struct retro_core_options_v2 options_pl = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_PT_BR NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_PT_BR NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PT_BR NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_PT_BR NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_PT_BR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_PT_BR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_PT_BR NULL
 #define OPTION_VAL_ACCURATE_PT_BR NULL
 #define OPTION_VAL_UNSYNCHRONIZED_PT_BR NULL
 #define OPTION_VAL_DISABLED_PT_BR NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_PT_BR NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_PT_BR NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_PT_BR NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_PT_BR NULL
 #define OPTION_VAL_MINIMUM_PT_BR NULL
@@ -15491,6 +15930,10 @@ struct retro_core_options_v2 options_pl = {
 #define OPTION_VAL_15_PT_BR NULL
 #define OPTION_VAL_20_PT_BR NULL
 #define OPTION_VAL_30_PT_BR NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_PT_BR NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_PT_BR NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_PT_BR "Padrão"
+#define OPTION_VAL_CONTENT_PT_BR NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_PT_BR NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_PT_BR NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_PT_BR NULL
@@ -15580,7 +16023,7 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_PT_BR},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_PT_BR},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_PT_BR}, {NULL, NULL}},
 		"vulkan"},
@@ -15614,7 +16057,8 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_PT_BR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_PT_BR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_PT_BR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_PT_BR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PT_BR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PT_BR}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_PT_BR}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_PT_BR},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_PT_BR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_PT_BR,
@@ -15622,6 +16066,9 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_PT_BR}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_PT_BR},
 			{"disabled", OPTION_VAL_DISABLED_PT_BR}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_PT_BR, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_PT_BR,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_PT_BR, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_PT_BR, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_PT_BR}, {"basic", OPTION_VAL_BASIC_PT_BR}, {"medium", OPTION_VAL_MEDIUM_PT_BR}, {"high", OPTION_VAL_HIGH_PT_BR},
@@ -15728,9 +16175,10 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_PT_BR}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_PT_BR}, {"10", OPTION_VAL_10_PT_BR}, {"15", OPTION_VAL_15_PT_BR}, {"20", OPTION_VAL_20_PT_BR}, {"30", OPTION_VAL_30_PT_BR},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_PT_BR, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_PT_BR,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_PT_BR}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_PT_BR}, {"content", OPTION_VAL_CONTENT_PT_BR}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_PT_BR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_PT_BR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -15841,6 +16289,7 @@ struct retro_core_options_v2 options_pt_br = {
 #define OPTION_VAL_PARALLEL_GS_PT_PT NULL
 #define OPTION_VAL_OPENGL_PT_PT NULL
 #define OPTION_VAL_METAL_PT_PT NULL
+#define OPTION_VAL_METAL_GL_PT_PT NULL
 #define OPTION_VAL_SOFTWARE_PT_PT NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_PT_PT NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_PT_PT NULL
@@ -15871,11 +16320,15 @@ struct retro_core_options_v2 options_pt_br = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_PT_PT NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_PT_PT NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PT_PT NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_PT_PT NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_PT_PT NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_PT_PT NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_PT_PT NULL
 #define OPTION_VAL_ACCURATE_PT_PT NULL
 #define OPTION_VAL_UNSYNCHRONIZED_PT_PT NULL
 #define OPTION_VAL_DISABLED_PT_PT NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_PT_PT NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_PT_PT NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_PT_PT NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_PT_PT NULL
 #define OPTION_VAL_MINIMUM_PT_PT NULL
@@ -15984,6 +16437,10 @@ struct retro_core_options_v2 options_pt_br = {
 #define OPTION_VAL_15_PT_PT NULL
 #define OPTION_VAL_20_PT_PT NULL
 #define OPTION_VAL_30_PT_PT NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_PT_PT NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_PT_PT NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_PT_PT NULL
+#define OPTION_VAL_CONTENT_PT_PT NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_PT_PT NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_PT_PT NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_PT_PT NULL
@@ -16073,7 +16530,7 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_PT_PT},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_PT_PT},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_PT_PT}, {NULL, NULL}},
 		"vulkan"},
@@ -16107,7 +16564,8 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_PT_PT,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_PT_PT}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_PT_PT}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_PT_PT},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PT_PT}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_PT_PT}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_PT_PT}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_PT_PT},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_PT_PT, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_PT_PT,
@@ -16115,6 +16573,9 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_PT_PT}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_PT_PT},
 			{"disabled", OPTION_VAL_DISABLED_PT_PT}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_PT_PT, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_PT_PT,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_PT_PT, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_PT_PT, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_PT_PT}, {"basic", OPTION_VAL_BASIC_PT_PT}, {"medium", OPTION_VAL_MEDIUM_PT_PT}, {"high", OPTION_VAL_HIGH_PT_PT},
@@ -16221,9 +16682,10 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_PT_PT}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_PT_PT}, {"10", OPTION_VAL_10_PT_PT}, {"15", OPTION_VAL_15_PT_PT}, {"20", OPTION_VAL_20_PT_PT}, {"30", OPTION_VAL_30_PT_PT},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_PT_PT, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_PT_PT,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_PT_PT}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_PT_PT}, {"content", OPTION_VAL_CONTENT_PT_PT}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_PT_PT, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_PT_PT, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -16334,6 +16796,7 @@ struct retro_core_options_v2 options_pt_pt = {
 #define OPTION_VAL_PARALLEL_GS_RU NULL
 #define OPTION_VAL_OPENGL_RU NULL
 #define OPTION_VAL_METAL_RU NULL
+#define OPTION_VAL_METAL_GL_RU NULL
 #define OPTION_VAL_SOFTWARE_RU "Программный"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_RU NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_RU NULL
@@ -16364,16 +16827,20 @@ struct retro_core_options_v2 options_pt_pt = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_RU NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_RU NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_RU NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_RU NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_RU NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_RU NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_RU NULL
 #define OPTION_VAL_ACCURATE_RU NULL
 #define OPTION_VAL_UNSYNCHRONIZED_RU NULL
 #define OPTION_VAL_DISABLED_RU NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_RU NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_RU NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_RU NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_RU NULL
 #define OPTION_VAL_MINIMUM_RU NULL
 #define OPTION_VAL_BASIC_RU NULL
-#define OPTION_VAL_MEDIUM_RU "Средняя"
+#define OPTION_VAL_MEDIUM_RU "Среднее"
 #define OPTION_VAL_HIGH_RU "Высокое"
 #define OPTION_VAL_FULL_RU NULL
 #define OPTION_VAL_MAXIMUM_RU NULL
@@ -16477,6 +16944,10 @@ struct retro_core_options_v2 options_pt_pt = {
 #define OPTION_VAL_15_RU NULL
 #define OPTION_VAL_20_RU NULL
 #define OPTION_VAL_30_RU NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_RU NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_RU NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_RU "По умолчанию"
+#define OPTION_VAL_CONTENT_RU NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_RU NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_RU NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_RU NULL
@@ -16566,7 +17037,7 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_RU},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_RU},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_RU}, {NULL, NULL}},
 		"vulkan"},
@@ -16600,7 +17071,8 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_RU,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_RU}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_RU}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_RU},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_RU}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_RU}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_RU}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_RU},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_RU, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_RU,
@@ -16608,6 +17080,9 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_RU}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_RU},
 			{"disabled", OPTION_VAL_DISABLED_RU}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_RU, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_RU,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_RU, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_RU, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_RU}, {"basic", OPTION_VAL_BASIC_RU}, {"medium", OPTION_VAL_MEDIUM_RU}, {"high", OPTION_VAL_HIGH_RU},
@@ -16714,9 +17189,10 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_RU}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_RU}, {"10", OPTION_VAL_10_RU}, {"15", OPTION_VAL_15_RU}, {"20", OPTION_VAL_20_RU}, {"30", OPTION_VAL_30_RU},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_RU, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_RU,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_RU}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_RU}, {"content", OPTION_VAL_CONTENT_RU}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_RU, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_RU, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -16827,6 +17303,7 @@ struct retro_core_options_v2 options_ru = {
 #define OPTION_VAL_PARALLEL_GS_SK NULL
 #define OPTION_VAL_OPENGL_SK "OpenGL (hardvér)"
 #define OPTION_VAL_METAL_SK "Metal (hardvér, kopírované do frontendu)"
+#define OPTION_VAL_METAL_GL_SK NULL
 #define OPTION_VAL_SOFTWARE_SK "Softvér"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_SK "Supersampling paraLLEl-GS"
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_SK "Len paraLLEl-GS. Vyhladzovanie supersamplingom: na rozdiel od zväčšovania má 3D rovnaké rozlíšenie ako 2D nad ním. Výstup vo vysokom rozlíšení 2x potrebuje aspoň 4x usporiadaný; výstup 4x potrebuje 16x usporiadaný; plná výška poľa potrebuje 32x usporiadaný. Prejaví sa hneď."
@@ -16857,11 +17334,15 @@ struct retro_core_options_v2 options_ru = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_SK "2x natívne (1280x960)"
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_SK "3x natívne (1920x1440)"
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SK "4x natívne (2560x1920)"
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_SK NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_SK NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_SK "Režim hardvérového sťahovania"
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_SK "Ako sa spracúvajú spätné čítania z GPU do CPU, keď hra číta vykreslené dáta späť (tepelný opar v GT3, fotorežimy...). Presné zastaví na dlaždicových GPU celú pipeline; Nesynchronizované vráti staré dáta bez zastavenia (veľké zrýchlenie, tieto efekty môžu mať chyby); Vypnuté ich preskočí."
 #define OPTION_VAL_ACCURATE_SK "Presné (predvolené)"
 #define OPTION_VAL_UNSYNCHRONIZED_SK "Nesynchronizované (rýchle)"
 #define OPTION_VAL_DISABLED_SK "Vypnuté (najrýchlejšie)"
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_SK NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_SK NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_SK "Presnosť miešania"
 #define PCSX2_BLENDING_ACCURACY_INFO_0_SK "Vyššie úrovne emulujú viac efektov miešania PS2 správne, za cenu výkonu GPU."
 #define OPTION_VAL_MINIMUM_SK "Minimálna"
@@ -16970,6 +17451,10 @@ struct retro_core_options_v2 options_ru = {
 #define OPTION_VAL_15_SK NULL
 #define OPTION_VAL_20_SK NULL
 #define OPTION_VAL_30_SK NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_SK NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_SK NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_SK "Predvolené"
+#define OPTION_VAL_CONTENT_SK NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_SK "Širokouhlé záplaty"
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_SK "Zapne vstavané širokouhlé záplaty 16:9, kde sú k dispozícii. Najlepšie je zapnúť ich pred spustením hry."
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_SK "Záplaty bez prekladania"
@@ -17059,7 +17544,7 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_SK},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_SK},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_SK}, {NULL, NULL}},
 		"vulkan"},
@@ -17093,7 +17578,8 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_SK,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_SK}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_SK}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_SK},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SK}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SK}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_SK}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_SK},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_SK, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_SK,
@@ -17101,6 +17587,9 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_SK}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_SK},
 			{"disabled", OPTION_VAL_DISABLED_SK}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_SK, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_SK,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_SK, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_SK, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_SK}, {"basic", OPTION_VAL_BASIC_SK}, {"medium", OPTION_VAL_MEDIUM_SK}, {"high", OPTION_VAL_HIGH_SK},
@@ -17207,9 +17696,10 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_SK}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_SK}, {"10", OPTION_VAL_10_SK}, {"15", OPTION_VAL_15_SK}, {"20", OPTION_VAL_20_SK}, {"30", OPTION_VAL_30_SK},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_SK, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_SK,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_SK}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_SK}, {"content", OPTION_VAL_CONTENT_SK}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_SK, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_SK, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -17320,6 +17810,7 @@ struct retro_core_options_v2 options_sk = {
 #define OPTION_VAL_PARALLEL_GS_SR NULL
 #define OPTION_VAL_OPENGL_SR NULL
 #define OPTION_VAL_METAL_SR NULL
+#define OPTION_VAL_METAL_GL_SR NULL
 #define OPTION_VAL_SOFTWARE_SR NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_SR NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_SR NULL
@@ -17350,11 +17841,15 @@ struct retro_core_options_v2 options_sk = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_SR NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_SR NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SR NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_SR NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_SR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_SR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_SR NULL
 #define OPTION_VAL_ACCURATE_SR NULL
 #define OPTION_VAL_UNSYNCHRONIZED_SR NULL
 #define OPTION_VAL_DISABLED_SR NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_SR NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_SR NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_SR NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_SR NULL
 #define OPTION_VAL_MINIMUM_SR NULL
@@ -17463,6 +17958,10 @@ struct retro_core_options_v2 options_sk = {
 #define OPTION_VAL_15_SR NULL
 #define OPTION_VAL_20_SR NULL
 #define OPTION_VAL_30_SR NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_SR NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_SR NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_SR NULL
+#define OPTION_VAL_CONTENT_SR NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_SR NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_SR NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_SR NULL
@@ -17552,7 +18051,7 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_SR},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_SR},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_SR}, {NULL, NULL}},
 		"vulkan"},
@@ -17586,7 +18085,8 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_SR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_SR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_SR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_SR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SR}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_SR}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_SR},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_SR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_SR,
@@ -17594,6 +18094,9 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_SR}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_SR},
 			{"disabled", OPTION_VAL_DISABLED_SR}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_SR, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_SR,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_SR, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_SR, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_SR}, {"basic", OPTION_VAL_BASIC_SR}, {"medium", OPTION_VAL_MEDIUM_SR}, {"high", OPTION_VAL_HIGH_SR},
@@ -17700,9 +18203,10 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_SR}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_SR}, {"10", OPTION_VAL_10_SR}, {"15", OPTION_VAL_15_SR}, {"20", OPTION_VAL_20_SR}, {"30", OPTION_VAL_30_SR},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_SR, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_SR,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_SR}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_SR}, {"content", OPTION_VAL_CONTENT_SR}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_SR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_SR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -17794,7 +18298,7 @@ struct retro_core_options_v2 options_sr = {
 #define CATEGORY_GRAPHICS_LABEL_SV "Grafik"
 #define CATEGORY_GRAPHICS_INFO_0_SV "Renderare, upplösning och bildkvalitet."
 #define CATEGORY_PATCHES_LABEL_SV "Patchar"
-#define CATEGORY_PATCHES_INFO_0_SV "Inbyggda spelpatchar (bredbild, avstängd sammanflätning) och fusk."
+#define CATEGORY_PATCHES_INFO_0_SV "Inbyggda spelpatchar (bredbild, avstängd avflätning) och fusk."
 #define CATEGORY_PERFORMANCE_LABEL_SV "Prestanda"
 #define CATEGORY_PERFORMANCE_INFO_0_SV "Hastighetsoptimeringar. Kan göra att spel slutar fungera."
 #define CATEGORY_AUDIO_LABEL_SV "Ljud"
@@ -17813,6 +18317,7 @@ struct retro_core_options_v2 options_sr = {
 #define OPTION_VAL_PARALLEL_GS_SV NULL
 #define OPTION_VAL_OPENGL_SV "OpenGL (hårdvara)"
 #define OPTION_VAL_METAL_SV "Metal (maskinvara, kopierat till användargränssnittet)"
+#define OPTION_VAL_METAL_GL_SV "Metal (delad OpenGL-yta, experimentell)"
 #define OPTION_VAL_SOFTWARE_SV "Programvara"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_SV "paraLLEl-GS-supersampling"
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_SV "Endast paraLLEl-GS. Supersamplad kantutjämning: till skillnad från uppskalning behåller 3D samma upplösning som 2D ovanpå. 2× högupplöst avläsning behöver minst 4× ordnad; 4× behöver 16× ordnad; full fälthöjd behöver 32× ordnad. Tillämpas direkt."
@@ -17843,11 +18348,15 @@ struct retro_core_options_v2 options_sr = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_SV "2× ursprunglig (1280×960)"
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_SV "3× ursprunglig (1920×1440)"
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SV "4× ursprunglig (2560×1920)"
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_SV "5× ursprunglig upplösning (3200x2400)"
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_SV "6× ursprunglig upplösning (3840x2880)"
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_SV "Hårdvarunedladdningsläge"
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_SV "Hur GPU->CPU-återläsningar hanteras när ett spel läser renderade data (värmedaller i GT3, fotolägen...). Noggrann stoppar hela bearbetningskedjan på blockrenderande GPU:er. Osynkroniserad returnerar inaktuella data utan att stanna, vilket ger en stor hastighetsvinst men kan ge fel i dessa effekter. Av hoppar över dem."
 #define OPTION_VAL_ACCURATE_SV "Noggrann (standard)"
 #define OPTION_VAL_UNSYNCHRONIZED_SV "Osynkroniserad (snabb)"
 #define OPTION_VAL_DISABLED_SV "Inaktiverad (snabbast)"
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_SV "Sprite-rendering på processorn (experimentell)"
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_SV "Renderar lämpliga små, ogenomskinliga sprites och trianglar på processorn (målbreddens gräns är 128 pixlar). Det kan förbättra prestandan, sakta ned renderingen eller orsaka grafiska skillnader. Manuella maskinvarukorrigeringar och GameDB:s processorkorrigeringar för sprites har företräde. Används inte av programvarurenderaren, paraLLEl-GS eller arkadläget. Starta om innehållet för att tillämpa ändringen."
 #define PCSX2_BLENDING_ACCURACY_LABEL_SV "Blandningsnoggrannhet"
 #define PCSX2_BLENDING_ACCURACY_INFO_0_SV "Högre nivåer emulerar fler PS2-blandningseffekter korrekt, på bekostnad av GPU-prestanda."
 #define OPTION_VAL_MINIMUM_SV "Minsta"
@@ -17878,7 +18387,7 @@ struct retro_core_options_v2 options_sr = {
 #define OPTION_VAL_2_PCSX2_DITHERING_SV "Oskalad (standard)"
 #define OPTION_VAL_3_PCSX2_DITHERING_SV "Tvinga 32 bitar"
 #define PCSX2_MIPMAPPING_LABEL_SV "Hårdvarumipmappning"
-#define PCSX2_DEINTERLACE_MODE_LABEL_SV "Avsammanflätning"
+#define PCSX2_DEINTERLACE_MODE_LABEL_SV "Avflätning"
 #define PCSX2_DEINTERLACE_MODE_INFO_0_SV "Automatisk använder det läge som GameDB rekommenderar för varje spel."
 #define OPTION_VAL_2_PCSX2_DEINTERLACE_MODE_SV "Vävning (TFF)"
 #define OPTION_VAL_3_PCSX2_DEINTERLACE_MODE_SV "Vävning (BFF)"
@@ -17956,9 +18465,13 @@ struct retro_core_options_v2 options_sr = {
 #define OPTION_VAL_15_SV "15 %"
 #define OPTION_VAL_20_SV "20 %"
 #define OPTION_VAL_30_SV "30 %"
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_SV "Texturersättningar"
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_SV "Läs in texturer från system/pcsx2/textures eller en textures-mapp bredvid spelet. Använd SERIAL.zip eller SERIAL/replacements. Standardvärdet följer PCSX2.ini. Starta om innehållet när du ändrat inställningen."
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_SV "Standard"
+#define OPTION_VAL_CONTENT_SV "Bredvid innehållet"
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_SV "Bredbildspatchar"
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_SV "Aktivera inbyggda bredbildspatchar för 16:9 där de finns. Tillämpas bäst innan ett spel startas."
-#define PCSX2_NO_INTERLACING_PATCHES_LABEL_SV "Patchar utan sammanflätning"
+#define PCSX2_NO_INTERLACING_PATCHES_LABEL_SV "Patchar utan avflätning"
 #define PCSX2_NO_INTERLACING_PATCHES_INFO_0_SV "Aktivera inbyggda patchar för progressiv utdata där de finns. Tillämpas bäst innan ett spel startas."
 #define PCSX2_CHEATS_LABEL_SV "Fusk"
 #define PCSX2_CHEATS_INFO_0_SV "Tillämpa fusken i system/pcsx2/cheats/, .pnach-filer som namnges efter spelets serie och CRC, som i fristående PCSX2. Använd dem helst innan ett spel startas."
@@ -18045,7 +18558,7 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_SV},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_SV},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_SV}, {NULL, NULL}},
 		"vulkan"},
@@ -18079,7 +18592,8 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_SV,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_SV}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_SV}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_SV},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SV}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_SV}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_SV}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_SV},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_SV, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_SV,
@@ -18087,6 +18601,9 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_SV}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_SV},
 			{"disabled", OPTION_VAL_DISABLED_SV}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_SV, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_SV,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_SV, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_SV, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_SV}, {"basic", OPTION_VAL_BASIC_SV}, {"medium", OPTION_VAL_MEDIUM_SV}, {"high", OPTION_VAL_HIGH_SV},
@@ -18193,9 +18710,10 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_SV}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_SV}, {"10", OPTION_VAL_10_SV}, {"15", OPTION_VAL_15_SV}, {"20", OPTION_VAL_20_SV}, {"30", OPTION_VAL_30_SV},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_SV, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_SV,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_SV}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_SV}, {"content", OPTION_VAL_CONTENT_SV}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_SV, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_SV, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -18306,6 +18824,7 @@ struct retro_core_options_v2 options_sv = {
 #define OPTION_VAL_PARALLEL_GS_TH NULL
 #define OPTION_VAL_OPENGL_TH NULL
 #define OPTION_VAL_METAL_TH NULL
+#define OPTION_VAL_METAL_GL_TH NULL
 #define OPTION_VAL_SOFTWARE_TH "ซอฟต์แวร์"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_TH NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_TH NULL
@@ -18336,11 +18855,15 @@ struct retro_core_options_v2 options_sv = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_TH NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_TH NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TH NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_TH NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_TH NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_TH NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_TH NULL
 #define OPTION_VAL_ACCURATE_TH NULL
 #define OPTION_VAL_UNSYNCHRONIZED_TH NULL
 #define OPTION_VAL_DISABLED_TH NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_TH NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_TH NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_TH NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_TH NULL
 #define OPTION_VAL_MINIMUM_TH NULL
@@ -18449,6 +18972,10 @@ struct retro_core_options_v2 options_sv = {
 #define OPTION_VAL_15_TH NULL
 #define OPTION_VAL_20_TH NULL
 #define OPTION_VAL_30_TH NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_TH NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_TH NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_TH "ค่าเริ่มต้น"
+#define OPTION_VAL_CONTENT_TH NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_TH NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_TH NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_TH NULL
@@ -18538,7 +19065,7 @@ struct retro_core_option_v2_definition option_defs_th[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_TH},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_TH},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_TH}, {NULL, NULL}},
 		"vulkan"},
@@ -18572,7 +19099,8 @@ struct retro_core_option_v2_definition option_defs_th[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_TH,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_TH}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_TH}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_TH},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TH}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TH}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_TH}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_TH},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_TH, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_TH,
@@ -18580,6 +19108,9 @@ struct retro_core_option_v2_definition option_defs_th[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_TH}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_TH},
 			{"disabled", OPTION_VAL_DISABLED_TH}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_TH, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_TH,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_TH, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_TH, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_TH}, {"basic", OPTION_VAL_BASIC_TH}, {"medium", OPTION_VAL_MEDIUM_TH}, {"high", OPTION_VAL_HIGH_TH},
@@ -18686,9 +19217,10 @@ struct retro_core_option_v2_definition option_defs_th[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_TH}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_TH}, {"10", OPTION_VAL_10_TH}, {"15", OPTION_VAL_15_TH}, {"20", OPTION_VAL_20_TH}, {"30", OPTION_VAL_30_TH},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_TH, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_TH,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_TH}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_TH}, {"content", OPTION_VAL_CONTENT_TH}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_TH, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_TH, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -18799,6 +19331,7 @@ struct retro_core_options_v2 options_th = {
 #define OPTION_VAL_PARALLEL_GS_TR NULL
 #define OPTION_VAL_OPENGL_TR NULL
 #define OPTION_VAL_METAL_TR NULL
+#define OPTION_VAL_METAL_GL_TR NULL
 #define OPTION_VAL_SOFTWARE_TR "Yazılım"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_TR NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_TR NULL
@@ -18829,11 +19362,15 @@ struct retro_core_options_v2 options_th = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_TR NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_TR NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TR NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_TR NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_TR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_TR NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_TR NULL
 #define OPTION_VAL_ACCURATE_TR NULL
 #define OPTION_VAL_UNSYNCHRONIZED_TR NULL
 #define OPTION_VAL_DISABLED_TR NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_TR NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_TR NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_TR NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_TR NULL
 #define OPTION_VAL_MINIMUM_TR NULL
@@ -18942,6 +19479,10 @@ struct retro_core_options_v2 options_th = {
 #define OPTION_VAL_15_TR "%15"
 #define OPTION_VAL_20_TR "%20"
 #define OPTION_VAL_30_TR "%30"
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_TR NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_TR NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_TR "Varsayılan"
+#define OPTION_VAL_CONTENT_TR NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_TR NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_TR NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_TR NULL
@@ -19031,7 +19572,7 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_TR},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_TR},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_TR}, {NULL, NULL}},
 		"vulkan"},
@@ -19065,7 +19606,8 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_TR,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_TR}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_TR}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_TR},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TR}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TR}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_TR}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_TR},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_TR, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_TR,
@@ -19073,6 +19615,9 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_TR}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_TR},
 			{"disabled", OPTION_VAL_DISABLED_TR}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_TR, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_TR,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_TR, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_TR, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_TR}, {"basic", OPTION_VAL_BASIC_TR}, {"medium", OPTION_VAL_MEDIUM_TR}, {"high", OPTION_VAL_HIGH_TR},
@@ -19179,9 +19724,10 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_TR}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_TR}, {"10", OPTION_VAL_10_TR}, {"15", OPTION_VAL_15_TR}, {"20", OPTION_VAL_20_TR}, {"30", OPTION_VAL_30_TR},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_TR, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_TR,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_TR}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_TR}, {"content", OPTION_VAL_CONTENT_TR}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_TR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_TR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -19292,6 +19838,7 @@ struct retro_core_options_v2 options_tr = {
 #define OPTION_VAL_PARALLEL_GS_TT NULL
 #define OPTION_VAL_OPENGL_TT NULL
 #define OPTION_VAL_METAL_TT NULL
+#define OPTION_VAL_METAL_GL_TT NULL
 #define OPTION_VAL_SOFTWARE_TT NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_TT NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_TT NULL
@@ -19322,11 +19869,15 @@ struct retro_core_options_v2 options_tr = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_TT NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_TT NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TT NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_TT NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_TT NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_TT NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_TT NULL
 #define OPTION_VAL_ACCURATE_TT NULL
 #define OPTION_VAL_UNSYNCHRONIZED_TT NULL
 #define OPTION_VAL_DISABLED_TT NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_TT NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_TT NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_TT NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_TT NULL
 #define OPTION_VAL_MINIMUM_TT NULL
@@ -19435,6 +19986,10 @@ struct retro_core_options_v2 options_tr = {
 #define OPTION_VAL_15_TT NULL
 #define OPTION_VAL_20_TT NULL
 #define OPTION_VAL_30_TT NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_TT NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_TT NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_TT NULL
+#define OPTION_VAL_CONTENT_TT NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_TT NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_TT NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_TT NULL
@@ -19524,7 +20079,7 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_TT},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_TT},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_TT}, {NULL, NULL}},
 		"vulkan"},
@@ -19558,7 +20113,8 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_TT,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_TT}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_TT}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_TT},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TT}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_TT}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_TT}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_TT},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_TT, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_TT,
@@ -19566,6 +20122,9 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_TT}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_TT},
 			{"disabled", OPTION_VAL_DISABLED_TT}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_TT, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_TT,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_TT, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_TT, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_TT}, {"basic", OPTION_VAL_BASIC_TT}, {"medium", OPTION_VAL_MEDIUM_TT}, {"high", OPTION_VAL_HIGH_TT},
@@ -19672,9 +20231,10 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_TT}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_TT}, {"10", OPTION_VAL_10_TT}, {"15", OPTION_VAL_15_TT}, {"20", OPTION_VAL_20_TT}, {"30", OPTION_VAL_30_TT},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_TT, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_TT,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_TT}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_TT}, {"content", OPTION_VAL_CONTENT_TT}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_TT, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_TT, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -19785,6 +20345,7 @@ struct retro_core_options_v2 options_tt = {
 #define OPTION_VAL_PARALLEL_GS_UK NULL
 #define OPTION_VAL_OPENGL_UK NULL
 #define OPTION_VAL_METAL_UK NULL
+#define OPTION_VAL_METAL_GL_UK NULL
 #define OPTION_VAL_SOFTWARE_UK "Програмне забезпечення"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_UK NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_UK NULL
@@ -19815,11 +20376,15 @@ struct retro_core_options_v2 options_tt = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_UK NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_UK NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_UK NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_UK NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_UK NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_UK NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_UK NULL
 #define OPTION_VAL_ACCURATE_UK NULL
 #define OPTION_VAL_UNSYNCHRONIZED_UK NULL
 #define OPTION_VAL_DISABLED_UK NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_UK NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_UK NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_UK NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_UK NULL
 #define OPTION_VAL_MINIMUM_UK NULL
@@ -19928,6 +20493,10 @@ struct retro_core_options_v2 options_tt = {
 #define OPTION_VAL_15_UK NULL
 #define OPTION_VAL_20_UK NULL
 #define OPTION_VAL_30_UK NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_UK NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_UK NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_UK "За замовчуванням"
+#define OPTION_VAL_CONTENT_UK NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_UK NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_UK NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_UK NULL
@@ -20017,7 +20586,7 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_UK},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_UK},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_UK}, {NULL, NULL}},
 		"vulkan"},
@@ -20051,7 +20620,8 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_UK,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_UK}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_UK}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_UK},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_UK}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_UK}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_UK}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_UK},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_UK, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_UK,
@@ -20059,6 +20629,9 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_UK}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_UK},
 			{"disabled", OPTION_VAL_DISABLED_UK}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_UK, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_UK,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_UK, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_UK, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_UK}, {"basic", OPTION_VAL_BASIC_UK}, {"medium", OPTION_VAL_MEDIUM_UK}, {"high", OPTION_VAL_HIGH_UK},
@@ -20165,9 +20738,10 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_UK}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_UK}, {"10", OPTION_VAL_10_UK}, {"15", OPTION_VAL_15_UK}, {"20", OPTION_VAL_20_UK}, {"30", OPTION_VAL_30_UK},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_UK, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_UK,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_UK}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_UK}, {"content", OPTION_VAL_CONTENT_UK}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_UK, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_UK, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -20278,6 +20852,7 @@ struct retro_core_options_v2 options_uk = {
 #define OPTION_VAL_PARALLEL_GS_VAL NULL
 #define OPTION_VAL_OPENGL_VAL NULL
 #define OPTION_VAL_METAL_VAL NULL
+#define OPTION_VAL_METAL_GL_VAL NULL
 #define OPTION_VAL_SOFTWARE_VAL NULL
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_VAL NULL
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_VAL NULL
@@ -20308,11 +20883,15 @@ struct retro_core_options_v2 options_uk = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_VAL NULL
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_VAL NULL
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_VAL NULL
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_VAL NULL
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_VAL NULL
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_VAL NULL
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_VAL NULL
 #define OPTION_VAL_ACCURATE_VAL NULL
 #define OPTION_VAL_UNSYNCHRONIZED_VAL NULL
 #define OPTION_VAL_DISABLED_VAL NULL
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_VAL NULL
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_VAL NULL
 #define PCSX2_BLENDING_ACCURACY_LABEL_VAL NULL
 #define PCSX2_BLENDING_ACCURACY_INFO_0_VAL NULL
 #define OPTION_VAL_MINIMUM_VAL NULL
@@ -20421,6 +21000,10 @@ struct retro_core_options_v2 options_uk = {
 #define OPTION_VAL_15_VAL NULL
 #define OPTION_VAL_20_VAL NULL
 #define OPTION_VAL_30_VAL NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_VAL NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_VAL NULL
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_VAL NULL
+#define OPTION_VAL_CONTENT_VAL NULL
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_VAL NULL
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_VAL NULL
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_VAL NULL
@@ -20510,7 +21093,7 @@ struct retro_core_option_v2_definition option_defs_val[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_VAL},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_VAL},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_VAL}, {NULL, NULL}},
 		"vulkan"},
@@ -20544,7 +21127,8 @@ struct retro_core_option_v2_definition option_defs_val[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_VAL,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_VAL}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_VAL}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_VAL},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_VAL}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_VAL}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_VAL}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_VAL},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_VAL, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_VAL,
@@ -20552,6 +21136,9 @@ struct retro_core_option_v2_definition option_defs_val[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_VAL}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_VAL},
 			{"disabled", OPTION_VAL_DISABLED_VAL}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_VAL, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_VAL,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_VAL, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_VAL, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_VAL}, {"basic", OPTION_VAL_BASIC_VAL}, {"medium", OPTION_VAL_MEDIUM_VAL}, {"high", OPTION_VAL_HIGH_VAL},
@@ -20658,9 +21245,10 @@ struct retro_core_option_v2_definition option_defs_val[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_VAL}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_VAL}, {"10", OPTION_VAL_10_VAL}, {"15", OPTION_VAL_15_VAL}, {"20", OPTION_VAL_20_VAL}, {"30", OPTION_VAL_30_VAL},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_VAL, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_VAL,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_VAL}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_VAL}, {"content", OPTION_VAL_CONTENT_VAL}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_VAL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_VAL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -20771,6 +21359,7 @@ struct retro_core_options_v2 options_val = {
 #define OPTION_VAL_PARALLEL_GS_VN NULL
 #define OPTION_VAL_OPENGL_VN "OpenGL (Phần cứng)"
 #define OPTION_VAL_METAL_VN "Metal (phần cứng, sao chép sang giao diện chính)"
+#define OPTION_VAL_METAL_GL_VN "Metal (Bề mặt dùng chung OpenGL, thử nghiệm)"
 #define OPTION_VAL_SOFTWARE_VN "Phần mềm"
 #define PCSX2_PGS_SUPER_SAMPLING_LABEL_VN "lấy mẫu siêu cấp paraLLEl-GS"
 #define PCSX2_PGS_SUPER_SAMPLING_INFO_0_VN "chỉ dành cho paraLLEl-GS. Khử răng cưa bằng lấy mẫu siêu cấp: khác với tăng độ phân giải, hình ảnh 3D vẫn giữ nguyên độ phân giải như lớp hình ảnh 2D phủ bên trên. Quét xuất độ phân giải cao gấp 2 lần cần ít nhất mức lấy mẫu có thứ tự gấp 4 lần; quét xuất gấp 4 lần cần mức lấy mẫu có thứ tự gấp 16 lần; toàn bộ chiều cao trường hình ảnh cần mức lấy mẫu có thứ tự gấp 32 lần. Có hiệu lực ngay lập tức."
@@ -20801,11 +21390,15 @@ struct retro_core_options_v2 options_val = {
 #define OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_VN "2x độ phân giải gốc (1280x960)"
 #define OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_VN "3x độ phân giải gốc (1920x1440)"
 #define OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_VN "4x độ phân giải gốc (2560x1920)"
+#define OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_VN "5x độ phân giải gốc (3200x2400)"
+#define OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_VN "6x độ phân giải gốc (3840x2880)"
 #define PCSX2_HW_DOWNLOAD_MODE_LABEL_VN "Chế độ tải dữ liệu phần cứng"
 #define PCSX2_HW_DOWNLOAD_MODE_INFO_0_VN "Cách xử lý việc đọc dữ liệu từ GPU về CPU khi trò chơi đọc lại dữ liệu đã Dựng hình (hiệu ứng méo nhiệt GT3, chế độ chụp ảnh...). Chính xác sẽ làm toàn bộ quy trình xử lý phải chờ trên GPU dạng lát; Không đồng bộ trả về dữ liệu cũ mà không làm dừng quy trình xử lý (tăng tốc đáng kể, nhưng có thể gây lỗi các hiệu ứng đó); Tắt sẽ bỏ qua các lần đọc dữ liệu này."
 #define OPTION_VAL_ACCURATE_VN "Chính xác (Mặc định)"
 #define OPTION_VAL_UNSYNCHRONIZED_VN "Không đồng bộ (Nhanh)"
 #define OPTION_VAL_DISABLED_VN "Tắt (Nhanh nhất)"
+#define PCSX2_CPU_SPRITE_RENDER_LABEL_VN "Dựng hình hình ảnh nhỏ bằng CPU (Thử nghiệm)"
+#define PCSX2_CPU_SPRITE_RENDER_INFO_0_VN "Sử dụng CPU để dựng hình các hình ảnh nhỏ và tam giác đục đáp ứng điều kiện (ngưỡng chiều rộng mục tiêu 128 điểm ảnh). Có thể cải thiện hiệu suất, làm chậm quá trình dựng hình hoặc gây ra khác biệt về đồ họa. Các bản sửa lỗi phần cứng thủ công và bản sửa lỗi dựng hình bằng CPU trong cơ sở dữ liệu trò chơi được ưu tiên áp dụng. Không sử dụng trong chế độ giả lập bằng phần mềm, paraLLEl-GS hoặc chế độ trò chơi thùng. Khởi động lại nội dung để áp dụng."
 #define PCSX2_BLENDING_ACCURACY_LABEL_VN "Độ chính xác hòa trộn"
 #define PCSX2_BLENDING_ACCURACY_INFO_0_VN "Mức cao hơn sẽ mô phỏng chính xác hơn các hiệu ứng hòa trộn của PS2 nhưng tiêu tốn thêm tài nguyên GPU."
 #define OPTION_VAL_MINIMUM_VN "Tối thiểu"
@@ -20914,6 +21507,10 @@ struct retro_core_options_v2 options_val = {
 #define OPTION_VAL_15_VN NULL
 #define OPTION_VAL_20_VN NULL
 #define OPTION_VAL_30_VN NULL
+#define PCSX2_TEXTURE_REPLACEMENTS_LABEL_VN "Thay thế họa tiết"
+#define PCSX2_TEXTURE_REPLACEMENTS_INFO_0_VN "Tải họa tiết từ system/pcsx2/textures hoặc thư mục textures nằm cạnh trò chơi. Sử dụng SERIAL.zip hoặc SERIAL/replacements. Mặc định sử dụng thiết lập trong PCSX2.ini. Khởi động lại nội dung sau khi thay đổi thiết lập này."
+#define OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_VN "Mặc định"
+#define OPTION_VAL_CONTENT_VN "Bên cạnh nội dung"
 #define PCSX2_WIDESCREEN_PATCHES_LABEL_VN "Bản vá màn hình rộng"
 #define PCSX2_WIDESCREEN_PATCHES_INFO_0_VN "Bật các bản vá màn hình rộng 16:9 được tích hợp sẵn khi có hỗ trợ. Tốt nhất nên áp dụng trước khi bắt đầu trò chơi."
 #define PCSX2_NO_INTERLACING_PATCHES_LABEL_VN "Bản vá khử xen kẽ"
@@ -21003,7 +21600,7 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
 #endif
 #if defined(__APPLE__) && !defined(PCSX2_DISABLE_METAL)
 			{"metal", OPTION_VAL_METAL_VN},
-			{"metal-gl", NULL},
+			{"metal-gl", OPTION_VAL_METAL_GL_VN},
 #endif
 			{"software", OPTION_VAL_SOFTWARE_VN}, {NULL, NULL}},
 		"vulkan"},
@@ -21037,7 +21634,8 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
 		PCSX2_UPSCALE_MULTIPLIER_INFO_0_VN,
 		NULL, "graphics",
 		{{"1", OPTION_VAL_1_PCSX2_UPSCALE_MULTIPLIER_VN}, {"2", OPTION_VAL_2_PCSX2_UPSCALE_MULTIPLIER_VN}, {"3", OPTION_VAL_3_PCSX2_UPSCALE_MULTIPLIER_VN},
-			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_VN}, {"5", NULL}, {"6", NULL}, {NULL, NULL}},
+			{"4", OPTION_VAL_4_PCSX2_UPSCALE_MULTIPLIER_VN}, {"5", OPTION_VAL_5_PCSX2_UPSCALE_MULTIPLIER_VN}, {"6", OPTION_VAL_6_PCSX2_UPSCALE_MULTIPLIER_VN},
+			{NULL, NULL}},
 		"1"},
 	{"pcsx2_hw_download_mode", PCSX2_HW_DOWNLOAD_MODE_LABEL_VN, NULL,
 		PCSX2_HW_DOWNLOAD_MODE_INFO_0_VN,
@@ -21045,6 +21643,9 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
 		{{"accurate", OPTION_VAL_ACCURATE_VN}, {"unsynchronized", OPTION_VAL_UNSYNCHRONIZED_VN},
 			{"disabled", OPTION_VAL_DISABLED_VN}, {NULL, NULL}},
 		"accurate"},
+	{"pcsx2_cpu_sprite_render", PCSX2_CPU_SPRITE_RENDER_LABEL_VN, NULL,
+		PCSX2_CPU_SPRITE_RENDER_INFO_0_VN,
+		NULL, "graphics", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
 	{"pcsx2_blending_accuracy", PCSX2_BLENDING_ACCURACY_LABEL_VN, NULL,
 		PCSX2_BLENDING_ACCURACY_INFO_0_VN, NULL, "graphics",
 		{{"minimum", OPTION_VAL_MINIMUM_VN}, {"basic", OPTION_VAL_BASIC_VN}, {"medium", OPTION_VAL_MEDIUM_VN}, {"high", OPTION_VAL_HIGH_VN},
@@ -21151,9 +21752,10 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
 		{{"0", OPTION_VAL_0_PCSX2_AXIS_DEADZONE_VN}, {"5", OPTION_VAL_5_PCSX2_AXIS_DEADZONE_VN}, {"10", OPTION_VAL_10_VN}, {"15", OPTION_VAL_15_VN}, {"20", OPTION_VAL_20_VN}, {"30", OPTION_VAL_30_VN},
 			{NULL, NULL}},
 		"0"},
+	{"pcsx2_texture_replacements", PCSX2_TEXTURE_REPLACEMENTS_LABEL_VN, NULL,
+		PCSX2_TEXTURE_REPLACEMENTS_INFO_0_VN,
+		NULL, "graphics", {{"auto", OPTION_VAL_AUTO_PCSX2_TEXTURE_REPLACEMENTS_VN}, {"disabled", "Disabled"}, {"system", CATEGORY_SYSTEM_LABEL_VN}, {"content", OPTION_VAL_CONTENT_VN}, {NULL, NULL}}, "auto"},
 	// patches
-	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
-		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_VN, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_VN, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
