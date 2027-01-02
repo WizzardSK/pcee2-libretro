@@ -153,9 +153,11 @@ bool GLContextEGL::CaptureCurrentContext(EGLDisplay* display, EGLContext* contex
 		return fail();
 	}
 
+	// Without a current display, GLAD reads the EGL version from the default one.
+	// If nothing has initialized that, only the functions of EGL 1.0 are loaded.
+	// We must not call eglGetCurrentContext, from EGL 1.4, before this check.
 	EGLDisplay current_display = eglGetCurrentDisplay();
-	EGLContext current_context = eglGetCurrentContext();
-	if (current_display == EGL_NO_DISPLAY || current_context == EGL_NO_CONTEXT)
+	if (current_display == EGL_NO_DISPLAY)
 		return fail(); // nothing wrong here: the caller's context is a GLX or WGL one
 
 	// Re-load against the real display, so display extensions (surfaceless
@@ -165,6 +167,9 @@ bool GLContextEGL::CaptureCurrentContext(EGLDisplay* display, EGLContext* contex
 		Console.WarningFmt("EGL: {}", load_error.GetDescription());
 		return fail();
 	}
+	EGLContext current_context = eglGetCurrentContext();
+	if (current_context == EGL_NO_CONTEXT)
+		return fail();
 
 	// Which API the frontend's context speaks decides which one ours has to:
 	// a context can only share objects with one of the same client type.

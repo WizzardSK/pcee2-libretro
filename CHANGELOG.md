@@ -2,6 +2,10 @@
 
 What changed in the libretro core of this fork, newest first. Changes that come with a merge of upstream PCSX2 are in upstream's own history; a merge is noted here with the upstream version it brought in.
 
+## January 2027
+
+- On Linux, the OpenGL renderer no longer crashes when it starts in a frontend that uses a GLX context, as RetroArch can on X11.
+
 ## December 2026
 
 - On macOS, the core can allocate emulated RAM and mirrored graphics memory in a frontend running under App Sandbox.
